@@ -10,3 +10,21 @@ export async function callback(){const p=new URLSearchParams(location.search),co
 async function access(){const raw=sessionStorage.getItem(tk);if(!raw)throw Error('Connect Spotify first.');const t=JSON.parse(raw);if(Date.now()<t.expires_at-60000)return t.access_token;if(!t.refresh_token)throw Error('Session expired. Reconnect.');const j=await token({client_id:clientId(),grant_type:'refresh_token',refresh_token:t.refresh_token});const next={...t,...j,refresh_token:j.refresh_token||t.refresh_token,expires_at:Date.now()+j.expires_in*1000};sessionStorage.setItem(tk,JSON.stringify(next));return next.access_token;}
 export function playlistId(input){const text=input.trim();if(/^[A-Za-z0-9]{22}$/.test(text))return text;if(text.startsWith('spotify:playlist:'))return playlistId(text.slice(17));try{const u=new URL(text);if(u.hostname==='open.spotify.com'){const m=u.pathname.match(/^\/(?:intl-[a-z]{2}\/)?playlist\/([A-Za-z0-9]{22})\/?$/);if(m)return m[1];}}catch{}throw Error('Paste a valid Spotify playlist URL.');}
 export async function importPlaylist(input,progress){const id=playlistId(input),tracks=[];let next='https://api.spotify.com/v1/playlists/'+id+'/items?limit=50';let pages=0;while(next){if(++pages>200)throw Error('Playlist too large.');if(new URL(next).origin!=='https://api.spotify.com')throw Error('Unsafe pagination URL.');const r=await fetch(next,{headers:{Authorization:'Bearer '+await access()}}),j=await r.json();if(!r.ok)throw Error('Spotify '+r.status+': '+(j.error?.message||'Request failed'));for(const entry of j.items||[]){const t=entry.item||entry.track;if(!t||t.type!=='track'||t.is_local)continue;tracks.push({name:t.name+' — '+(t.artists||[]).map(a=>a.name).join(', '),bpm:0,key:'',duration:(t.duration_ms||0)/1000,url:t.external_urls?.spotify||'',spotifyId:t.id,cover:t.album?.images?.[0]?.url||'',source:'Spotify · BPM/key unknown'});}progress?.(tracks.length);next=j.next;}if(!tracks.length)throw Error('No supported tracks found.');return tracks;}
+export function camelot(key,mode){
+ if(!Number.isInteger(key)||key<0||key>11||![0,1].includes(mode))return '';
+ return (mode===1?['8B','3B','10B','5B','12B','7B','2B','9B','4B','11B','6B','1B']:['5A','12A','7A','2A','9A','4A','11A','6A','1A','8A','3A','10A'])[key];
+}
+export async function enrichTracks(tracks,progress){
+ const ids=[...new Set(tracks.filter(t=>t.spotifyId&&(!t.bpm||!t.key)).map(t=>t.spotifyId))];
+ const found=new Map();let warning='';
+ for(let i=0;i<ids.length;i+=100){
+  const r=await fetch('https://api.spotify.com/v1/audio-features?ids='+encodeURIComponent(ids.slice(i,i+100).join(',')),{headers:{Authorization:'Bearer '+await access()}});
+  if(!r.ok){warning=[403,404].includes(r.status)?'Spotify audio features unavailable for this app. Use manual metadata or local audio.': 'Metadata lookup stopped (HTTP '+r.status+').';break;}
+  const j=await r.json();
+  for(const f of j.audio_features||[])if(f?.id)found.set(f.id,f);
+  progress?.(Math.min(i+100,ids.length),ids.length);
+ }
+ let updated=0;
+ const next=tracks.map(t=>{const f=found.get(t.spotifyId);if(!f)return t;const bpm=t.bpm||(Number.isFinite(f.tempo)&&f.tempo>0&&f.tempo<=300?Math.round(f.tempo*10)/10:0),key=t.key||camelot(f.key,f.mode);if(bpm===t.bpm&&key===t.key)return t;updated++;return {...t,bpm,key,source:'Spotify audio features · existing values preserved'};});
+ return {tracks:next,updated,warning};
+}
