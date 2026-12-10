@@ -39,6 +39,23 @@ def artist_set(value):
     })
 
 
+BLOCKED_PROVIDERS = frozenset({
+    "stingray music",
+    "stingray music karaoke",
+    "ringtone track masters",
+    "2013 ringtone legends",
+    "2014 ringtone legends",
+    "the backing tracks",
+    "original backing tracks",
+    "karaokepro",
+    "jmkaraoke",
+})
+
+@lru_cache(maxsize=100000)
+def blocked_provider(value):
+    return bool(artist_set(value) & BLOCKED_PROVIDERS)
+
+
 def rejection_reason(source, candidate,
                      remixes=True,
                      instrumentals=False,
@@ -46,6 +63,25 @@ def rejection_reason(source, candidate,
 
     title = normalize(candidate["title"])
     artists = normalize(candidate["artists"])
+
+    if blocked_provider(candidate["artists"]):
+        return "blocked_provider"
+
+    if re.search(r"\b(ringtone|ringtones)\b", artists):
+        return "ringtone_provider"
+
+    if re.search(
+        r"\b(backing track|backing tracks)\b",
+        title + " " + artists
+    ):
+        return "backing_track"
+
+    if re.search(
+        r"\b(ringtone version|ringtone edit|"
+        r"ringtone mix|phone ringtone)\b",
+        title
+    ):
+        return "ringtone"
 
     blocked = (
         r"\b(karaoke|tribute|soundalike|"
