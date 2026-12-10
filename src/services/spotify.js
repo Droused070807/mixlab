@@ -28,3 +28,51 @@ export async function enrichTracks(tracks,progress){
  const next=tracks.map(t=>{const f=found.get(t.spotifyId);if(!f)return t;const bpm=t.bpm||(Number.isFinite(f.tempo)&&f.tempo>0&&f.tempo<=300?Math.round(f.tempo*10)/10:0),key=t.key||camelot(f.key,f.mode);if(bpm===t.bpm&&key===t.key)return t;updated++;return {...t,bpm,key,source:'Spotify audio features · existing values preserved'};});
  return {tracks:next,updated,warning};
 }
+
+export async function searchTracks(query, signal) {
+  const params = new URLSearchParams({
+    q: query.trim(),
+    type: 'track',
+    limit: 10
+  });
+
+  const response = await fetch(
+    'https://api.spotify.com/v1/search?' + params,
+    {
+      headers: {
+        Authorization: 'Bearer ' + await access()
+      },
+      signal
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw Error(
+      'Spotify search HTTP ' + response.status +
+      ': ' + (data.error?.message || 'Request failed')
+    );
+  }
+
+  return (data.tracks?.items || [])
+    .filter(t => t?.id && !t.is_local)
+    .map(t => ({
+      spotifyId: t.id,
+      name: t.name + ' — ' +
+        (t.artists || []).map(a => a.name).join(', '),
+      title: t.name,
+      artists: (t.artists || []).map(a => a.name).join(', '),
+      artistIds: (t.artists || []).map(a => a.id),
+      album: t.album?.name || '',
+      cover: t.album?.images?.[0]?.url || '',
+      duration: (t.duration_ms || 0) / 1000,
+      popularity: Number.isFinite(t.popularity)
+        ? t.popularity : null,
+      url: t.external_urls?.spotify ||
+        'https://open.spotify.com/track/' + t.id,
+      bpm: 0,
+      key: '',
+      source: 'Spotify · BPM/key unknown'
+    }));
+}

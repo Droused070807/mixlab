@@ -3,6 +3,8 @@ import {AudioLines,Upload,Plus,Shuffle,Sparkles,Copy,Download,Trash2,ArrowUp,Arr
 import {catalog,colors,defaults,validate,parseBulk,generate,reorder} from './services/mixEngine.js';
 import * as spotify from './services/spotify.js';
 import {enrichTracks} from './services/archive.js';
+import * as localCatalog from './services/localCatalog.js';
+import Discover from './Discover.jsx';
 
 function readSaved(){try{const value=JSON.parse(localStorage.getItem('mixlab'));if(value&&Array.isArray(value.tracks))return {tracks:value.tracks,plans:value.plans||{}};}catch{}return {tracks:[],plans:{}};}
 function Waveform({category,preset,length}){
@@ -67,6 +69,25 @@ async function analyzeFile(file){
   }finally{await context.close();}
 }
 export default function App(){
+  const [page,setPage]=useState('Studio');
+  const [catalogStatus,setCatalogStatus]=useState('checking');
+
+  useEffect(()=>{
+    let active=true;
+    async function check(){
+      try{
+        const result=await localCatalog.health();
+        if(active)setCatalogStatus(
+          result.status==='ready'?'ready':'offline'
+        );
+      }catch{
+        if(active)setCatalogStatus('offline');
+      }
+    }
+    check();
+    const timer=setInterval(check,15000);
+    return ()=>{active=false;clearInterval(timer);};
+  },[]);
   const [saved]=useState(readSaved),[tracks,setTracks]=useState(saved.tracks),[plans,setPlans]=useState(saved.plans),[pair,setPair]=useState(0),[tab,setTab]=useState('Volume');
   const [style,setStyle]=useState('Seamless'),[name,setName]=useState(''),[bpm,setBpm]=useState(''),[key,setKey]=useState(''),[bulk,setBulk]=useState('');
   const [playlist,setPlaylist]=useState(''),[client,setClient]=useState(spotify.clientId),[isConnected,setConnected]=useState(spotify.connected),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
@@ -85,7 +106,13 @@ export default function App(){
   useEffect(()=>{try{localStorage.setItem('mixlab',JSON.stringify({tracks,plans}));}catch(e){console.warn('Local save failed',e);}},[tracks,plans]);
   useEffect(()=>{if(callbackRan.current)return;callbackRan.current=true;spotify.callback().then(ok=>{if(ok){setConnected(true);notify('Spotify connected. Paste a playlist URL.');}}).catch(e=>notify(e.message));},[notify]);
   function replace(next){setTracks(next);setPlans({});setPair(0);}
-  function add(next){setTracks(old=>[...old,...next]);setPlans({});}
+  function add(next){setTracks(old=>[...old,...next]);}
+
+  function addDiscovered(track){
+    setTracks(old=>old.some(t=>t.spotifyId===track.spotifyId)
+      ?old:[...old,track]);
+    notify('Added '+track.title+' to your set.');
+  }
   function changePlan(patch){setPlans(old=>({...old,[activePair]:{...defaults(),...(old[activePair]||{}),...patch}}));}
   function manual(){try{add([validate({name,bpm,key})]);setName('');setBpm('');setKey('');notify('Track added.');}catch(e){notify(e.message);}}
   function bulkImport(){try{const next=parseBulk(bulk);if(!next.length)throw Error('Paste tracks first.');add(next);setBulk('');notify('Imported '+next.length+' tracks.');}catch(e){notify(e.message);}}
@@ -98,8 +125,32 @@ export default function App(){
     setMetadataBusy(true);
     setMetadataProgress('Starting lookup...');
     try{
+      let working=tracks;
+      let localUpdated=0;
+      try{
+        setMetadataProgress('Searching local catalog...');
+        const local=await localCatalog.metadata(tracks);
+        working=local.tracks;
+        localUpdated=local.updated;
+        const found=new Map(working.map(t=>[t.spotifyId,t]));
+        setTracks(old=>old.map(t=>{
+          const f=found.get(t.spotifyId);
+          if(!f||!t.spotifyId||(t.bpm&&t.key))return t;
+          return {...t,bpm:t.bpm||f.bpm,key:t.key||f.key,
+            source:f.source};
+        }));
+      }catch{
+        setMetadataProgress('Local catalog unavailable. Using archive...');
+      }
+
+      if(!working.some(t=>t.spotifyId&&(!t.bpm||!t.key))){
+        setMetadataProgress('Lookup finished');
+        notify('Updated '+localUpdated+' tracks from local catalog.');
+        return;
+      }
+
       const result=await enrichTracks(
-        tracks,
+        working,
         (n,total)=>setMetadataProgress(
           'Background lookup: '+n+'/'+total
         ),
@@ -114,7 +165,7 @@ export default function App(){
         ()=>priorityRef.current
       );
       setMetadataProgress('Lookup finished');
-      notify('Updated '+result.updated+' tracks. '+result.warning);
+      notify('Updated '+(localUpdated+result.updated)+' tracks. '+result.warning);
     }catch(e){
       setMetadataProgress('Lookup stopped');
       notify(e.message);
@@ -122,15 +173,34 @@ export default function App(){
       setMetadataBusy(false);
     }
   }
-  async function doImport(){setBusy(true);try{const next=await spotify.importPlaylist(playlist,n=>notify('Loading Spotify playlist: '+n+' tracks...'));if(tracks.length&&!confirm('Replace your current set with '+next.length+' Spotify tracks?'))return;replace(next);notify('Imported '+next.length+' Spotify tracks.');}catch(e){notify(e.message);}finally{setBusy(false);}}
+  async function doImport(){setBusy(true);try{const next=await spotify.importPlaylist(playlist,n=>notify('Loading Spotify playlist: '+n+' tracks...'));if(tracks.length&&!confirm('Replace your current set with '+next.length+' Spotify tracks?'))return;let imported=next;
+      let updated=0;
+      try{
+        const result=await localCatalog.metadata(next);
+        imported=result.tracks;
+        updated=result.updated;
+      }catch{}
+      replace(imported);
+      notify('Imported '+next.length+' Spotify tracks. '+updated+' enriched locally.');}catch(e){notify(e.message);}finally{setBusy(false);}}
   async function doAudio(){const selected=Array.from(files.current?.files||[]);if(!selected.length)return notify('Choose audio files first.');setBusy(true);try{const next=[];let failures=0;for(const file of selected){try{notify('Analyzing '+file.name+'...');next.push(await analyzeFile(file));}catch(e){console.error(e);failures++;}}if(next.length)add(next);notify('Added '+next.length+' audio tracks. '+failures+' failed. BPM estimates need verification.');files.current.value='';}finally{setBusy(false);}}
   const fmt=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
   return <div className="min-h-screen">
     <header className="border-b border-line bg-[#111713]"><div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-5">
       <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-night"><AudioLines size={24}/></span><span className="text-3xl font-extrabold tracking-tighter">mixlab<span className="text-accent">.</span></span></div>
-      <div className="text-right text-[10px] font-bold uppercase tracking-[.18em] text-muted">Spotify transition studio <span className="ml-2 rounded bg-[#253c2b] px-2 py-1 text-accent">React V6</span></div>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {['Studio','Discover'].map(item=>
+          <button key={item}
+            className={page===item?'btn-primary':'btn'}
+            onClick={()=>setPage(item)}>{item}</button>
+        )}
+        <span className={'text-xs '+(catalogStatus==='ready'?'text-accent':'text-muted')}>
+          ● Catalog {catalogStatus}
+        </span>
+      </div>
     </div></header>
-    <main className="mx-auto grid max-w-[1500px] gap-6 px-4 py-7 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+    {page==='Discover'
+      ? <Discover tracks={tracks} onAdd={addDiscovered}/>
+      : <main className="mx-auto grid max-w-[1500px] gap-6 px-4 py-7 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)]">
     <aside className="space-y-5">
       <section className="panel"><div className="mb-5 flex items-center justify-between"><h2 className="text-lg font-bold">Your set</h2><span className="text-xs text-muted">{tracks.length} tracks</span></div>
         <label className="label">Spotify playlist URL</label><input className="field" placeholder="https://open.spotify.com/playlist/…" value={playlist} onChange={e=>setPlaylist(e.target.value)}/>
@@ -169,7 +239,7 @@ export default function App(){
         <button className="btn mt-5 w-full" onClick={copy}><Copy size={15}/> Copy transition settings</button>
       </section>
       <section className="panel"><h2 className="mb-3 text-lg font-bold">Mix intelligence</h2><p className="text-sm leading-7 text-[#c0cec3]">{tracks.length>=2?plan.reason:'Add two tracks to get a starting recommendation.'}</p><p className="mt-3 text-xs text-muted">Recommendations are heuristic, not audio analysis. Verify the transitions by listening in Spotify.</p><button disabled={tracks.length<2} className="btn mt-5" onClick={saveExport}><Download size={15}/> Export mix plan</button></section>
-    </article></main><footer className="mx-auto max-w-7xl px-5 py-6 text-center text-xs text-muted">BPM and key metadata provider: <a className="underline text-accent" href="https://getsongbpm.com/" target="_blank" rel="noopener noreferrer">GetSongBPM</a> (integration pending).</footer>
+    </article></main>}<footer className="mx-auto max-w-7xl px-5 py-6 text-center text-xs text-muted">BPM and key metadata provider: <a className="underline text-accent" href="https://getsongbpm.com/" target="_blank" rel="noopener noreferrer">GetSongBPM</a> (integration pending).</footer>
     {notice&&<div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[#457c52] bg-[#1b3927] px-4 py-3 text-sm text-white shadow-xl"><button className="float-right ml-4" onClick={()=>setNotice('')}>×</button>{notice}</div>}
   </div>;
 }
