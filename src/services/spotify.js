@@ -59,6 +59,7 @@ export async function searchTracks(query, signal) {
     .filter(t => t?.id && !t.is_local)
     .map(t => ({
       spotifyId: t.id,
+      isrc: t.external_ids?.isrc || '',
       name: t.name + ' — ' +
         (t.artists || []).map(a => a.name).join(', '),
       title: t.name,
@@ -75,4 +76,75 @@ export async function searchTracks(query, signal) {
       key: '',
       source: 'Spotify · BPM/key unknown'
     }));
+}
+
+const artworkCache = new Map();
+let artworkBlockedUntil = 0;
+
+export async function recommendationArtwork(tracks, signal, onUpdate) {
+  if (!connected()) return;
+
+  for (const track of tracks) {
+    if (signal?.aborted) return;
+
+    const id = track.spotifyId;
+    if (!/^[A-Za-z0-9]{22}$/.test(id || '')) continue;
+
+    if (track.cover) continue;
+
+    if (artworkCache.has(id)) {
+      onUpdate(id, artworkCache.get(id));
+      continue;
+    }
+
+    if (Date.now() < artworkBlockedUntil) return;
+
+    try {
+      const response = await fetch(
+        'https://api.spotify.com/v1/tracks/' + id,
+        {
+          headers: {
+            Authorization: 'Bearer ' + await access()
+          },
+          signal
+        }
+      );
+
+      if (response.status === 429) {
+        const retry = Number(response.headers.get('Retry-After'));
+        artworkBlockedUntil = Date.now() +
+          (Number.isFinite(retry) && retry > 0 ? retry : 60) * 1000;
+        return;
+      }
+
+      if ([401, 403].includes(response.status)) return;
+
+      if (response.ok) {
+        const data = await response.json();
+
+        if (data.id === id && !signal?.aborted) {
+          const metadata = {
+            cover: data.album?.images?.[0]?.url || '',
+            album: data.album?.name || '',
+            popularity: Number.isFinite(data.popularity)
+              ? data.popularity : null
+          };
+
+          if (artworkCache.size >= 500) {
+            artworkCache.delete(artworkCache.keys().next().value);
+          }
+
+          artworkCache.set(id, metadata);
+          onUpdate(id, metadata);
+        }
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 250));
+
+    } catch (error) {
+      if (signal?.aborted) return;
+      console.warn('Artwork lookup stopped', error);
+      return;
+    }
+  }
 }

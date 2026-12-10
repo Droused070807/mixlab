@@ -3,6 +3,7 @@ import {Search, Plus, Music2, ArrowRight,
         ExternalLink, Loader2} from 'lucide-react';
 import * as catalog from './services/localCatalog.js';
 import * as discovery from './services/discovery.js';
+import * as spotify from './services/spotify.js';
 import {playlistMatches} from './services/playlistMix.js';
 
 function TrackRow({track, onSelect, onAdd, added}) {
@@ -41,18 +42,44 @@ function TrackRow({track, onSelect, onAdd, added}) {
             <span className="rounded bg-[#303831] px-2 py-1">
               Popularity {track.popularity}/100
             </span>}
+          {Number.isFinite(track.energy) && (
+            <span className="rounded bg-[#303831] px-2 py-1">
+              Energy {Math.round(track.energy * 100)}
+            </span>
+          )}
           {track.timing && <span className="px-1 py-1 text-muted">
             {track.timing}
           </span>}
         </div>
       </button>
 
+      {track.reasons?.length > 0 && (
+        <details className="order-last w-full border-t border-line pt-2">
+          <summary className="cursor-pointer text-xs text-muted">
+            Why this mix works
+          </summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {track.reasons.map(reason => (
+              <span key={reason}
+                className="rounded bg-[#304033] px-2 py-1 text-xs text-accent">
+                {reason}
+              </span>
+            ))}
+          </div>
+          <p className="text-xs text-muted">
+            Suggested tempo adjustment: {track.tempoAdjustment > 0 ? '+' : ''}
+            {track.tempoAdjustment}%
+            {' · '}Try a 16-bar blend and verify phrase alignment by ear.
+          </p>
+        </details>
+      )}
+
       {track.score != null && (
         <div className="text-right">
           <div className="text-lg font-bold text-accent">
-            {track.score}%
+            {track.score}<span className="text-xs text-muted">/100</span>
           </div>
-          <div className="text-[10px] text-muted">Compatibility</div>
+          <div className="text-[10px] text-muted">Mix score</div>
         </div>
       )}
 
@@ -84,6 +111,13 @@ export default function Discover({tracks, onAdd}) {
   const [seed, setSeed] = useState(null);
   const [matches, setMatches] = useState([]);
   const [tolerance, setTolerance] = useState(6);
+  const [ranking, setRanking] = useState('balanced');
+  const [energy, setEnergy] = useState('maintain');
+  const [diversity, setDiversity] = useState(true);
+  const [remixes, setRemixes] = useState(true);
+  const [instrumentals, setInstrumentals] = useState(false);
+  const [live, setLive] = useState(false);
+  const [filtered, setFiltered] = useState(0);
   const [searching, setSearching] = useState(false);
   const [loading, setLoading] = useState(false);
   const [searchError, setSearchError] = useState('');
@@ -152,10 +186,33 @@ export default function Discover({tracks, onAdd}) {
     setMatchError('');
 
     catalog.recommend(
-      seed.catalogId || seed.spotifyId, tolerance, controller.signal
+      seed.catalogId || seed.spotifyId,
+      tolerance,
+      controller.signal,
+      {
+        ranking, remixes, instrumentals, live, energy, diversity,
+        familiar: [...new Set(tracks.map(t =>
+          t.artists || t.name.split(' — ').slice(1).join(' — ')
+        ).filter(Boolean))].join(';').slice(0, 8000)
+      }
     ).then(data => {
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
         setMatches(data.recommendations);
+
+        spotify.recommendationArtwork(
+          data.recommendations,
+          controller.signal,
+          (id, metadata) => {
+            if (!controller.signal.aborted) {
+              setMatches(previous => previous.map(t =>
+                t.spotifyId === id ? {...t, ...metadata} : t
+              ));
+            }
+          }
+        );
+        setFiltered(Object.values(data.filtered || {})
+          .reduce((a, b) => a + b, 0));
+      }
     }).catch(e => {
       if (!controller.signal.aborted)
         setMatchError(e.message);
@@ -165,7 +222,7 @@ export default function Discover({tracks, onAdd}) {
     });
 
     return () => controller.abort();
-  }, [seed, tolerance, scope, tracks]);
+  }, [seed, tolerance, scope, tracks, ranking, remixes, instrumentals, live, energy, diversity]);
 
   const added = new Set(tracks.map(t => t.spotifyId));
 
@@ -266,6 +323,62 @@ export default function Discover({tracks, onAdd}) {
               </button>
             </div>
 
+            {scope === 'catalog' && (
+              <details className="space-y-3 rounded-xl border border-line p-3">
+                <summary className="cursor-pointer text-sm font-semibold">
+                  Mix settings
+                  <span className="ml-2 text-xs font-normal text-muted">
+                    {ranking === 'harmonic' ? 'Harmonic' :
+                      ranking === 'familiar' ? 'Familiar' : 'Balanced'}
+                    {' · '}{energy === 'up' ? 'Build up' :
+                      energy === 'down' ? 'Cool down' : 'Maintain energy'}
+                  </span>
+                </summary>
+                <label className="label">Recommendation mode</label>
+                <select className="field" value={ranking}
+                  onChange={e => setRanking(e.target.value)}>
+                  <option value="balanced">Balanced mix</option>
+                  <option value="familiar">Familiar artists</option>
+                  <option value="harmonic">Harmonic compatibility</option>
+                </select>
+
+                <label className="label">Energy progression</label>
+
+                <div className="grid grid-cols-3 gap-1">
+                  {[
+                    ['down', 'Cool down'],
+                    ['maintain', 'Maintain'],
+                    ['up', 'Build up']
+                  ].map(([value, label]) => (
+                    <button key={value}
+                      className={energy === value ? 'btn-primary' : 'btn'}
+                      onClick={() => setEnergy(value)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-2 text-sm">
+                  {[
+                    ['Artist diversity', diversity, setDiversity],
+                    ['Include remixes', remixes, setRemixes],
+                    ['Include instrumentals', instrumentals, setInstrumentals],
+                    ['Include live recordings', live, setLive]
+                  ].map(([label, checked, setter]) => (
+                    <label key={label} className="flex items-center gap-2">
+                      <input type="checkbox" checked={checked}
+                        onChange={e => setter(e.target.checked)}/>
+                      {label}
+                    </label>
+                  ))}
+                </div>
+
+                <p className="text-xs text-muted">
+                  Karaoke, tributes and duplicate songs filtered automatically.
+                </p>
+              </details>
+            )}
+
             <label className="label">Tempo tolerance</label>
             <select className="field" value={tolerance}
               onChange={e => setTolerance(Number(e.target.value))}>
@@ -280,13 +393,19 @@ export default function Discover({tracks, onAdd}) {
 
             {loading && <Loader2 className="animate-spin text-accent"/>}
             {matchError && <p className="text-sm text-red-400">{matchError}</p>}
+            {scope === 'catalog' && !loading && !matchError && filtered > 0 && (
+              <p className="text-xs text-accent">
+                {filtered.toLocaleString()} catalog candidates filtered
+              </p>
+            )}
             {matches.map(renderTrack)}
             {!loading && !matches.length && !matchError &&
               <p className="text-sm text-muted">No compatible tracks found.</p>}
 
             <p className="text-xs text-muted">
-              Compatibility is heuristic. Popularity and actual
-              audio transitions are not analyzed.
+              Mix scores are heuristic, not probabilities.
+              Energy preferences affect balanced and familiar rankings.
+              Genre and actual audio transitions are not analyzed.
             </p>
           </> : <p className="py-12 text-center text-sm text-muted">
             Select a search result to discover compatible songs.

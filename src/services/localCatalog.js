@@ -22,9 +22,11 @@ export const search = (q, signal) =>
     q, limit: 50
   }), {signal});
 
-export const recommend = (id, tolerance = 6, signal) =>
+export const recommend = (
+  id, tolerance = 6, signal, preferences = {}
+) =>
   request('recommend?' + new URLSearchParams({
-    id, tolerance, limit: 30
+    id, tolerance, limit: 30, ...preferences
   }), {signal});
 
 export async function metadata(tracks, signal) {

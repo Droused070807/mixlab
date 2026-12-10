@@ -1,12 +1,45 @@
 import * as spotify from './spotify.js';
 import * as catalog from './localCatalog.js';
 
+
+function deduplicateRecordings(tracks) {
+  const ids = new Set();
+  const recordings = new Set();
+
+  return tracks.filter(track => {
+    const id = track.spotifyId;
+    const isrc = (track.isrc || '').trim().toUpperCase();
+
+    const title = (track.title || track.name || '')
+      .normalize('NFKC').toLowerCase().trim();
+
+    const artists = (track.artistIds || []).join(';');
+
+    const signature = isrc
+      ? [isrc, title, artists].join('|')
+      : null;
+
+    if (id && ids.has(id)) return false;
+
+    if (signature && recordings.has(signature)) {
+      return false;
+    }
+
+    if (id) ids.add(id);
+    if (signature) recordings.add(signature);
+
+    return true;
+  });
+}
+
 export async function search(query, signal) {
   let warning = '';
 
   if (spotify.connected()) {
     try {
-      const results = await spotify.searchTracks(query, signal);
+      const results = deduplicateRecordings(
+        await spotify.searchTracks(query, signal)
+      );
 
       if (signal?.aborted) {
         throw new DOMException('Aborted', 'AbortError');

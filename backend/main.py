@@ -1,6 +1,11 @@
 from pathlib import Path
 from contextlib import contextmanager
 import duckdb
+from collections import Counter
+from backend.recording_quality import (
+    normalize, base_title, artist_set,
+    rejection_reason, explain
+)
 
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -202,7 +207,14 @@ def metadata(body: MetadataRequest):
 def recommend(
     id: str,
     limit: int = Query(20, ge=1, le=50),
-    tolerance: float = Query(6, ge=1, le=15)
+    tolerance: float = Query(6, ge=1, le=15),
+    remixes: bool = True,
+    instrumentals: bool = False,
+    live: bool = False,
+    ranking: str = Query("balanced", pattern="^(balanced|harmonic|familiar)$"),
+    energy: str = Query("maintain", pattern="^(maintain|up|down)$"),
+    diversity: bool = True,
+    familiar: str = Query("", max_length=8000)
 ):
     with connection() as db:
         seed = db.execute(f"""
@@ -234,11 +246,19 @@ def recommend(
         ]).fetchall()
 
     results = []
+    rejected = Counter()
+    known_artists = artist_set(familiar)
+    seed_artists = artist_set(source["artists"])
 
     for row in rows:
         candidate = track(row)
 
-        if candidate["title"].casefold() == source["title"].casefold():
+        reason = rejection_reason(
+            source, candidate, remixes, instrumentals, live
+        )
+
+        if reason:
+            rejected[reason] += 1
             continue
 
         options = [
@@ -284,33 +304,124 @@ def recommend(
             0.05 * dance_score
         )
 
+        candidate_artists = artist_set(candidate["artists"])
+        shared = bool(seed_artists & candidate_artists)
+        familiar_artist = bool(known_artists & candidate_artists)
+
+        relevance = (
+            100 if shared else
+            75 if familiar_artist else 50
+        )
+
+        source_energy = source["energy"]
+        target_energy = candidate["energy"]
+        energy_delta = None
+        progression = 50.0
+
+        if source_energy is not None and target_energy is not None:
+            energy_delta = target_energy - source_energy
+
+            desired = {
+                "maintain": source_energy,
+                "up": min(1.0, source_energy + 0.15),
+                "down": max(0.0, source_energy - 0.15)
+            }[energy]
+
+            progression = 100 * max(
+                0, 1 - abs(target_energy - desired)
+            )
+
+        directional = energy in ("up", "down")
+
+        if energy_delta is not None:
+            if energy == "up" and energy_delta < 0:
+                progression *= 0.25
+            elif energy == "down" and energy_delta > 0:
+                progression *= 0.25
+
+        energy_weight = 0.25 if directional else 0.10
+
+        if ranking == "harmonic":
+            rank_score = score
+        else:
+            relevance_weight = (
+                0.25 if ranking == "familiar" else 0.15
+            )
+
+            compatibility_weight = (
+                1 - relevance_weight - energy_weight
+            )
+
+            rank_score = (
+                compatibility_weight * score +
+                relevance_weight * relevance +
+                energy_weight * progression
+            )
+
         candidate.update({
             "score": round(score, 1),
+            "rankScore": round(rank_score, 3),
+            "energyDelta": (
+                round(energy_delta, 3)
+                if energy_delta is not None else None
+            ),
+            "progressionScore": round(progression, 1),
+            "sharedArtist": shared,
+            "familiarArtist": familiar_artist,
             "bpmDifference": round(difference, 2),
             "timing": timing,
             "harmonicCompatibility": key_score
         })
 
+        reasons, adjustment = explain(
+            source, candidate, adjusted,
+            difference, key_score
+        )
+
+        if familiar_artist and not shared:
+            reasons.append("Artist in your playlist")
+
+        if energy_delta is not None:
+            if energy_delta > 0.08:
+                reasons.append("Higher energy")
+            elif energy_delta < -0.08:
+                reasons.append("Lower energy")
+            else:
+                reasons.append("Similar energy")
+
+        candidate["reasons"] = reasons
+        candidate["tempoAdjustment"] = adjustment
+
         results.append(candidate)
 
     results.sort(
-        key=lambda x: (-x["score"], x["spotifyId"])
+        key=lambda x: (-x["rankScore"], -x["score"], x["spotifyId"])
     )
 
     unique = []
     seen = set()
+    artist_counts = Counter()
 
     for item in results:
         signature = (
-            item["title"].casefold(),
-            (item["artists"] or "").casefold()
+            base_title(item["title"]),
+            tuple(sorted(artist_set(item["artists"])))
         )
 
         if signature in seen:
             continue
 
+        artists = artist_set(item["artists"])
+
+        if diversity and any(
+            artist_counts[a] >= 2 for a in artists
+        ):
+            rejected["artist_diversity"] += 1
+            continue
+
         seen.add(signature)
         unique.append(item)
+        artist_counts.update(artists)
 
         if len(unique) >= limit:
             break
@@ -318,39 +429,12 @@ def recommend(
     return {
         "source": source,
         "recommendations": unique,
-        "popularityAvailable": False
-    }
-
-
-from backend.matching import find_match
-
-class MatchItem(BaseModel):
-    spotifyId: str = Field(min_length=1, max_length=100)
-    name: str = Field(min_length=1, max_length=500)
-    duration: float = Field(gt=0, le=86400)
-
-class MatchRequest(BaseModel):
-    tracks: list[MatchItem] = Field(max_length=250)
-
-@app.post("/api/match")
-def match_tracks(body: MatchRequest):
-    results = []
-
-    with connection() as db:
-        for item in body.tracks:
-            result = find_match(db, item)
-            results.append({
-                "spotifyId": item.spotifyId,
-                **result
-            })
-
-    return {
-        "results": results,
-        "matched": sum(
-            r["status"] == "candidate_match"
-            for r in results
-        ),
-        "requested": len(body.tracks)
+        "popularityAvailable": False,
+        "ranking": ranking,
+        "energy": energy,
+        "diversity": diversity,
+        "filtered": dict(rejected),
+        "candidatesEvaluated": len(rows)
     }
 
 
