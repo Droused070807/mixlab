@@ -110,14 +110,28 @@ def search(
     q: str = Query(min_length=2, max_length=200),
     limit: int = Query(20, ge=1, le=50)
 ):
-    query = search_normalize(q)
+    import re
+
+    from backend.recording_quality import (
+        normalize, rejection_reason, artist_set
+    )
+
+    def alias(value):
+        return re.sub(
+            r"\bfe!n\b", "fein", value,
+            flags=re.I
+        )
+
+    query = search_normalize(alias(q))
     tokens = query.split()
+    raw_query = q.strip().casefold()
 
     if not tokens:
         return {"tracks": []}
 
     clauses = " AND ".join(
-        "contains(search_text, ?)" for _ in tokens
+        "contains(' ' || search_text || ' ', ?)"
+        for _ in tokens
     )
 
     with connection() as db:
@@ -126,7 +140,10 @@ def search(
                 SELECT {COLS},
                     trim(regexp_replace(
                         regexp_replace(
-                            lower(strip_accents(track_name)),
+                            replace(
+                                lower(strip_accents(track_name)),
+                                'fe!n', 'fein'
+                            ),
                             '[’'']', '', 'g'
                         ),
                         '[^a-z0-9]+', ' ', 'g'
@@ -145,42 +162,183 @@ def search(
                     concat_ws(' ', title_norm, artist_norm)
                     AS search_text
                 FROM normalized
-            ),
-            ranked AS (
-                SELECT *,
-                    CASE
-                        WHEN search_text = ? THEN 120
-                        WHEN concat_ws(' ', artist_norm, title_norm) = ? THEN 120
-                        WHEN title_norm = ? THEN 100
-                        WHEN starts_with(title_norm, ?) THEN 80
-                        WHEN contains(title_norm, ?) THEN 60
-                        ELSE 20
-                    END AS relevance
-                FROM searchable
-                WHERE {clauses}
-            ),
-            deduplicated AS (
-                SELECT *,
-                    ROW_NUMBER() OVER (
-                        PARTITION BY title_norm, artist_norm,
-                            musical_key, musical_mode,
-                            round(bpm)
-                        ORDER BY relevance DESC, track_id
-                    ) AS rn
-                FROM ranked
             )
             SELECT {COLS}
-            FROM deduplicated
-            WHERE rn = 1
-            ORDER BY relevance DESC,
-                length(track_name), track_id
-            LIMIT ?
+            FROM searchable
+            WHERE {clauses}
+            ORDER BY
+                CASE
+                    WHEN search_text = ? THEN 120
+                    WHEN concat_ws(
+                        ' ', artist_norm, title_norm
+                    ) = ? THEN 120
+                    WHEN title_norm = ? THEN 100
+                    WHEN starts_with(
+                        title_norm, ? || ' '
+                    ) THEN 80
+                    ELSE 20
+                END DESC,
+                length(track_name),
+                track_id
+            LIMIT 1000
         """, [
-            query, query, query, query, query,
-            *tokens, limit
+            *[" " + t + " " for t in tokens],
+            query, query, query, query
         ]).fetchall()
 
-    return {"tracks": [track(r) for r in rows]}
+    empty_source = {
+        "title": "",
+        "artists": "",
+        "spotifyId": ""
+    }
+
+    results = []
+
+    for row in rows:
+        t = track(row)
+
+        reason = rejection_reason(
+            empty_source, t,
+            remixes=True,
+            instrumentals=True,
+            live=True
+        )
+
+        if reason:
+            continue
+
+        title = search_normalize(alias(t["title"]))
+        artists = search_normalize(t["artists"])
+
+        clean_title = re.sub(
+            r"\b(feat|featuring|ft)\b.*$",
+            "", title
+        ).strip()
+
+        title_tokens = set(clean_title.split())
+        artist_tokens = set(artists.split())
+        query_tokens = set(tokens)
+
+        relevance = 0
+
+        if title == query or clean_title == query:
+            relevance = 200
+
+        if query in (
+            title + " " + artists,
+            artists + " " + title
+        ):
+            relevance = max(relevance, 300)
+
+        for split in range(1, len(tokens)):
+            left = " ".join(tokens[:split])
+            right = " ".join(tokens[split:])
+
+            for title_query, artist_query in [
+                (left, right), (right, left)
+            ]:
+                artist_words = set(artist_query.split())
+
+                if not artist_words <= artist_tokens:
+                    continue
+
+                if clean_title == title_query:
+                    relevance = max(relevance, 280)
+
+                elif title.startswith(title_query + " "):
+                    relevance = max(relevance, 220)
+
+        if title.startswith(query + " "):
+            relevance = max(relevance, 160)
+
+        if query_tokens <= title_tokens | artist_tokens:
+            relevance = max(relevance, 60)
+
+        # Preserve literal punctuation before alias ranking.
+        literal_title = re.sub(
+            r"\s*\(feat(?:uring)?\.?\s+.*$",
+            "", t["title"],
+            flags=re.I
+        ).strip().casefold()
+
+        if "!" in raw_query and literal_title == raw_query:
+            relevance = max(relevance, 350)
+
+        variant = bool(re.search(
+            r"\b(remix|remaster|remastered|live|"
+            r"instrumental|radio edit|extended mix|"
+            r"re recorded|original version)\b",
+            title
+        ))
+
+        if variant:
+            relevance -= 15
+
+        results.append((relevance, t))
+
+    results.sort(key=lambda item: (
+        -item[0],
+        len(item[1]["title"]),
+        item[1]["spotifyId"]
+    ))
+
+    unique = []
+
+    def dedup_title(t):
+        value = normalize(t["title"])
+
+        value = re.sub(
+            r"\b(?:\d{4}\s+)?remaster(?:ed)?"
+            r"(?:\s+\d{4})?$",
+            "", value
+        ).strip()
+
+        value = re.sub(
+            r"\boriginal version$", "", value
+        ).strip()
+
+        return value
+
+    for _, candidate in results:
+        duplicate = False
+
+        for previous in unique:
+            if candidate["spotifyId"] == previous["spotifyId"]:
+                duplicate = True
+                break
+
+            if dedup_title(candidate) != dedup_title(previous):
+                continue
+
+            if artist_set(candidate["artists"]) != artist_set(
+                previous["artists"]
+            ):
+                continue
+
+            a = candidate.get("duration") or 0
+            b = previous.get("duration") or 0
+
+            bpm_a = candidate.get("bpm") or 0
+            bpm_b = previous.get("bpm") or 0
+
+            if (
+                a > 0 and b > 0
+                and abs(a - b) <= 5
+                and bpm_a > 0 and bpm_b > 0
+                and abs(bpm_a - bpm_b) <= 2
+                and candidate["key"]
+                and candidate["key"] == previous["key"]
+            ):
+                duplicate = True
+                break
+
+        if not duplicate:
+            unique.append(candidate)
+
+        if len(unique) >= limit:
+            break
+
+    return {"tracks": unique}
 
 
 @app.post("/api/metadata")
