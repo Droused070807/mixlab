@@ -98,7 +98,7 @@ export default function App(){
         <label className="label">Spotify playlist URL</label><input className="field" placeholder="https://open.spotify.com/playlist/…" value={playlist} onChange={e=>setPlaylist(e.target.value)}/>
         <label className="label mt-3">Spotify developer client ID</label><input className="field" placeholder="32-character Client ID" value={client} onChange={e=>setClient(e.target.value)}/>
         <div className="mt-3 grid grid-cols-2 gap-2"><button className="btn" disabled={busy} onClick={async()=>{if(isConnected){spotify.disconnect();setConnected(false);notify('Spotify disconnected.');}else try{await spotify.connect(client);}catch(e){notify(e.message);}}}><Radio size={15}/>{isConnected?'Disconnect':'Connect Spotify'}</button><button className="btn-primary" disabled={busy||!isConnected} onClick={doImport}><Upload size={15}/> Import</button></div>
-        <p className="mt-2 text-[11px] leading-5 text-muted">{isConnected?'● Spotify connected':'Spotify PKCE redirect: http://127.0.0.1:8000/'}</p>
+        <p className="mt-2 text-[11px] leading-5 text-muted">{isConnected?'● Spotify connected':'Spotify PKCE redirect: '+location.origin+'/'}</p>
         <div className="mt-4 rounded-xl border border-line p-3"><div className="text-xs font-semibold">Metadata coverage</div><p className="mt-2 text-xs text-muted">{tracks.filter(t=>t.bpm>0).length}/{tracks.length} BPM · {tracks.filter(t=>t.key).length}/{tracks.length} key</p><button className="btn mt-3 w-full" disabled={busy||!isConnected||!tracks.some(t=>t.spotifyId&&(!t.bpm||!t.key))} onClick={enrich}><Sparkles size={15}/> Look up BPM &amp; key</button><p className="mt-2 text-[11px] text-muted">Requires Spotify audio-features access. Missing values stay unknown.</p></div>
         <div className="my-5 border-t border-line"/>
         <label className="label">Bulk import · Song | BPM | Key</label><textarea className="field" rows={3} placeholder={'Track — artist | 124 | 8A\nAnother — artist | 126 | 9A'} value={bulk} onChange={e=>setBulk(e.target.value)}/><button className="btn mt-2 w-full" onClick={bulkImport}>Import track list</button>
@@ -130,7 +130,7 @@ export default function App(){
         <button className="btn mt-5 w-full" onClick={copy}><Copy size={15}/> Copy transition settings</button>
       </section>
       <section className="panel"><h2 className="mb-3 text-lg font-bold">Mix intelligence</h2><p className="text-sm leading-7 text-[#c0cec3]">{tracks.length>=2?plan.reason:'Add two tracks to get a starting recommendation.'}</p><p className="mt-3 text-xs text-muted">Recommendations are heuristic, not audio analysis. Verify the transitions by listening in Spotify.</p><button disabled={tracks.length<2} className="btn mt-5" onClick={saveExport}><Download size={15}/> Export mix plan</button></section>
-    </article></main>
+    </article></main><footer className="mx-auto max-w-7xl px-5 py-6 text-center text-xs text-muted">BPM and key metadata provider: <a className="underline text-accent" href="https://getsongbpm.com/" target="_blank" rel="noopener noreferrer">GetSongBPM</a> (integration pending).</footer>
     {notice&&<div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[#457c52] bg-[#1b3927] px-4 py-3 text-sm text-white shadow-xl"><button className="float-right ml-4" onClick={()=>setNotice('')}>×</button>{notice}</div>}
   </div>;
 }
