@@ -268,6 +268,24 @@ def recommend(
             source_features.update(zip(STYLE_COLS, seed[-6:]))
         bpm = source["bpm"]
 
+        compatible_keys = [
+            (key, mode)
+            for key in range(12)
+            for mode in (0, 1)
+            if harmonic(source["key"], camelot(key, mode)) > 0
+        ]
+
+        key_filter = " OR ".join(
+            "(musical_key = ? AND musical_mode = ?)"
+            for _ in compatible_keys
+        )
+
+        key_params = [
+            value
+            for pair in compatible_keys
+            for value in pair
+        ]
+
         rows = db.execute(f"""
             SELECT {columns}
             FROM tracks
@@ -277,11 +295,13 @@ def recommend(
                 OR abs(bpm * 2 - ?) <= ?
                 OR abs(bpm / 2 - ?) <= ?
             )
+            AND ({key_filter})
         """, [
             id,
             bpm, tolerance,
             bpm, tolerance,
-            bpm, tolerance
+            bpm, tolerance,
+            *key_params
         ]).fetchall()
 
     results = []
@@ -448,27 +468,9 @@ def recommend(
             "harmonicCompatibility": key_score
         })
 
-        reasons, adjustment = explain(
-            source, candidate, adjusted,
-            difference, key_score
-        )
-
-        if familiar_artist and not shared:
-            reasons.append("Artist in your playlist")
-
-        if energy_delta is not None:
-            if energy_delta > 0.08:
-                reasons.append("Higher energy")
-            elif energy_delta < -0.08:
-                reasons.append("Lower energy")
-            else:
-                reasons.append("Similar energy")
-
-        if style_score is not None and style_score >= 85:
-            reasons.append("Similar audio characteristics")
-
-        candidate["reasons"] = reasons
-        candidate["tempoAdjustment"] = adjustment
+        candidate["_adjusted"] = adjusted
+        candidate["_difference"] = difference
+        candidate["_energy_delta"] = energy_delta
 
         results.append(candidate)
 
@@ -507,6 +509,35 @@ def recommend(
 
         if len(unique) >= limit:
             break
+
+    for candidate in unique:
+        adjusted = candidate.pop("_adjusted")
+        difference = candidate.pop("_difference")
+        energy_delta = candidate.pop("_energy_delta")
+
+        reasons, adjustment = explain(
+            source, candidate, adjusted,
+            difference, candidate["harmonicCompatibility"]
+        )
+
+        if candidate["familiarArtist"] and not candidate["sharedArtist"]:
+            reasons.append("Artist in your playlist")
+
+        if energy_delta is not None:
+            if energy_delta > 0.08:
+                reasons.append("Higher energy")
+            elif energy_delta < -0.08:
+                reasons.append("Lower energy")
+            else:
+                reasons.append("Similar energy")
+
+        style_score = candidate["styleScore"]
+
+        if style_score is not None and style_score >= 85:
+            reasons.append("Similar audio characteristics")
+
+        candidate["reasons"] = reasons
+        candidate["tempoAdjustment"] = adjustment
 
     return {
         "source": source,

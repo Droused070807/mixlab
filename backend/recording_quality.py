@@ -1,6 +1,9 @@
+from functools import lru_cache
+
 import re
 import unicodedata
 
+@lru_cache(maxsize=200000)
 def normalize(value):
     value = unicodedata.normalize("NFKD", str(value or "").casefold())
     value = "".join(c for c in value if not unicodedata.combining(c))
@@ -8,6 +11,7 @@ def normalize(value):
     return " ".join(re.sub(r"[^\w]+", " ", value).split())
 
 
+@lru_cache(maxsize=100000)
 def base_title(value):
     value = normalize(value)
 
@@ -26,12 +30,13 @@ def base_title(value):
     return value.strip()
 
 
+@lru_cache(maxsize=100000)
 def artist_set(value):
-    return {
+    return frozenset({
         normalize(a)
         for a in re.split(r"[;,]", value or "")
         if normalize(a)
-    }
+    })
 
 
 def rejection_reason(source, candidate,
@@ -106,6 +111,7 @@ def explain(source, candidate, adjusted, difference, key_score):
     return reasons, round(adjustment, 2)
 
 
+@lru_cache(maxsize=100000)
 def recording_title(value):
     title = base_title(value)
 
