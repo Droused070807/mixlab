@@ -60,6 +60,8 @@ export async function searchTracks(query, signal) {
     .map(t => ({
       spotifyId: t.id,
       isrc: t.external_ids?.isrc || '',
+      explicit: typeof t.explicit === 'boolean'
+        ? t.explicit : null,
       name: t.name + ' — ' +
         (t.artists || []).map(a => a.name).join(', '),
       title: t.name,

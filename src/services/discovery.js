@@ -1,78 +1,99 @@
 import * as spotify from './spotify.js';
 import * as catalog from './localCatalog.js';
+import { rankSearchResults } from './searchQuality.js';
 
-
-function deduplicateRecordings(tracks) {
-  const ids = new Set();
-  const recordings = new Set();
-
-  return tracks.filter(track => {
-    const id = track.spotifyId;
-    const isrc = (track.isrc || '').trim().toUpperCase();
-
-    const title = (track.title || track.name || '')
-      .normalize('NFKC').toLowerCase().trim();
-
-    const artists = (track.artistIds || []).join(';');
-
-    const signature = isrc
-      ? [isrc, title, artists].join('|')
-      : null;
-
-    if (id && ids.has(id)) return false;
-
-    if (signature && recordings.has(signature)) {
-      return false;
-    }
-
-    if (id) ids.add(id);
-    if (signature) recordings.add(signature);
-
-    return true;
-  });
+function checkAbort(signal) {
+  if (signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
 }
 
 export async function search(query, signal) {
   let warning = '';
 
+  checkAbort(signal);
+
   if (spotify.connected()) {
     try {
-      const results = deduplicateRecordings(
-        await spotify.searchTracks(query, signal)
-      );
+      const raw = await spotify.searchTracks(query, signal);
 
-      if (signal?.aborted) {
-        throw new DOMException('Aborted', 'AbortError');
+      checkAbort(signal);
+
+      const results = rankSearchResults(query, raw);
+
+      if (results.length) {
+        let tracks = results;
+
+        try {
+          const allReleases = results.flatMap(track => [
+            track,
+            ...(track.alternateReleases || [])
+          ]);
+
+          const enriched = await catalog.metadata(
+            allReleases, signal
+          );
+
+          checkAbort(signal);
+
+          const byId = new Map(
+            enriched.tracks.map(t => [t.spotifyId, t])
+          );
+
+          tracks = results.map(track => ({
+            ...(byId.get(track.spotifyId) || track),
+            alternateReleases: (
+              track.alternateReleases || []
+            ).map(alt => byId.get(alt.spotifyId) || alt)
+          }));
+        } catch (error) {
+          checkAbort(signal);
+          warning = 'Local BPM/key lookup unavailable.';
+        }
+
+        return {
+          tracks,
+          provider: 'Spotify',
+          warning,
+          popularityAvailable: tracks.some(
+            t => Number.isFinite(t.popularity)
+          )
+        };
       }
 
-      let tracks = results;
-
-      try {
-        const enriched = await catalog.metadata(results, signal);
-        tracks = enriched.tracks;
-      } catch (error) {
-        if (signal?.aborted) throw error;
-        warning = 'Local BPM/key lookup unavailable.';
-      }
-
-      return {
-        tracks,
-        provider: 'Spotify',
-        warning,
-        popularityAvailable: tracks.some(
-          t => Number.isFinite(t.popularity)
-        )
-      };
+      warning = raw.length
+        ? 'No usable Spotify recordings. Using local search.'
+        : 'No Spotify results. Using local search.';
 
     } catch (error) {
-      if (signal?.aborted) throw error;
-      warning = error.message + ' · Using local search.';
+      checkAbort(signal);
+
+      warning =
+        error.message + ' · Using local search.';
     }
+
   } else {
-    warning = 'Connect Spotify for live search and album artwork.';
+    warning =
+      'Connect Spotify for live search and album artwork.';
+  }
+
+  checkAbort(signal);
+
+  if (!import.meta.env.DEV) {
+    return {
+      tracks: [],
+      provider: 'Spotify',
+      warning: warning.replace(
+        /Using local search\./g,
+        'Local catalog unavailable here.'
+      ),
+      popularityAvailable: false
+    };
   }
 
   const data = await catalog.search(query, signal);
+
+  checkAbort(signal);
 
   return {
     ...data,

@@ -6,7 +6,15 @@ import * as discovery from './services/discovery.js';
 import * as spotify from './services/spotify.js';
 import {playlistMatches} from './services/playlistMix.js';
 
-function TrackRow({track, onSelect, onAdd, added}) {
+function hasMixMetadata(track) {
+  return Number.isFinite(Number(track.bpm)) &&
+    Number(track.bpm) > 0 &&
+    Boolean(track.key);
+}
+
+function TrackRow({track, onSelect, onAdd, added, addedIds}) {
+  const ready = hasMixMetadata(track);
+  const alternates = track.alternateReleases || [];
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-[#202722] p-3">
       <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#304033] text-accent">
@@ -38,6 +46,16 @@ function TrackRow({track, onSelect, onAdd, added}) {
           <span className="rounded bg-[#303831] px-2 py-1">
             {track.key || 'Key unknown'}
           </span>
+          {typeof track.explicit === 'boolean' && (
+            <span className="rounded bg-[#303831] px-2 py-1 text-muted">
+              {track.explicit ? 'Explicit' : 'Clean'}
+            </span>
+          )}
+          {!ready && (
+            <span className="rounded bg-amber-500/10 px-2 py-1 text-amber-400">
+              Metadata required
+            </span>
+          )}
           {Number.isFinite(track.popularity) &&
             <span className="rounded bg-[#303831] px-2 py-1">
               Popularity {track.popularity}/100
@@ -91,8 +109,11 @@ function TrackRow({track, onSelect, onAdd, added}) {
       )}
 
       <button className="btn"
+        title={ready
+          ? 'Find compatible tracks'
+          : 'View missing metadata requirements'}
         onClick={()=>onSelect(track)}>
-        Find mixes
+        {ready ? 'Find mixes' : 'View details'}
       </button>
 
       <a href={track.url} target="_blank"
@@ -105,6 +126,29 @@ function TrackRow({track, onSelect, onAdd, added}) {
               onClick={() => onAdd(track)}>
         <Plus size={15}/>{added ? 'Added' : 'Add'}
       </button>
+
+      {alternates.length > 0 && (
+        <details className="order-last w-full border-t border-line pt-2">
+          <summary className="cursor-pointer text-xs text-muted">
+            {alternates.length} alternate
+            {alternates.length === 1 ? ' release' : ' releases'}
+          </summary>
+          <p className="my-2 text-xs text-muted">
+            Similar releases grouped by recording metadata.
+          </p>
+          <div className="space-y-2">
+            {alternates.map(alt => (
+              <TrackRow
+                key={alt.spotifyId}
+                track={alt}
+                added={addedIds?.has(alt.spotifyId)}
+                addedIds={addedIds}
+                onSelect={onSelect}
+                onAdd={onAdd}/>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }
@@ -173,11 +217,11 @@ export default function Discover({tracks, onAdd}) {
   useEffect(() => {
     if (!seed) return;
 
-    if (!seed.bpm || !seed.key) {
+    if (!hasMixMetadata(seed)) {
       setLoading(false);
       setMatches([]);
       setMatchError(
-        'BPM and key are unavailable for this recording.'
+        'This recording needs BPM and musical key before compatible mixes can be calculated.'
       );
       return;
     }
@@ -238,6 +282,7 @@ export default function Discover({tracks, onAdd}) {
     <TrackRow key={t.spotifyId}
       track={t}
       added={added.has(t.spotifyId)}
+      addedIds={added}
       onSelect={setSeed}
       onAdd={onAdd}/>
   );
@@ -318,6 +363,28 @@ export default function Discover({tracks, onAdd}) {
               </div>
             </div>
 
+            {!hasMixMetadata(seed) && (
+              <div className="space-y-2 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+                <div className="text-sm font-semibold text-amber-400">
+                  Audio metadata required
+                </div>
+                <p className="text-xs text-muted">
+                  This song is available in search, but its BPM
+                  or musical key is missing from our catalog.
+                  You can still add it to your playlist.
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <span className="rounded bg-[#303831] px-2 py-1">
+                    BPM: {seed.bpm > 0 ? 'Available' : 'Missing'}
+                  </span>
+                  <span className="rounded bg-[#303831] px-2 py-1">
+                    Key: {seed.key ? 'Available' : 'Missing'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {hasMixMetadata(seed) && <>
             <div className="grid grid-cols-2 gap-2">
               <button
                 className={scope==='catalog'?'btn-primary':'btn'}
@@ -429,6 +496,7 @@ export default function Discover({tracks, onAdd}) {
               Energy preferences affect balanced and familiar rankings.
               Genre and actual audio transitions are not analyzed.
             </p>
+            </>}
           </> : <p className="py-12 text-center text-sm text-muted">
             Select a search result to discover compatible songs.
           </p>}
