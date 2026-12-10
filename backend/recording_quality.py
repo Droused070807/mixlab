@@ -15,6 +15,9 @@ def base_title(value):
         r"\b(karaoke|tribute|cover version|"
         r"instrumental|remastered|remaster|"
         r"radio edit|extended mix|club mix|"
+        r"original version|original mix|original edit|"
+        r"vocal edit|vocal mix|album version|"
+        r"single version|radio version|"
         r"remix|sped up|slowed|live version|"
         r"originally performed by|made famous by)\b.*$",
         "", value
@@ -49,7 +52,7 @@ def rejection_reason(source, candidate,
     if re.search(blocked, title + " " + artists):
         return "unwanted_recording"
 
-    if base_title(source["title"]) == base_title(candidate["title"]):
+    if same_recording(source, candidate):
         return "same_song"
 
     if not remixes and re.search(
@@ -101,3 +104,52 @@ def explain(source, candidate, adjusted, difference, key_score):
     )
 
     return reasons, round(adjustment, 2)
+
+
+def recording_title(value):
+    title = base_title(value)
+
+    # Remove common credited version suffixes.
+    title = re.sub(
+        r"\b(feat|featuring|ft)\b.*$", "", title
+    )
+
+    return title.strip()
+
+
+def same_recording(a, b):
+    if a.get("spotifyId") and a.get("spotifyId") == b.get("spotifyId"):
+        return True
+
+    aa = artist_set(a.get("artists"))
+    ba = artist_set(b.get("artists"))
+
+    if not aa.intersection(ba):
+        return False
+
+    at = recording_title(a.get("title"))
+    bt = recording_title(b.get("title"))
+
+    if at and at == bt:
+        return True
+
+    credited = aa.union(ba)
+
+    def strip_credit(title, original):
+        if not re.search(
+            r"\b(vocal edit|vocal mix|original mix|remix)\b",
+            normalize(original)
+        ):
+            return title
+
+        for artist in sorted(credited, key=len, reverse=True):
+            for suffix in (artist + "s", artist):
+                if title.endswith(" " + suffix):
+                    return title[:-len(suffix)].strip()
+
+        return title
+
+    at = strip_credit(at, a.get("title"))
+    bt = strip_credit(bt, b.get("title"))
+
+    return bool(at and at == bt)

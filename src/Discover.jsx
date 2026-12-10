@@ -80,6 +80,13 @@ function TrackRow({track, onSelect, onAdd, added}) {
             {track.score}<span className="text-xs text-muted">/100</span>
           </div>
           <div className="text-[10px] text-muted">Mix score</div>
+          {Number.isFinite(track.styleScore) && (
+            <div className="mt-1 text-xs text-muted">
+              Style <span className="font-semibold text-accent">
+                {Math.round(track.styleScore)}/100
+              </span>
+            </div>
+          )}
         </div>
       )}
 
@@ -112,6 +119,7 @@ export default function Discover({tracks, onAdd}) {
   const [matches, setMatches] = useState([]);
   const [tolerance, setTolerance] = useState(6);
   const [ranking, setRanking] = useState('balanced');
+  const [style, setStyle] = useState('similar');
   const [energy, setEnergy] = useState('maintain');
   const [diversity, setDiversity] = useState(true);
   const [remixes, setRemixes] = useState(true);
@@ -190,7 +198,7 @@ export default function Discover({tracks, onAdd}) {
       tolerance,
       controller.signal,
       {
-        ranking, remixes, instrumentals, live, energy, diversity,
+        ranking, remixes, instrumentals, live, energy, diversity, style,
         familiar: [...new Set(tracks.map(t =>
           t.artists || t.name.split(' — ').slice(1).join(' — ')
         ).filter(Boolean))].join(';').slice(0, 8000)
@@ -222,7 +230,7 @@ export default function Discover({tracks, onAdd}) {
     });
 
     return () => controller.abort();
-  }, [seed, tolerance, scope, tracks, ranking, remixes, instrumentals, live, energy, diversity]);
+  }, [seed, tolerance, scope, tracks, ranking, remixes, instrumentals, live, energy, diversity, style]);
 
   const added = new Set(tracks.map(t => t.spotifyId));
 
@@ -341,6 +349,20 @@ export default function Discover({tracks, onAdd}) {
                   <option value="familiar">Familiar artists</option>
                   <option value="harmonic">Harmonic compatibility</option>
                 </select>
+
+                <label className="label">Musical style</label>
+                <select className="field" value={style}
+                  onChange={e => setStyle(e.target.value)}>
+                  <option value="similar">Similar style</option>
+                  <option value="strict">Prioritize similar style</option>
+                  <option value="cross">Cross-style mixing</option>
+                  <option value="legacy">Classic V8.6 ranking</option>
+                </select>
+                <p className="text-xs text-muted">
+                  {ranking === 'harmonic'
+                    ? 'Harmonic mode ignores style when ranking.'
+                    : 'Compare audio characteristics, not verified genres.'}
+                </p>
 
                 <label className="label">Energy progression</label>
 

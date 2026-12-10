@@ -203,6 +203,20 @@ def metadata(body: MetadataRequest):
         "requested": len(set(body.ids))
     }
 
+from backend.style_similarity import style_similarity
+from backend.recording_quality import same_recording
+from pathlib import Path as StylePath
+
+STYLE_DB = (
+    StylePath(__file__).resolve().parents[1]
+    / "research/data/mixlab_v87.duckdb"
+)
+
+STYLE_COLS = (
+    "valence", "acousticness", "instrumentalness",
+    "speechiness", "liveness", "loudness"
+)
+
 @app.get("/api/recommend")
 def recommend(
     id: str,
@@ -214,11 +228,29 @@ def recommend(
     ranking: str = Query("balanced", pattern="^(balanced|harmonic|familiar)$"),
     energy: str = Query("maintain", pattern="^(maintain|up|down)$"),
     diversity: bool = True,
-    familiar: str = Query("", max_length=8000)
+    familiar: str = Query("", max_length=8000),
+    style: str = Query(
+        "legacy",
+        pattern="^(legacy|strict|similar|cross)$"
+    )
 ):
-    with connection() as db:
+    import duckdb
+
+    style_enabled = style != "legacy"
+
+    if style_enabled and not STYLE_DB.exists():
+        raise HTTPException(503, "Style catalog unavailable")
+
+    columns = COLS
+    if style_enabled:
+        columns += ", " + ", ".join(STYLE_COLS)
+
+    with (
+        duckdb.connect(str(STYLE_DB), read_only=True)
+        if style_enabled else connection()
+    ) as db:
         seed = db.execute(f"""
-            SELECT {COLS}
+            SELECT {columns}
             FROM tracks
             WHERE track_id=?
         """, [id]).fetchone()
@@ -226,11 +258,18 @@ def recommend(
         if not seed:
             raise HTTPException(404, "Track not found")
 
-        source = track(seed)
+        source = track(seed[:-6] if style_enabled else seed)
+
+        source_features = {
+            "danceability": source["danceability"]
+        }
+
+        if style_enabled:
+            source_features.update(zip(STYLE_COLS, seed[-6:]))
         bpm = source["bpm"]
 
         rows = db.execute(f"""
-            SELECT {COLS}
+            SELECT {columns}
             FROM tracks
             WHERE track_id != ?
             AND (
@@ -251,7 +290,7 @@ def recommend(
     seed_artists = artist_set(source["artists"])
 
     for row in rows:
-        candidate = track(row)
+        candidate = track(row[:-6] if style_enabled else row)
 
         reason = rejection_reason(
             source, candidate, remixes, instrumentals, live
@@ -358,7 +397,43 @@ def recommend(
                 energy_weight * progression
             )
 
+        style_score = None
+        style_coverage = None
+
+        if style_enabled:
+            target_features = {
+                "danceability": candidate["danceability"]
+            }
+            target_features.update(zip(STYLE_COLS, row[-6:]))
+
+            style_result = style_similarity(
+                source_features, target_features
+            )
+
+            style_score = style_result["score"]
+            style_coverage = style_result["coverage"]
+
+            if style_score is not None and ranking != "harmonic":
+                sw = {
+                    "strict": 0.40,
+                    "similar": 0.30,
+                    "cross": 0.05
+                }[style]
+
+                rw = 0.25 if ranking == "familiar" else 0.10
+                ew = 0.25 if directional else 0.15
+                cw = 1 - sw - rw - ew
+
+                rank_score = (
+                    cw * score +
+                    sw * style_score +
+                    rw * relevance +
+                    ew * progression
+                )
+
         candidate.update({
+            "styleScore": style_score,
+            "styleCoverage": style_coverage,
             "score": round(score, 1),
             "rankScore": round(rank_score, 3),
             "energyDelta": (
@@ -389,6 +464,9 @@ def recommend(
             else:
                 reasons.append("Similar energy")
 
+        if style_score is not None and style_score >= 85:
+            reasons.append("Similar audio characteristics")
+
         candidate["reasons"] = reasons
         candidate["tempoAdjustment"] = adjustment
 
@@ -408,7 +486,11 @@ def recommend(
             tuple(sorted(artist_set(item["artists"])))
         )
 
-        if signature in seen:
+        if signature in seen or any(
+            same_recording(item, previous)
+            for previous in unique
+        ):
+            rejected["duplicate_recording"] += 1
             continue
 
         artists = artist_set(item["artists"])
@@ -431,6 +513,8 @@ def recommend(
         "recommendations": unique,
         "popularityAvailable": False,
         "ranking": ranking,
+        "style": style,
+        "styleAvailable": style_enabled,
         "energy": energy,
         "diversity": diversity,
         "filtered": dict(rejected),
