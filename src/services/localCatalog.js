@@ -110,3 +110,54 @@ export async function metadata(tracks, signal) {
 
   return {tracks: next, updated};
 }
+
+
+export async function profile(tracks, signal) {
+  return request('profile', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    signal,
+    body: JSON.stringify({
+      tracks: tracks
+        .filter(t => t.spotifyId)
+        .slice(0, 1000)
+        .map(t => ({
+          spotifyId: t.spotifyId,
+          catalogId: t.catalogId || null,
+          name: t.name || '',
+          artists: t.artists || ''
+        }))
+    })
+  });
+}
+
+export async function personalizedRecommend(
+  id,
+  tolerance,
+  tracks,
+  strength,
+  signal,
+  preferences = {}
+) {
+  return request('recommend/personalized', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    signal,
+    body: JSON.stringify({
+      ...preferences,
+      id,
+      tolerance,
+      limit: 30,
+      strength,
+      tracks: tracks
+        .filter(t => t.spotifyId)
+        .slice(0, 1000)
+        .map(t => ({
+          spotifyId: t.spotifyId,
+          catalogId: t.catalogId || null,
+          name: t.name || '',
+          artists: t.artists || ''
+        }))
+    })
+  });
+}

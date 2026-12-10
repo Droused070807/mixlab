@@ -392,6 +392,39 @@ def recommend(
         pattern="^(legacy|strict|similar|cross)$"
     )
 ):
+    return _recommend(
+        id=id,
+        limit=limit,
+        tolerance=tolerance,
+        remixes=remixes,
+        instrumentals=instrumentals,
+        live=live,
+        ranking=ranking,
+        energy=energy,
+        diversity=diversity,
+        familiar=familiar,
+        style=style
+    )
+
+
+def _recommend(
+    id: str,
+    limit: int = Query(20, ge=1, le=50),
+    tolerance: float = Query(6, ge=1, le=15),
+    remixes: bool = True,
+    instrumentals: bool = False,
+    live: bool = False,
+    ranking: str = Query("balanced", pattern="^(balanced|harmonic|familiar)$"),
+    energy: str = Query("maintain", pattern="^(maintain|up|down)$"),
+    diversity: bool = True,
+    familiar: str = Query("", max_length=8000),
+    style: str = Query(
+        "legacy",
+        pattern="^(legacy|strict|similar|cross)$"
+    ),
+    personal_profile=None,
+    personal_strength=0.0
+):
     import duckdb
 
     style_enabled = style != "legacy"
@@ -609,7 +642,42 @@ def recommend(
                     ew * progression
                 )
 
+        personal = {
+            "artistAffinity": None,
+            "tasteSimilarity": None,
+            "personalScore": None
+        }
+
+        base_rank = rank_score
+
+        if personal_profile is not None:
+            personal_features = {
+                "energy": candidate["energy"],
+                "danceability": candidate["danceability"]
+            }
+
+            if style_enabled:
+                personal_features.update(
+                    zip(STYLE_COLS, row[-6:])
+                )
+
+            personal = candidate_personalization(
+                personal_features,
+                candidate_artists,
+                personal_profile
+            )
+
+            if ranking != "harmonic":
+                rank_score = compatibility_first_rank(
+                    rank_score,
+                    personal["personalScore"],
+                    score,
+                    personal_strength
+                )
+
         candidate.update({
+            **personal,
+            "baseRankScore": round(base_rank, 3),
             "styleScore": style_score,
             "styleCoverage": style_coverage,
             "score": round(score, 1),
@@ -741,3 +809,91 @@ def match_tracks(body: MatchRequest):
         ),
         "requested": len(body.tracks)
     }
+
+
+# V8.9B — Personal playlist profile
+from pydantic import BaseModel, Field
+from backend.playlist_profile import create_playlist_profile
+
+
+class ProfileTrack(BaseModel):
+    spotifyId: str = Field(min_length=1, max_length=128)
+    catalogId: str | None = Field(default=None, max_length=128)
+    name: str = Field(default="", max_length=1000)
+    artists: str = Field(default="", max_length=1000)
+
+
+class PlaylistProfileRequest(BaseModel):
+    tracks: list[ProfileTrack] = Field(max_length=1000)
+
+
+@app.post("/api/profile")
+def playlist_profile(request: PlaylistProfileRequest):
+    return create_playlist_profile(
+        [t.model_dump() for t in request.tracks],
+        STYLE_DB
+    )
+
+
+# V8.9C — Personalized recommendations
+from backend.personal_taste import (
+    candidate_personalization,
+    personalized_rank,
+    protected_personalized_rank,
+    compatibility_first_rank
+)
+
+
+class PersonalizedRecommendationRequest(PlaylistProfileRequest):
+    id: str = Field(min_length=1, max_length=128)
+    limit: int = Field(default=30, ge=1, le=100)
+    tolerance: float = Field(default=6, ge=1, le=15)
+    strength: float = Field(default=0.25, ge=0, le=0.60)
+    ranking: str = "balanced"
+    style: str = "similar"
+    energy: str = "maintain"
+    diversity: bool = True
+    remixes: bool = True
+    instrumentals: bool = False
+    live: bool = False
+    familiar: str = Field(default="", max_length=8000)
+
+
+@app.post("/api/recommend/personalized")
+def personalized_recommend(request: PersonalizedRecommendationRequest):
+    if request.ranking not in ("balanced", "familiar", "harmonic"):
+        raise HTTPException(422, "Invalid ranking")
+
+    if request.style not in ("legacy", "similar", "strict", "cross"):
+        raise HTTPException(422, "Invalid style")
+
+    if request.energy not in ("maintain", "up", "down"):
+        raise HTTPException(422, "Invalid energy")
+
+    profile = create_playlist_profile(
+        [t.model_dump() for t in request.tracks],
+        STYLE_DB
+    )
+
+    params = request.model_dump(
+        exclude={"tracks", "strength"}
+    )
+
+    result = _recommend(
+        **params,
+        personal_profile=profile,
+        personal_strength=request.strength
+    )
+
+    result["personalization"] = {
+        "strength": request.strength,
+        "applied": (
+            request.strength > 0
+            and request.ranking != "harmonic"
+            and profile["playlistTracks"] > 0
+        ),
+        "playlistTracks": profile["playlistTracks"],
+        "metadataCoverage": profile["metadataCoverage"]
+    }
+
+    return result
