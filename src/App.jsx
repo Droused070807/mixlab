@@ -5,6 +5,7 @@ import * as spotify from './services/spotify.js';
 import {enrichTracks} from './services/archive.js';
 import * as localCatalog from './services/localCatalog.js';
 import Discover from './Discover.jsx';
+import AudioLab from './AudioLab.jsx';
 
 function readSaved(){try{const value=JSON.parse(localStorage.getItem('mixlab'));if(value&&Array.isArray(value.tracks))return {tracks:value.tracks,plans:value.plans||{}};}catch{}return {tracks:[],plans:{}};}
 function Waveform({category,preset,length}){
@@ -188,7 +189,7 @@ export default function App(){
     <header className="border-b border-line bg-[#111713]"><div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-5">
       <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-night"><AudioLines size={24}/></span><span className="text-3xl font-extrabold tracking-tighter">mixlab<span className="text-accent">.</span></span></div>
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {['Studio','Discover'].map(item=>
+        {['Studio','Discover','Audio Lab'].map(item=>
           <button key={item}
             className={page===item?'btn-primary':'btn'}
             onClick={()=>setPage(item)}>{item}</button>
@@ -198,7 +199,9 @@ export default function App(){
         </span>
       </div>
     </div></header>
-    {page==='Discover'
+    {page==='Audio Lab'
+      ? <AudioLab/>
+      : page==='Discover'
       ? <Discover tracks={tracks} onAdd={addDiscovered}/>
       : <main className="mx-auto grid max-w-[1500px] gap-6 px-4 py-7 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)]">
     <aside className="space-y-5">

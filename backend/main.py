@@ -897,3 +897,9 @@ def personalized_recommend(request: PersonalizedRecommendationRequest):
     }
 
     return result
+
+
+# V9.1C local audio API
+from backend.audio_api import router as audio_router
+
+app.include_router(audio_router)
