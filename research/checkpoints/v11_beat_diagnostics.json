@@ -1,0 +1,66 @@
+[
+  {
+    "step": "startup",
+    "elapsedSeconds": 0.02,
+    "exitStatus": 0,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "numpy",
+    "elapsedSeconds": 20.004,
+    "exitStatus": null,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": true
+  },
+  {
+    "step": "torch",
+    "elapsedSeconds": 45.009,
+    "exitStatus": null,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": true
+  },
+  {
+    "step": "torchaudio",
+    "elapsedSeconds": 45.006,
+    "exitStatus": null,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": true
+  },
+  {
+    "step": "beat_this",
+    "elapsedSeconds": 0.017,
+    "exitStatus": 0,
+    "stdout": "/Users/huntergray/Desktop/mixlab/.venv-music-ai/lib/python3.12/site-packages/beat_this/__init__.py\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "checkpoint",
+    "elapsedSeconds": 0.104,
+    "exitStatus": 0,
+    "stdout": "81058141 8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "construct",
+    "elapsedSeconds": 45.007,
+    "exitStatus": null,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": true
+  },
+  {
+    "step": "known_inference",
+    "elapsedSeconds": 45.009,
+    "exitStatus": null,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": true
+  }
+]

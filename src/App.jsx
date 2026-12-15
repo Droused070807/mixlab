@@ -4,6 +4,7 @@ import {catalog,colors,defaults,validate,parseBulk,generate,reorder} from './ser
 import * as spotify from './services/spotify.js';
 import {enrichTracks} from './services/archive.js';
 import * as localCatalog from './services/localCatalog.js';
+import MyMusic from './MyMusic.jsx';
 import Discover from './Discover.jsx';
 import AudioLab from './AudioLab.jsx';
 
@@ -189,7 +190,7 @@ export default function App(){
     <header className="border-b border-line bg-[#111713]"><div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-5">
       <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-night"><AudioLines size={24}/></span><span className="text-3xl font-extrabold tracking-tighter">mixlab<span className="text-accent">.</span></span></div>
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {['Studio','Discover','Audio Lab'].map(item=>
+        {['Studio','My Music','Discover','Audio Lab'].map(item=>
           <button key={item}
             className={page===item?'btn-primary':'btn'}
             onClick={()=>setPage(item)}>{item}</button>
@@ -199,7 +200,7 @@ export default function App(){
         </span>
       </div>
     </div></header>
-    {page==='Audio Lab'
+    {page==='My Music' ? <MyMusic tracks={tracks}/> : page==='Audio Lab'
       ? <AudioLab/>
       : page==='Discover'
       ? <Discover tracks={tracks} onAdd={addDiscovered}/>

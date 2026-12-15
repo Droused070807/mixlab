@@ -1,3 +1,5 @@
+import PairPicker from './PairPicker.jsx';
+import TransitionPreview from './TransitionPreview.jsx';
 import {useEffect,useRef,useState} from 'react';
 import {
   AudioLines,Play,Pause,SkipBack,Volume2,
@@ -264,6 +266,11 @@ function Deck({label,tracks,id,onSelect,color,mixGain}){
             {track?.title||'No track selected'}
           </h3>
           <p className="text-sm text-muted">{track?.artist}</p>
+          {track?.credit && <p className="text-xs text-muted">
+            <a className="underline" href={track.credit.page} target="_blank" rel="noreferrer">Source · {track.credit.artist}</a>
+            {' / '}
+            <a className="underline" href={track.credit.license} target="_blank" rel="noreferrer">CC BY</a>
+          </p>}
         </div>
         <div className="text-right">
           <div className="text-2xl font-bold tabular-nums" style={{color}}>
@@ -402,6 +409,7 @@ export default function AudioLab(){
   const [tracks,setTracks]=useState([]);
   const [a,setA]=useState('');
   const [b,setB]=useState('');
+  function chooseStart(id){ setA(id); setB(''); }
   const [crossfade,setCrossfade]=useState(.5);
   const [refresh,setRefresh]=useState(0);
   const [loading,setLoading]=useState(true);
@@ -431,7 +439,7 @@ export default function AudioLab(){
           ?old:list[0]?.audioId||'');
 
         setB(old=>list.some(t=>t.audioId===old)
-          ?old:list[1]?.audioId||'');
+          ?old:'');
 
         setLoading(false);
       })
@@ -457,7 +465,7 @@ export default function AudioLab(){
           </div>
           <h1 className="text-3xl font-bold">Audio Lab</h1>
           <p className="mt-2 text-sm text-muted">
-            Real waveforms. Real audio. Manual mixing.
+            Choose two recordings to compare automatic transitions or mix manually.
           </p>
         </div>
         <button
@@ -475,12 +483,15 @@ export default function AudioLab(){
             {tracks.length} analyzed local recordings
           </p>
 
+          {tracks.length >= 2 ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
+            <p className="text-muted">Analyze two local recordings to unlock previews.</p>}
+          {a && b && <TransitionPreview key={a+b} a={a} b={b}/>}
           <div className="grid gap-5 xl:grid-cols-2">
             <Deck
               label="A"
               tracks={tracks}
               id={a}
-              onSelect={setA}
+              onSelect={chooseStart}
               color="#36dc86"
               mixGain={Math.cos(crossfade*Math.PI/2)}
             />
@@ -524,7 +535,7 @@ export default function AudioLab(){
 
           <p className="text-center text-xs text-muted">
             Measured audio waveforms · Detected beats ·
-            Manual playback · Automatic synchronization pending
+            Independent manual decks · Tempo matching applies to previews only
           </p>
         </>
       )}

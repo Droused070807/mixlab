@@ -1,0 +1,39 @@
+{
+  "filename": "KaizanBlu - Mirage.mp3",
+  "originalSamples": 6983324,
+  "stemSamples": 6981070,
+  "windows": [
+    {
+      "positionSeconds": 2.0,
+      "lagSamples": 971,
+      "lagMs": 22.01814058956916
+    },
+    {
+      "positionSeconds": 37.575215419501134,
+      "lagSamples": 971,
+      "lagMs": 22.01814058956916
+    },
+    {
+      "positionSeconds": 73.15045351473923,
+      "lagSamples": 971,
+      "lagMs": 22.01814058956916
+    },
+    {
+      "positionSeconds": 108.72566893424036,
+      "lagSamples": 971,
+      "lagMs": 22.01814058956916
+    },
+    {
+      "positionSeconds": 144.30090702947845,
+      "lagSamples": 971,
+      "lagMs": 22.01814058956916
+    }
+  ],
+  "medianOffsetSamples": 971,
+  "offsetSpreadSamples": 0,
+  "alignedMetrics": {
+    "snrDb": 40.4630635494918,
+    "correlation": 0.9999556817856768
+  },
+  "fixedOffsetHypothesis": true
+}

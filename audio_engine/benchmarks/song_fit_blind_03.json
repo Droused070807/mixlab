@@ -1,0 +1,221 @@
+[
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.48762,
+      "duration": 7.10531,
+      "ratio": 0.9967426664403464,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 10,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Kevin MacLeod - Getting it Done.mp3",
+    "file": "01.wav",
+    "sha256": "d708c68019380b309ccfdc7d0af98df567dd6d825bc49fdf2b4a4e4b6255bf92",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+    "picks": [
+      "Classic",
+      "Two-stage"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 2.15946,
+      "duration": 7.50005,
+      "ratio": 1.0000013333262208,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 27,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Diego Poblets - 01 - Diego Poblets - Pleasure (full version).mp3",
+    "file": "02.wav",
+    "sha256": "76a1b70197c89c4e4039dcf0456f5f38f54df53d3c708ddfa329e0f9fe4024a2",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+    "incomingAudioId": "16b75c5bc9788f90b587d2967ca8d63fdb2df8b2a433d0302ccba91010862184",
+    "picks": [
+      "Classic",
+      "Hybrid",
+      "Two-stage"
+    ],
+    "cue": {
+      "startA": 204.6839,
+      "startB": 4.34213,
+      "duration": 7.50005,
+      "ratio": 0.9847560775457437,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Niva - Hologram Crush.mp3",
+    "incoming": "Kevin MacLeod - Special Spotlight.mp3",
+    "file": "03.wav",
+    "sha256": "fc6772bbc3656189897461058ea0b9baff97fe2f7ba1ca8aaf617f6d9a3259a8",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+    "picks": [
+      "Hybrid"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.53406,
+      "duration": 7.50005,
+      "ratio": 0.9847573705315275,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 27,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Bist & Domino - 1. Bist & Domino - A Clown With The Trumpet (original version).mp3",
+    "file": "04.wav",
+    "sha256": "837a28921a7d64a2f784fae8f8c76b15d58347ac402cd576e870e90cceda27cc",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+    "picks": [
+      "Two-stage"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.53406,
+      "duration": 7.38395,
+      "ratio": 0.969513428061984,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 26,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Bist & Domino - 1. Bist & Domino - A Clown With The Trumpet (original version).mp3",
+    "file": "05.wav",
+    "sha256": "b281f619dab87813c32a91a46ab06c1b471865fa1811b8666dd45d06599064f0",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+    "picks": [
+      "Two-stage"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 1.09134,
+      "duration": 7.10531,
+      "ratio": 0.9622654030233185,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 10,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Le Flouriste - A.M. Original.mp3",
+    "file": "06.wav",
+    "sha256": "f748d3f18b6e4dcf9891f7cdd4a766c2a9ce15e692e7e7023781bdb982700245",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+    "picks": [
+      "Hybrid"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 2.15946,
+      "duration": 7.38395,
+      "ratio": 0.9845214158857819,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 26,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Diego Poblets - 01 - Diego Poblets - Pleasure (full version).mp3",
+    "file": "07.wav",
+    "sha256": "433a695fce21c3ee722a25cdfd3f099a533354f43115d23633531c700db50992",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 4,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.06966,
+      "duration": 7.38395,
+      "ratio": 0.9695134280619839,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 26,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Bist & Domino - 2. Bist & Domino - The Sleep of Reason (original version) nyb 026.mp3",
+    "file": "08.wav",
+    "sha256": "703e734157c80e8a5214589876e08b7ca43ecc79bf2736b9a217697d02eb0dc6",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 4,
+    "transitionRating": 5
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "3709702bf89b0116cd3e78ee2aa52236cce0e4f4a90e0dc217d45b5e8acbb9a2",
+    "picks": [
+      "Hybrid"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.06966,
+      "duration": 7.10531,
+      "ratio": 0.9652996374000952,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 10,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Shopping Zombies - Change it.mp3",
+    "file": "09.wav",
+    "sha256": "14bc8ca02e82e9acb486c4ee3daff42695c408f935cbbd35b0aae9ad0110e153",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 2
+  }
+]

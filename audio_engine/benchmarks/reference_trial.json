@@ -1,0 +1,398 @@
+{
+  "references": [
+    {
+      "outgoing": "Where You Are — John Summit, HAYLA",
+      "incoming": "Beauty and a Beat — Justin Bieber, Nicki Minaj",
+      "keyAllowed": true,
+      "tempoGap": 0.015873015873015817,
+      "energyGap": 0.01100000000000001,
+      "danceGap": 0.041999999999999926
+    },
+    {
+      "outgoing": "Club Can't Handle Me — Flo Rida",
+      "incoming": "On the Floor — Jennifer Lopez",
+      "keyAllowed": false,
+      "tempoGap": 0.01586309291240129,
+      "energyGap": 0.09199999999999997,
+      "danceGap": 0.11399999999999999
+    },
+    {
+      "outgoing": "It's That Time (FISHER Remix) — Marlon Hoffstadt",
+      "incoming": "Memories — David Guetta"
+    },
+    {
+      "outgoing": "Ain't In LA — ADÉLA",
+      "incoming": "Close to Me — Ellie Goulding"
+    },
+    {
+      "outgoing": "Dior — MK, Chrystal",
+      "incoming": "Get Ready, Ready — DJ Jubilee"
+    },
+    {
+      "outgoing": "Sexy and I Know It — LMFAO",
+      "incoming": "Shots — LMFAO",
+      "keyAllowed": false,
+      "tempoGap": 0.015382248884787009,
+      "energyGap": 0.0050000000000000044,
+      "danceGap": 0.118
+    },
+    {
+      "outgoing": "Where You Are — John Summit, HAYLA",
+      "incoming": "Shiver — John Summit, HAYLA"
+    },
+    {
+      "outgoing": "Vogue — Don Toliver",
+      "incoming": "Don't Stop the Music — Rihanna"
+    },
+    {
+      "outgoing": "Fancy Footwork — Chromeo",
+      "incoming": "Free Your Mind — Prospa"
+    }
+  ],
+  "benchmarkFeatures": {
+    "Rhythm": 0.7070807370593108,
+    "Tone": 0.2910132829419755,
+    "Texture": 0.7614411280298159,
+    "Level": 0.9055571350401033,
+    "Tempo": 0.7999999999999943,
+    "CLAP": 0.6874264881891446,
+    "EffNet": 0.6834862959251773
+  },
+  "tempoLimit": 0.02587301587301582,
+  "ratings": 42,
+  "results": {
+    "classic": {
+      "points": 13,
+      "comparisons": 32,
+      "seedMean": 0.17333333333333334
+    },
+    "personal": {
+      "points": 14,
+      "comparisons": 32,
+      "seedMean": 0.18666666666666668
+    },
+    "trial": {
+      "points": 15,
+      "comparisons": 32,
+      "seedMean": 0.24222222222222223
+    }
+  },
+  "picks": [
+    {
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "cue": {
+        "startA": 131.30884,
+        "startB": 0.53406,
+        "duration": 7.50005,
+        "ratio": 0.9847573705315275,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.8597552821458727,
+      "trial": 0.7985761268146622,
+      "features": {
+        "Rhythm": 0.9503647275758067,
+        "Tone": 0.7666902088352325,
+        "Texture": 0.9667896800215879,
+        "Level": 0.7244577499706379,
+        "Tempo": 0.8094671316440931,
+        "CLAP": 0.47226390943282087,
+        "EffNet": 0.39483072301023875
+      },
+      "picks": [
+        "classic"
+      ]
+    },
+    {
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "d45694a6445bf0e149521b5cd6f9c1b7ef12ad30bd1f1d728692b8c2627524f5",
+      "cue": {
+        "startA": 131.30884,
+        "startB": 0.74304,
+        "duration": 7.50005,
+        "ratio": 1.0000013333262205,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7863126811615224,
+      "trial": 0.8380468824058446,
+      "features": {
+        "Rhythm": 0.9216194719044224,
+        "Tone": 0.29024799544684465,
+        "Texture": 0.954214622282075,
+        "Level": 0.9761572195323012,
+        "Tempo": 0.9999833334222432,
+        "CLAP": 0.31797587605118727,
+        "EffNet": 0.441833248610932
+      },
+      "picks": [
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "d45694a6445bf0e149521b5cd6f9c1b7ef12ad30bd1f1d728692b8c2627524f5",
+      "cue": {
+        "startA": 204.6839,
+        "startB": 0.74304,
+        "duration": 7.50005,
+        "ratio": 1.0000013333262243,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7715966673859603,
+      "trial": 0.7690916487228935,
+      "features": {
+        "Rhythm": 0.7562300588807775,
+        "Tone": 0.5934125289232657,
+        "Texture": 0.8311103815880756,
+        "Level": 0.8676940522071727,
+        "Tempo": 0.999983333422196,
+        "CLAP": 0.13917009292871213,
+        "EffNet": 0.47319882324891405
+      },
+      "picks": [
+        "classic",
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "abd1a474c1357fa9253d334429344953a5f3cb2c93c43943ade224e914aba6b7",
+      "cue": {
+        "startA": 176.19302,
+        "startB": 0.06966,
+        "duration": 6.80344,
+        "ratio": 0.9932188692081221,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.8852932251037227,
+      "trial": 0.8570529268276869,
+      "features": {
+        "Rhythm": 0.8868857040767226,
+        "Tone": 0.7164189799537519,
+        "Texture": 0.9933965891968287,
+        "Level": 0.9994657636183308,
+        "Tempo": 0.915235865101526,
+        "CLAP": 0.4096844769296261,
+        "EffNet": 0.5273979889856136
+      },
+      "picks": [
+        "classic",
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "incomingAudioId": "d45694a6445bf0e149521b5cd6f9c1b7ef12ad30bd1f1d728692b8c2627524f5",
+      "cue": {
+        "startA": 183.48408,
+        "startB": 0.74304,
+        "duration": 7.50005,
+        "ratio": 1.0000013333262205,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7834425300448256,
+      "trial": 0.8050052012542781,
+      "features": {
+        "Rhythm": 0.906585589391063,
+        "Tone": 0.7183212805081135,
+        "Texture": 0.8860257598076036,
+        "Level": 0.364553651978222,
+        "Tempo": 0.9999833334222432,
+        "CLAP": 0.32148476960590966,
+        "EffNet": 0.5937530951541519
+      },
+      "picks": [
+        "classic",
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "0d76175482b0d1742b43922624e3a3ecb8f5d43f1d6f7bb8b84abae186aeb589",
+      "cue": {
+        "startA": 162.5629,
+        "startB": 0.74304,
+        "duration": 7.24463,
+        "ratio": 0.9811333786569231,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7545659446089468,
+      "trial": 0.6659417330370905,
+      "features": {
+        "Rhythm": 0.6479746381144771,
+        "Tone": 0.8256277370134939,
+        "Texture": 0.7492315817073091,
+        "Level": 0.850023861724097,
+        "Tempo": 0.7641672332115383,
+        "CLAP": 0.2758285753719356,
+        "EffNet": 0.5376474719417823
+      },
+      "picks": [
+        "classic"
+      ]
+    },
+    {
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+      "cue": {
+        "startA": 162.5629,
+        "startB": 0.67338,
+        "duration": 7.24463,
+        "ratio": 0.996806478953857,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.6553818296992886,
+      "trial": 0.7105496717928386,
+      "features": {
+        "Rhythm": 0.683539608821,
+        "Tone": 0.5653672656366033,
+        "Texture": 0.37426161048939544,
+        "Level": 0.9207847323575834,
+        "Tempo": 0.9600809869232123,
+        "CLAP": 0.4081886414373906,
+        "EffNet": 0.5046054156777733
+      },
+      "picks": [
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "incomingAudioId": "21bd16994a3c34b1256bece1fa315b006e2ef4de8eeeeff55fda6dc83824165b",
+      "cue": {
+        "startA": 177.40045,
+        "startB": 0.41796,
+        "duration": 7.38395,
+        "ratio": 1.0063304940374784,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7966203366289994,
+      "trial": 0.7693861715434804,
+      "features": {
+        "Rhythm": 0.8630909440386599,
+        "Tone": 0.8293992512083841,
+        "Texture": 0.802721666191757,
+        "Level": 0.5180801661586802,
+        "Tempo": 0.9208688245315196,
+        "CLAP": 0.3621710915049664,
+        "EffNet": 0.4412138351996736
+      },
+      "picks": [
+        "classic"
+      ]
+    },
+    {
+      "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "incomingAudioId": "a8dfa542e12b68c6810585fe2ab96d7fda58d979b951037203d65c030b925d0c",
+      "cue": {
+        "startA": 177.40045,
+        "startB": 0.51084,
+        "duration": 7.38395,
+        "ratio": 1.0000013542905277,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7422119032898271,
+      "trial": 0.8039468061235301,
+      "features": {
+        "Rhythm": 0.7484841144299624,
+        "Tone": 0.5471562985307273,
+        "Texture": 0.8102922119226951,
+        "Level": 0.7921389653785141,
+        "Tempo": 0.9999830713684035,
+        "CLAP": 0.6595984586121318,
+        "EffNet": 0.55256851114721
+      },
+      "picks": [
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "11be0430d282e77ec6daf20fc66fb8dca1411b4e9047ac554acb4e93e784625a",
+      "cue": {
+        "startA": 158.03501,
+        "startB": 0.44118,
+        "duration": 7.10531,
+        "ratio": 1.0000000000000004,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7626396887408466,
+      "trial": 0.8245586612253731,
+      "features": {
+        "Rhythm": 0.8389198538796849,
+        "Tone": 0.5103509631871513,
+        "Texture": 0.8966765046777095,
+        "Level": 0.6936046056307468,
+        "Tempo": 0.9999999999999944,
+        "CLAP": 0.6322442764060047,
+        "EffNet": 0.52717313730322
+      },
+      "picks": [
+        "classic",
+        "trial"
+      ]
+    },
+    {
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "0aa9c5fc963d458a75df8760d67b5709465ba8badccd2cd356310ea856250b50",
+      "cue": {
+        "startA": 119.00227,
+        "startB": 0.06966,
+        "duration": 7.98766,
+        "ratio": 1.0147493000116883,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7786508329064652,
+      "trial": 0.7083455665536033,
+      "features": {
+        "Rhythm": 0.8136727088813632,
+        "Tone": 0.851477459717719,
+        "Texture": 0.7203022950354447,
+        "Level": 0.6403721421343193,
+        "Tempo": 0.8156337498538965,
+        "CLAP": 0.32234245124458477,
+        "EffNet": 0.3688561988628373
+      },
+      "picks": [
+        "classic"
+      ]
+    },
+    {
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "606edbcea41eeb5fba348cd6a7a6d8c42240e37011fe867954eaf41c1e1c9fa9",
+      "cue": {
+        "startA": 119.00227,
+        "startB": 0.1161,
+        "duration": 7.98766,
+        "ratio": 1.0000000000000009,
+        "suggested": "SMOOTH",
+        "approved": false
+      },
+      "classic": 0.7240289216306621,
+      "trial": 0.7859985870940928,
+      "features": {
+        "Rhythm": 0.7932952465554022,
+        "Tone": 0.549308814921464,
+        "Texture": 0.6320960168972583,
+        "Level": 0.8152929370281662,
+        "Tempo": 0.9999999999999889,
+        "CLAP": 0.5166928865007876,
+        "EffNet": 0.48671903715883164
+      },
+      "picks": [
+        "trial"
+      ]
+    }
+  ]
+}

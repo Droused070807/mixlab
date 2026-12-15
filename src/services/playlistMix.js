@@ -22,7 +22,7 @@ export function playlistMatches(seed, tracks, tolerance = 6) {
   const seen = new Set();
 
   return tracks.filter(t =>
-    t.spotifyId !== seed.spotifyId &&
+    (t.spotifyId || t.name) !== (seed.spotifyId || seed.name) &&
     t.name !== seed.name &&
     t.bpm > 0 &&
     t.key

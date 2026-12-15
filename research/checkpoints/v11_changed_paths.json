@@ -1,0 +1,510 @@
+{
+  "baseCommit": "8b813e746a9460024d54147af84121d76f2a4558",
+  "count": 84,
+  "paths": [
+    {
+      "path": "README.md",
+      "gitStatus": " M",
+      "classification": "application source",
+      "sizeBytes": 9657
+    },
+    {
+      "path": "backend/audio_api.py",
+      "gitStatus": " M",
+      "classification": "application source",
+      "sizeBytes": 6224
+    },
+    {
+      "path": "src/App.jsx",
+      "gitStatus": " M",
+      "classification": "application source",
+      "sizeBytes": 22721
+    },
+    {
+      "path": "src/AudioLab.jsx",
+      "gitStatus": " M",
+      "classification": "application source",
+      "sizeBytes": 15720
+    },
+    {
+      "path": "src/services/playlistMix.js",
+      "gitStatus": " M",
+      "classification": "application source",
+      "sizeBytes": 1899
+    },
+    {
+      "path": "audio_engine/beat_listening_test.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2804
+    },
+    {
+      "path": "audio_engine/beat_refinement.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4736
+    },
+    {
+      "path": "audio_engine/beat_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4945
+    },
+    {
+      "path": "audio_engine/benchmark_overlap.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 1923
+    },
+    {
+      "path": "audio_engine/benchmarks/overlap_v1.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 6445
+    },
+    {
+      "path": "audio_engine/benchmarks/pretrained.md",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 4526
+    },
+    {
+      "path": "audio_engine/benchmarks/pretrained_results.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 4968
+    },
+    {
+      "path": "audio_engine/benchmarks/reference_pairs.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 632
+    },
+    {
+      "path": "audio_engine/benchmarks/reference_trial.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 11884
+    },
+    {
+      "path": "audio_engine/benchmarks/round_02_analysis.md",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 2261
+    },
+    {
+      "path": "audio_engine/benchmarks/song_fit_01.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 5234
+    },
+    {
+      "path": "audio_engine/benchmarks/song_fit_blind_01.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 6845
+    },
+    {
+      "path": "audio_engine/benchmarks/song_fit_blind_02.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 8605
+    },
+    {
+      "path": "audio_engine/benchmarks/song_fit_blind_03.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 7189
+    },
+    {
+      "path": "audio_engine/benchmarks/song_fit_blind_04.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 8615
+    },
+    {
+      "path": "audio_engine/benchmarks/taste_v1.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 553
+    },
+    {
+      "path": "audio_engine/benchmarks/taste_validation.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 33412
+    },
+    {
+      "path": "audio_engine/blind_hybrid.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5497
+    },
+    {
+      "path": "audio_engine/blind_player.html",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3541
+    },
+    {
+      "path": "audio_engine/compatibility.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 9208
+    },
+    {
+      "path": "audio_engine/continuous_mix_planner.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3855
+    },
+    {
+      "path": "audio_engine/continuous_mix_render.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 9022
+    },
+    {
+      "path": "audio_engine/cue_alignment.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2888
+    },
+    {
+      "path": "audio_engine/cue_requirements.lock.txt",
+      "gitStatus": "??",
+      "classification": "dependency specification",
+      "sizeBytes": 931
+    },
+    {
+      "path": "audio_engine/cue_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5308
+    },
+    {
+      "path": "audio_engine/dj_benchmark_prepare.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2605
+    },
+    {
+      "path": "audio_engine/downbeat_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5182
+    },
+    {
+      "path": "audio_engine/embeddings.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5597
+    },
+    {
+      "path": "audio_engine/evaluate_phrase_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3626
+    },
+    {
+      "path": "audio_engine/evaluate_song_fit.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3677
+    },
+    {
+      "path": "audio_engine/evaluate_structure_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5390
+    },
+    {
+      "path": "audio_engine/evaluate_technique_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4563
+    },
+    {
+      "path": "audio_engine/evaluate_v3.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4024
+    },
+    {
+      "path": "audio_engine/evaluate_v4.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4183
+    },
+    {
+      "path": "audio_engine/harmonic_intelligence.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 7333
+    },
+    {
+      "path": "audio_engine/library_sources.json",
+      "gitStatus": "??",
+      "classification": "benchmark evidence",
+      "sizeBytes": 104982
+    },
+    {
+      "path": "audio_engine/local_tempo_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6470
+    },
+    {
+      "path": "audio_engine/mixing_technique_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5414
+    },
+    {
+      "path": "audio_engine/music_ai_requirements.lock.txt",
+      "gitStatus": "??",
+      "classification": "dependency specification",
+      "sizeBytes": 317
+    },
+    {
+      "path": "audio_engine/phrase_intelligence.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5790
+    },
+    {
+      "path": "audio_engine/phrase_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4341
+    },
+    {
+      "path": "audio_engine/pretrained_beat_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6475
+    },
+    {
+      "path": "audio_engine/preview.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4304
+    },
+    {
+      "path": "audio_engine/preview_dsp.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3552
+    },
+    {
+      "path": "audio_engine/reference_trial.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5303
+    },
+    {
+      "path": "audio_engine/requested_beat_grid.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 1876
+    },
+    {
+      "path": "audio_engine/requested_cue_v3.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2807
+    },
+    {
+      "path": "audio_engine/requested_cue_v4.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2340
+    },
+    {
+      "path": "audio_engine/requested_cue_v5.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4309
+    },
+    {
+      "path": "audio_engine/requested_mixes.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2970
+    },
+    {
+      "path": "audio_engine/requested_real_beats.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 694
+    },
+    {
+      "path": "audio_engine/stem_alignment_fix.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3546
+    },
+    {
+      "path": "audio_engine/stem_alignment_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3470
+    },
+    {
+      "path": "audio_engine/stem_analysis.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5951
+    },
+    {
+      "path": "audio_engine/stem_library_validate.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3680
+    },
+    {
+      "path": "audio_engine/stem_transition_render.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 7148
+    },
+    {
+      "path": "audio_engine/structure_ranking.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6055
+    },
+    {
+      "path": "audio_engine/structure_requirements.lock.txt",
+      "gitStatus": "??",
+      "classification": "dependency specification",
+      "sizeBytes": 1174
+    },
+    {
+      "path": "audio_engine/structure_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4412
+    },
+    {
+      "path": "audio_engine/taste.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4108
+    },
+    {
+      "path": "audio_engine/technique_validation.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4391
+    },
+    {
+      "path": "audio_engine/tempo_intelligence.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4936
+    },
+    {
+      "path": "audio_engine/test_compatibility.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5113
+    },
+    {
+      "path": "audio_engine/test_preview.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 2276
+    },
+    {
+      "path": "audio_engine/test_taste.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 1568
+    },
+    {
+      "path": "audio_engine/transition_dynamics.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 8004
+    },
+    {
+      "path": "audio_engine/transition_intelligence.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 5745
+    },
+    {
+      "path": "audio_engine/transition_ranking_v2.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4105
+    },
+    {
+      "path": "audio_engine/transition_ranking_v3.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6838
+    },
+    {
+      "path": "audio_engine/transition_render.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6730
+    },
+    {
+      "path": "audio_engine/transition_render_v3.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 6010
+    },
+    {
+      "path": "audio_engine/transition_research.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4398
+    },
+    {
+      "path": "research/benchmark_matching.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 4010
+    },
+    {
+      "path": "research/benchmark_v87.py",
+      "gitStatus": "??",
+      "classification": "research source",
+      "sizeBytes": 3864
+    },
+    {
+      "path": "src/MyMusic.jsx",
+      "gitStatus": "??",
+      "classification": "application source",
+      "sizeBytes": 7873
+    },
+    {
+      "path": "src/PairPicker.jsx",
+      "gitStatus": "??",
+      "classification": "application source",
+      "sizeBytes": 7231
+    },
+    {
+      "path": "src/TransitionPreview.jsx",
+      "gitStatus": "??",
+      "classification": "application source",
+      "sizeBytes": 4174
+    },
+    {
+      "path": "src/services/myMusic.js",
+      "gitStatus": "??",
+      "classification": "application source",
+      "sizeBytes": 2637
+    },
+    {
+      "path": "src/services/myMusic.test.js",
+      "gitStatus": "??",
+      "classification": "application source",
+      "sizeBytes": 1757
+    }
+  ]
+}

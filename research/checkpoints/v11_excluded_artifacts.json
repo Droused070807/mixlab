@@ -1,0 +1,528 @@
+{
+  "inventoryOnly": true,
+  "scope": "Important excluded recording, rendered audio, checkpoint and catalog files; other large outputs summarized by directory in handoff",
+  "artifacts": [
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Shots replacement.mp3",
+      "sizeBytes": 3516714,
+      "sha256": "b9600811ad9886aa1feb07d2f4864dc25932d2ca81d1b35145ce9290fab3543c",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Vogue.mp3",
+      "sizeBytes": 3011785,
+      "sha256": "5096a3161631d7d6b641e3dbb410a7ef6d6ce7756e4060bc8ca0a0a7f7854e50",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Memories.mp3",
+      "sizeBytes": 2055541,
+      "sha256": "e5ee4b0b12cc0b7e6bc791037731dacb8d82b4d0064ce9f89950025c74e61c6c",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/On the Floor replacement.mp3",
+      "sizeBytes": 3841578,
+      "sha256": "ff138074b4648af431d4104bfd2f02fc42dc61ad28e65c556bc99d826ab66e96",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Dont Stop the Music.mp3",
+      "sizeBytes": 4245531,
+      "sha256": "f4a8614ee5ab7726e9889923f0085fa44580c596c20bac87f38199ac1978c2a1",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Its That Time FISHER Remix.mp3",
+      "sizeBytes": 2900587,
+      "sha256": "4d0d58926ff544367cc3022ff428f0f309a41976ed6b60b29a8351d14f2e0eb5",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Dior.mp3",
+      "sizeBytes": 2804412,
+      "sha256": "d9ae2412f2b2ef35a4321c403132b9937b47b8ba3b651a6a8ff9dbd07222732f",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Where You Are.mp3",
+      "sizeBytes": 7694492,
+      "sha256": "ea90df06ddc92fc96548d3ae20990cab6209068e1b498318176d4b2a023f6f6e",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Beauty and a Beat.mp3",
+      "sizeBytes": 3675158,
+      "sha256": "059da1537f7d96aec7a7c040db64882739581bb75a6aa1176e12b30eb8e740a4",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Get Ready Ready.mp3",
+      "sizeBytes": 3062765,
+      "sha256": "49966d0d2fd860a6422970bb7a12ce2c2a4f2ad3265213b75e7799aa8e6328a2",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Shiver.mp3",
+      "sizeBytes": 3803498,
+      "sha256": "66f3b9f5d295401b1bdc37e6b3c06b5a1ac675a9ff9ffe56921eea970c8cdb4a",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Sexy and I Know It.mp3",
+      "sizeBytes": 4251179,
+      "sha256": "43bf8ea28b19b18d0fe7421618acdb204c5c09487d3634b50c577c3825448ae7",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Close to Me.mp3",
+      "sizeBytes": 2745349,
+      "sha256": "9f5ec69a3036222b9142fec4e1a033c66b73af65319f82e747492dbb0f87aa05",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/On the Floor.mp3",
+      "sizeBytes": 4169904,
+      "sha256": "a4a1a5e9a327b1e84d85e0c4f7fc8d37bf27e01346d57774ce41dfacc04ffd49",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Club Cant Handle Me.mp3",
+      "sizeBytes": 3634207,
+      "sha256": "955f247b58ecec6b5459a4fdfb70896e6569311ac49ba388111a1469250ea79d",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Shots.mp3",
+      "sizeBytes": 3762453,
+      "sha256": "4265ec6b3b4c249a7f223c1c91dc9d7a9962e83b0fb747b7f0b26358597a951c",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/sources/Aint In LA.mp3",
+      "sizeBytes": 2896104,
+      "sha256": "be3456c7419ec185edf8c44f820ce73e5d5f5d2842ed502ba61ac0639f50c24c",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/input/Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+      "sizeBytes": 7942269,
+      "sha256": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/input/Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom \ud83c\uddec\ud83c\udde7.mp3",
+      "sizeBytes": 8076016,
+      "sha256": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "requested_08/sources.json or audio_engine/library_sources.json",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/02.wav",
+      "sizeBytes": 3087044,
+      "sha256": "d7b994461b6283e1bf7eae754830cdf082ba45484fa6a7f3d34a693b2b69143a",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/03.wav",
+      "sizeBytes": 3087044,
+      "sha256": "4a58c855b2328e35d5bfa7793154fd5f05ceadc837c47f90cad3eb41822cef0a",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/01.wav",
+      "sizeBytes": 3108044,
+      "sha256": "468edf3eebf5cc1b27b3b0342564baa5ded225c32a2af9dba98a3629a63af2fc",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/04.wav",
+      "sizeBytes": 2940044,
+      "sha256": "f2a5b64c05e6b5f2fcfa2203e52fbd1401dd7fec18fdeb7be563b13b243e8d8f",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/05.wav",
+      "sizeBytes": 3087044,
+      "sha256": "51548b8c0b593d35dc8f1c566caf337b927223f0cac82b9c799f457162d07eb1",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/07.wav",
+      "sizeBytes": 3108044,
+      "sha256": "ae848cfb8b08b152522dec08b748c4e60fde480d8f3fe3001e5a2e1b91bcc389",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/06.wav",
+      "sizeBytes": 3066688,
+      "sha256": "74200b527a31ac4f8e4eafd1460149ecc11b8c8696f8803ad7beee100f007b4f",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen/08.wav",
+      "sizeBytes": 3152108,
+      "sha256": "37d40ea34f6f3ab9b57d271f9a88d08a274474f658371924075f9a3dbf6c122a",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/02.wav",
+      "sizeBytes": 3087044,
+      "sha256": "ef0ce3d7dfde577c0647afb557f76f6cd2ea5e13e34b3036f521118d85a77769",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/03.wav",
+      "sizeBytes": 3087044,
+      "sha256": "f1ef1789aeaf613e4380ee81128f95591d2c1b5cd2e083a58a20e1d9a276852e",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/01.wav",
+      "sizeBytes": 3108044,
+      "sha256": "90ef79a91afeb03cfc137accd71c8c396e783ded2fe85132a2e3affaa4ea0c39",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/04.wav",
+      "sizeBytes": 2940044,
+      "sha256": "815eff1a84ff73d4c1d2adf930185ec0f23dfb692320f82ffcd5c1a69a594597",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/05.wav",
+      "sizeBytes": 3087044,
+      "sha256": "79959acc4d431c65070ce25d4cef8936f83a1bbca13a4e3bc7893af9f6655add",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/07.wav",
+      "sizeBytes": 3108044,
+      "sha256": "f5baacb0cb362789eadaba36d86fb823eb5f56b143f1da64b413384213c6ced2",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/06.wav",
+      "sizeBytes": 3066688,
+      "sha256": "d777402bac6edd96974e0bcb00906e7ad459bae992fe4545b2051c3f34cb3aaf",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v3/08.wav",
+      "sizeBytes": 3152108,
+      "sha256": "111b4bbeb42af015c69c67e1fb4d409c0d70d149bb2ca88735aa6e66f5f48606",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/02.wav",
+      "sizeBytes": 3087044,
+      "sha256": "215816ce067f7d9969c750b92d55d6e3f4a164466b9a01cec9e82ce58f747155",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/03.wav",
+      "sizeBytes": 3087044,
+      "sha256": "d8d4b4ab85afccba0366bd4b6320a1cfaa58147912da90c16b4dcd897fa6ffb1",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/01.wav",
+      "sizeBytes": 3108044,
+      "sha256": "407743451d8e03021ed2b3401cb694c891d50eba6ebc438fc58674fbd6c133c3",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/04.wav",
+      "sizeBytes": 2940040,
+      "sha256": "b4afb44968f74b784535e8d93c3114016b23706bef246560e984b5d05964ce5b",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/05.wav",
+      "sizeBytes": 3087044,
+      "sha256": "5e19dea618fcb0028d079d7c18027db3d02211b172a558d00b89f530218cbd05",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/07.wav",
+      "sizeBytes": 3108044,
+      "sha256": "064b31ac408cba0d2ba64067d3a1424a91dc3513b586d36f34c222135005a3ee",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/06.wav",
+      "sizeBytes": 3066688,
+      "sha256": "672cc7865cc524a09089ad4b4dbeb302b04fc1ca35c5e91954e890bd64b8418e",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v4/08.wav",
+      "sizeBytes": 3152108,
+      "sha256": "098081a7038d664337e447d8d8873fe6dcc9d20f1fe13bd62074c632c103e5a1",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/02.wav",
+      "sizeBytes": 3087044,
+      "sha256": "87fefd5380dea492adc3a8d53f700fb3599f8f4df3e36c4a1746d83795adade6",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/03.wav",
+      "sizeBytes": 3087044,
+      "sha256": "f55fe042fb0f312adea7007825fc7ce0af11aaebd5ab75af8672898a3c3f4bcd",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/01.wav",
+      "sizeBytes": 3108044,
+      "sha256": "f53cef1e9a5770464c824fd6cdd883786e297d5e5c4533ca2c0b936b3491bf2b",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/04.wav",
+      "sizeBytes": 2940044,
+      "sha256": "c49a57ccc0a76ba69653faed2b6f0e678b8ab00de70f8d5d31af5120a0e4d70f",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/05.wav",
+      "sizeBytes": 3087044,
+      "sha256": "5c92955bea6901a94c67a0498baaee1d31913095081d29af885697a5b348a95b",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/07.wav",
+      "sizeBytes": 3108044,
+      "sha256": "e2a7ea3a59e58de188920578949a85d0af73a74653933d80ead25cf8fa003bb5",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/06.wav",
+      "sizeBytes": 3066688,
+      "sha256": "02692be54ec0db6432591bfc5dd48956c541c967fc0ade4189237aedd3f8df9a",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/benchmarks/requested_08/listen_v5/08.wav",
+      "sizeBytes": 3152108,
+      "sha256": "9d830136a2e93b3ef9f33ac77b568cfe1e1240b1989ee19660b77d56394231cf",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "/Users/huntergray/.cache/torch/hub/checkpoints/beat_this-final0.ckpt",
+      "sizeBytes": 81058141,
+      "sha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/data/mixlab.duckdb",
+      "sizeBytes": 445394944,
+      "sha256": "610e30c88fd8600aee49496ae86d3f879cab737a6754590179a8d9fa8dcd5d48",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/data/mixlab_v87.duckdb",
+      "sizeBytes": 472657920,
+      "sha256": "7e2325186b3284834854a01d9eb670bd43341751b66148fa5888e075793e86ca",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "derived research artifact or pretrained cached checkpoint",
+      "regeneration": "retain exact source/model copy or regenerate with saved scripts; inventory is not backup"
+    },
+    {
+      "path": "research/audio/models/discogs-effnet-bs1-1.pb",
+      "sizeBytes": 18384890,
+      "sha256": "58a577a603669b922589179bd85ae06031fe642ffcc0ee873d2d79fbfc0ff8e5",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "pretrained model binary used by research/audio embeddings",
+      "regeneration": "obtain the exact licensed checkpoint, verify hash and rerun embedding generation"
+    },
+    {
+      "path": "research/audio/models/clap/weights.bin",
+      "sizeBytes": 776444665,
+      "sha256": "b73c5e596fda5b29b522a1ab3f0842977fe2b147bf8b78c2ec5f7ae6267038a1",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "pretrained model binary used by research/audio embeddings",
+      "regeneration": "obtain the exact licensed checkpoint, verify hash and rerun embedding generation"
+    },
+    {
+      "path": "research/audio/models/clap/config.json",
+      "sizeBytes": 635,
+      "sha256": "04733de73869ed861b469b275a0f31d04a7004f578234bcc3d080fd38da6c4db",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "pretrained model binary used by research/audio embeddings",
+      "regeneration": "obtain the exact licensed checkpoint, verify hash and rerun embedding generation"
+    },
+    {
+      "path": "research/audio/models/clap/preprocessor_config.json",
+      "sizeBytes": 541,
+      "sha256": "9739f58296aa6f9ac18008fd0150fb2649bc554985fbde86d0a4041c882ac753",
+      "hashStatus": "hashed",
+      "backedUp": false,
+      "provenance": "pretrained model binary used by research/audio embeddings",
+      "regeneration": "obtain the exact licensed checkpoint, verify hash and rerun embedding generation"
+    }
+  ]
+}

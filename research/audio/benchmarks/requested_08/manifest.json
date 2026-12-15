@@ -1,0 +1,122 @@
+[
+  {
+    "pair": 1,
+    "outgoing": "Where You Are",
+    "incoming": "Beauty and a Beat",
+    "cue": {
+      "startA": 141.60457499999998,
+      "startB": 5.0,
+      "duration": 7.619047619047619,
+      "ratio": 1.0158730158730158,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "01.wav",
+    "sha256": "468edf3eebf5cc1b27b3b0342564baa5ded225c32a2af9dba98a3629a63af2fc"
+  },
+  {
+    "pair": 2,
+    "outgoing": "Club Cant Handle Me",
+    "incoming": "On the Floor",
+    "cue": {
+      "startA": 140.8104492,
+      "startB": 30.0,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "02.wav",
+    "sha256": "d7b994461b6283e1bf7eae754830cdf082ba45484fa6a7f3d34a693b2b69143a"
+  },
+  {
+    "pair": 3,
+    "outgoing": "Its That Time FISHER Remix",
+    "incoming": "Memories",
+    "cue": {
+      "startA": 103.0687344,
+      "startB": 5.0,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "03.wav",
+    "sha256": "4a58c855b2328e35d5bfa7793154fd5f05ceadc837c47f90cad3eb41822cef0a"
+  },
+  {
+    "pair": 4,
+    "outgoing": "Aint In LA",
+    "incoming": "Close to Me",
+    "cue": {
+      "startA": 111.0238914,
+      "startB": 5.0,
+      "duration": 6.666666666666667,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "04.wav",
+    "sha256": "f2a5b64c05e6b5f2fcfa2203e52fbd1401dd7fec18fdeb7be563b13b243e8d8f"
+  },
+  {
+    "pair": 5,
+    "outgoing": "Dior",
+    "incoming": "Get Ready Ready",
+    "cue": {
+      "startA": 101.6476734,
+      "startB": 5.0,
+      "duration": 7.5,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "05.wav",
+    "sha256": "51548b8c0b593d35dc8f1c566caf337b927223f0cac82b9c799f457162d07eb1"
+  },
+  {
+    "pair": 6,
+    "outgoing": "Sexy and I Know It",
+    "incoming": "Shots",
+    "cue": {
+      "startA": 138.74851679999998,
+      "startB": 5.0,
+      "duration": 7.384615384615385,
+      "ratio": 0.9846153846153847,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "06.wav",
+    "sha256": "74200b527a31ac4f8e4eafd1460149ecc11b8c8696f8803ad7beee100f007b4f"
+  },
+  {
+    "pair": 7,
+    "outgoing": "Where You Are",
+    "incoming": "Shiver",
+    "cue": {
+      "startA": 141.60457499999998,
+      "startB": 5.0,
+      "duration": 7.619047619047619,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "07.wav",
+    "sha256": "ae848cfb8b08b152522dec08b748c4e60fde480d8f3fe3001e5a2e1b91bcc389"
+  },
+  {
+    "pair": 8,
+    "outgoing": "Vogue",
+    "incoming": "Dont Stop the Music",
+    "cue": {
+      "startA": 112.86291179999999,
+      "startB": 5.0,
+      "duration": 7.868852459016393,
+      "ratio": 1.0081967213114753,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "file": "08.wav",
+    "sha256": "37d40ea34f6f3ab9b57d271f9a88d08a274474f658371924075f9a3dbf6c122a"
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "pair": 1,
+    "outgoing": "Where You Are",
+    "incoming": "Beauty and a Beat",
+    "cue": {
+      "startA": 86.2857142857143,
+      "startB": 60.75,
+      "duration": 7.619047619047619,
+      "ratio": 1.0158730158730158,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.30140334367752075,
+    "incomingChange": 0.16460896730422975,
+    "file": "01.wav",
+    "sha256": "90ef79a91afeb03cfc137accd71c8c396e783ded2fe85132a2e3affaa4ea0c39"
+  },
+  {
+    "pair": 2,
+    "outgoing": "Club Cant Handle Me",
+    "incoming": "On the Floor",
+    "cue": {
+      "startA": 75.75,
+      "startB": 170.76923076923083,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.12325503826141357,
+    "incomingChange": 0.3524689555168152,
+    "file": "02.wav",
+    "sha256": "ef0ce3d7dfde577c0647afb557f76f6cd2ea5e13e34b3036f521118d85a77769"
+  },
+  {
+    "pair": 3,
+    "outgoing": "Its That Time FISHER Remix",
+    "incoming": "Memories",
+    "cue": {
+      "startA": 111.375,
+      "startB": 45.23076923076924,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.40151698887348175,
+    "incomingChange": 0.16470346450805665,
+    "file": "03.wav",
+    "sha256": "f1ef1789aeaf613e4380ee81128f95591d2c1b5cd2e083a58a20e1d9a276852e"
+  },
+  {
+    "pair": 4,
+    "outgoing": "Aint In LA",
+    "incoming": "Close to Me",
+    "cue": {
+      "startA": 166.99999999999994,
+      "startB": 138.66666666666663,
+      "duration": 6.666666666666667,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.23800134360790254,
+    "incomingChange": 0.37922934293746946,
+    "file": "04.wav",
+    "sha256": "815eff1a84ff73d4c1d2adf930185ec0f23dfb692320f82ffcd5c1a69a594597"
+  },
+  {
+    "pair": 5,
+    "outgoing": "Dior",
+    "incoming": "Get Ready Ready",
+    "cue": {
+      "startA": 118.875,
+      "startB": 122.625,
+      "duration": 7.5,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.2359035611152649,
+    "incomingChange": 0.1711813271045685,
+    "file": "05.wav",
+    "sha256": "79959acc4d431c65070ce25d4cef8936f83a1bbca13a4e3bc7893af9f6655add"
+  },
+  {
+    "pair": 6,
+    "outgoing": "Sexy and I Know It",
+    "incoming": "Shots",
+    "cue": {
+      "startA": 189.23076923076928,
+      "startB": 122.625,
+      "duration": 7.384615384615385,
+      "ratio": 0.9846153846153847,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.3103544920682907,
+    "incomingChange": 0.3053253173828125,
+    "file": "06.wav",
+    "sha256": "d777402bac6edd96974e0bcb00906e7ad459bae992fe4545b2051c3f34cb3aaf"
+  },
+  {
+    "pair": 7,
+    "outgoing": "Where You Are",
+    "incoming": "Shiver",
+    "cue": {
+      "startA": 86.2857142857143,
+      "startB": 168.1904761904762,
+      "duration": 7.619047619047619,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.30140334367752075,
+    "incomingChange": 0.3804105639457703,
+    "file": "07.wav",
+    "sha256": "f5baacb0cb362789eadaba36d86fb823eb5f56b143f1da64b413384213c6ced2"
+  },
+  {
+    "pair": 8,
+    "outgoing": "Vogue",
+    "incoming": "Dont Stop the Music",
+    "cue": {
+      "startA": 161.5081967213115,
+      "startB": 132.97560975609755,
+      "duration": 7.868852459016393,
+      "ratio": 1.0081967213114753,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "outgoingChange": 0.136971215903759,
+    "incomingChange": 0.0890078604221344,
+    "file": "08.wav",
+    "sha256": "111b4bbeb42af015c69c67e1fb4d409c0d70d149bb2ca88735aa6e66f5f48606"
+  }
+]

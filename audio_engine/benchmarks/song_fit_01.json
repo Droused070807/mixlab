@@ -1,0 +1,172 @@
+[
+  {
+    "file": "mix-1.wav",
+    "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+    "incomingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "outgoing": "A. Cooper - Track Two.mp3",
+    "incoming": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "ranking": {
+      "audioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "vote": "neutral",
+      "eligible": true,
+      "scores": {
+        "Rhythm": 94,
+        "Tone": 53,
+        "Texture": 98,
+        "Level": 98,
+        "Tempo": 5
+      },
+      "approved": false,
+      "adjustment": -0.0,
+      "score": 76
+    },
+    "cue": {
+      "startA": 176.19302,
+      "startB": 0.20898,
+      "duration": 6.80344,
+      "ratio": 0.9242887594029429,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "status": "LISTENER_REVIEWED",
+    "sha256": "ef7943cd751123fc257276a10c52d23169c4c453316b466cd3a3fbdb8c204613",
+    "songFitRating": 2,
+    "transitionRating": 2
+  },
+  {
+    "file": "mix-2.wav",
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "KaizanBlu - Mirage.mp3",
+    "ranking": {
+      "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "vote": "neutral",
+      "eligible": true,
+      "scores": {
+        "Rhythm": 94,
+        "Tone": 61,
+        "Texture": 97,
+        "Level": 73,
+        "Tempo": 31
+      },
+      "approved": false,
+      "adjustment": -2.7,
+      "score": 74
+    },
+    "cue": {
+      "startA": 158.03501,
+      "startB": 30.04662,
+      "duration": 7.10531,
+      "ratio": 0.944444370599487,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "status": "LISTENER_REVIEWED",
+    "sha256": "f46e535630859dcaf7ef6afb9590997a52573f72edbc33776de199da4e90b34f",
+    "songFitRating": 2,
+    "transitionRating": 4
+  },
+  {
+    "file": "mix-3.wav",
+    "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "incomingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "outgoing": "KaizanBlu - Mirage.mp3",
+    "incoming": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "ranking": {
+      "audioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "vote": "neutral",
+      "eligible": true,
+      "scores": {
+        "Rhythm": 62,
+        "Tone": 58,
+        "Texture": 95,
+        "Level": 89,
+        "Tempo": 76
+      },
+      "approved": false,
+      "adjustment": 0.0,
+      "score": 73
+    },
+    "cue": {
+      "startA": 131.30884,
+      "startB": 0.20898,
+      "duration": 7.50005,
+      "ratio": 1.0189274705090376,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "status": "LISTENER_REVIEWED",
+    "sha256": "ba83d4a540327ada4791903727045f92aa3191779e5e733e50aac76ddf64d183",
+    "songFitRating": 2,
+    "transitionRating": 2
+  },
+  {
+    "file": "mix-4.wav",
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "KaizanBlu - Mirage.mp3",
+    "ranking": {
+      "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "vote": "neutral",
+      "eligible": true,
+      "scores": {
+        "Rhythm": 95,
+        "Tone": 42,
+        "Texture": 92,
+        "Level": 35,
+        "Tempo": 96
+      },
+      "approved": false,
+      "adjustment": 0.0,
+      "score": 72
+    },
+    "cue": {
+      "startA": 183.48408,
+      "startB": 30.04662,
+      "duration": 7.50005,
+      "ratio": 0.9969135761444142,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "status": "LISTENER_REVIEWED",
+    "sha256": "7244ccc31f5fd4245cac66f0e6b893d583b1eee8aa0c2cbde3020c730a33f220",
+    "songFitRating": 2,
+    "transitionRating": 4
+  },
+  {
+    "file": "mix-5.wav",
+    "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+    "incomingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "outgoing": "Niva - Hologram Crush.mp3",
+    "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "ranking": {
+      "audioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "vote": "neutral",
+      "eligible": true,
+      "scores": {
+        "Rhythm": 82,
+        "Tone": 62,
+        "Texture": 88,
+        "Level": 33,
+        "Tempo": 96
+      },
+      "approved": false,
+      "adjustment": 0.0,
+      "score": 72
+    },
+    "cue": {
+      "startA": 204.6839,
+      "startB": 0.18576,
+      "duration": 7.50005,
+      "ratio": 0.9969149012529165,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "status": "LISTENER_REVIEWED",
+    "sha256": "fcb9b6d401986eb8c67b2aac18b4622e706828f1c3b14a3e6d41106cf1b0da3c",
+    "songFitRating": 3,
+    "transitionRating": 4
+  }
+]

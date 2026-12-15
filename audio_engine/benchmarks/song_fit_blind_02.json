@@ -1,0 +1,267 @@
+[
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+    "picks": [
+      "CLAP"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.48762,
+      "duration": 7.38395,
+      "ratio": 1.0358306691561932,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Kevin MacLeod - Getting it Done.mp3",
+    "file": "01.wav",
+    "sha256": "7bebb6b8b027cdba54b5a0352fa42897f5608b2c2c38d32c8e7dd498229e76d4",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 4,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "b3a390a5b0b97abc3fe8a4836c5821dfff10e2d5e493a82acccd5039cfd568c7",
+    "picks": [
+      "Hybrid",
+      "EffNet"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.76626,
+      "duration": 7.50005,
+      "ratio": 0.9758320539176127,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Diego Poblets - 02 - Diego Poblets - Percepcion Emocional (experimental).mp3",
+    "file": "02.wav",
+    "sha256": "1ee5105074aa7cbe73b20068f8eb59608e51679c2271b03e7f423854c6a8c2ee",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "2787c43f874ffd8b5580728f0a46992643e822665b6b80258273ab2cad2395d9",
+    "picks": [
+      "CLAP"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.06966,
+      "duration": 7.50005,
+      "ratio": 1.009375012617102,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Mr.DeVo! - Habaneros.mp3",
+    "file": "03.wav",
+    "sha256": "f18b8685dd04d2cbc7a415a7fa837eec9ee6d7d42680556da9279e1ee85968f1",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.48762,
+      "duration": 7.10531,
+      "ratio": 0.9967426664403464,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 14,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Kevin MacLeod - Voice Over Under.mp3",
+    "file": "04.wav",
+    "sha256": "3b3019368e9ff362108da40ea5de3b29ffa9c4f3097d8e79513e6f4490c27729",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 5,
+    "transitionRating": 5,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "01b90613950fb52012bab966daa969fcb46ae3e3e1516f5fb9b9935a6f416a5b",
+    "picks": [
+      "EffNet"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.20898,
+      "duration": 7.38395,
+      "ratio": 0.9906541930688618,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Oilboy's aftersun - Shake it, don't break it.mp3",
+    "file": "05.wav",
+    "sha256": "c8c6bb82f6faa2730fa0c3fce46e39e661afb20df9be7d4ef546bc3979fe9018",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+    "picks": [
+      "Hybrid"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.06966,
+      "duration": 7.10531,
+      "ratio": 0.9839228073187927,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 14,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Kevin MacLeod - The Lift.mp3",
+    "file": "06.wav",
+    "sha256": "c5ff11e79dd0957293074d552b10701c72994af760d115a783d678aab452f74d",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 4,
+    "transitionRating": 4,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "a4796f7cfb4ad60bcf238564dd87b13d469df2bc7ef60f1820d175dcbcab8d2d",
+    "picks": [
+      "EffNet"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.20898,
+      "duration": 7.10531,
+      "ratio": 1.009901004171612,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 14,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Tramrail - What happens when life breaks down.mp3",
+    "file": "07.wav",
+    "sha256": "7d4d6557af64d9989338f96275b8783c22681aba9b9a9ad5951f837fea724fdc",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 2,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.60372,
+      "duration": 7.38395,
+      "ratio": 0.978462806500514,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Alexis Cabrera - 01 - Not Updated (Original Mix).mp3",
+    "file": "08.wav",
+    "sha256": "eeb1bd535e697a30cfb830417c67b2f38fed5bf959a9af287cb4b415529a6353",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 4,
+    "transitionRating": 5,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "43e4e5e4ad1ce79e6e21e5f6b42f81a8b5a50410bf2057fc99e29070406462ac",
+    "picks": [
+      "CLAP"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.20898,
+      "duration": 7.10531,
+      "ratio": 0.9503117635572346,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 14,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Sideapee - Ape side.mp3",
+    "file": "09.wav",
+    "sha256": "ffc1317fbb578ebf0b3d36192ca5879bc0037e3ad71156401c13cd83218dc919",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.06966,
+      "duration": 7.50005,
+      "ratio": 0.9847573705315273,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Bist & Domino - 2. Bist & Domino - The Sleep of Reason (original version) nyb 026.mp3",
+    "file": "10.wav",
+    "sha256": "de788a8925027e6f9a6861dbe16f76c4f21233014127feb995549f30c666d0b8",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+    "picks": [
+      "Hybrid"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.53406,
+      "duration": 7.38395,
+      "ratio": 0.960726274428166,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 30,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Mr.DeVo! - Get down.mp3",
+    "file": "11.wav",
+    "sha256": "1e837b90f081e37c89912da2248e8090701ea1d5436fefb88f8aac8d7ffd787e",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 5,
+    "transitionRating": 5,
+    "technique": "SMOOTH"
+  }
+]

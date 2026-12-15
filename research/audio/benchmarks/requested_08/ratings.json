@@ -1,0 +1,178 @@
+{
+  "pairs": [
+    [
+      "Where You Are",
+      "Beauty and a Beat"
+    ],
+    [
+      "Club Cant Handle Me",
+      "On the Floor"
+    ],
+    [
+      "Its That Time FISHER Remix",
+      "Memories"
+    ],
+    [
+      "Aint In LA",
+      "Close to Me"
+    ],
+    [
+      "Dior",
+      "Get Ready Ready"
+    ],
+    [
+      "Sexy and I Know It",
+      "Shots"
+    ],
+    [
+      "Where You Are",
+      "Shiver"
+    ],
+    [
+      "Vogue",
+      "Dont Stop the Music"
+    ]
+  ],
+  "first": [
+    [
+      4,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "audibleRevision": [
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "sectionCues": [
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "notes": [
+    "First render pairs 2 and 6 had inaudible incoming recordings",
+    "Section cue positions worsened transition quality across all eight",
+    "Beat phase snapping alone is not a validated phrase or beat alignment fix",
+    "Beat and section cue revision again scored 1/5 for transition quality on all eight pairs. The automatic cue selector is unvalidated and should not be treated as ready."
+  ],
+  "beatSectionCues": [
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      1
+    ]
+  ]
+}

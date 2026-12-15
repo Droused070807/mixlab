@@ -1,0 +1,25 @@
+{
+  "version": "9.3d.6",
+  "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+  "filename": "KaizanBlu - Mirage.mp3",
+  "offsetSamples": 971,
+  "leadingPaddingSamples": 971,
+  "trailingPaddingSamples": 1283,
+  "validStartSeconds": 0.02201814058956916,
+  "validEndSeconds": 158.32292517006803,
+  "fullTrackMetrics": {
+    "snrDb": 40.4630635489719,
+    "correlation": 0.9999556572341154
+  },
+  "validRegionMetrics": {
+    "snrDb": 40.4630635494918,
+    "correlation": 0.9999556817856768
+  },
+  "files": {
+    "drums": "research/audio/stems/aligned_v1/KaizanBlu - Mirage/drums.wav",
+    "bass": "research/audio/stems/aligned_v1/KaizanBlu - Mirage/bass.wav",
+    "other": "research/audio/stems/aligned_v1/KaizanBlu - Mirage/other.wav",
+    "vocals": "research/audio/stems/aligned_v1/KaizanBlu - Mirage/vocals.wav"
+  },
+  "status": "PASS"
+}

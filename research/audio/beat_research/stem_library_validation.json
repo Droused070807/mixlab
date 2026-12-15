@@ -1,0 +1,294 @@
+{
+  "version": "9.3d.4",
+  "model": "htdemucs",
+  "tracks": [
+    {
+      "filename": "1000 Handz - Shogun.mp3",
+      "audioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "duration": 184.89469387755102,
+      "reconstructionSnrDb": 20.58361180960139,
+      "correlation": 0.997014471945114,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "LOW",
+      "stems": {
+        "drums": {
+          "rms": 0.11577141693687283,
+          "peak": 0.990081787109375,
+          "relativeDb": -5.562482750405644
+        },
+        "bass": {
+          "rms": 0.1395893475751205,
+          "peak": 0.731201171875,
+          "relativeDb": -3.9374641759843514
+        },
+        "other": {
+          "rms": 0.08991128683329809,
+          "peak": 0.759033203125,
+          "relativeDb": -7.758225455402105
+        },
+        "vocals": {
+          "rms": 0.005982215855426178,
+          "peak": 0.257415771484375,
+          "relativeDb": -31.29726813301325
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "A. Cooper - Track Five.mp3",
+      "audioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "duration": 261.48571428571427,
+      "reconstructionSnrDb": 37.66612626074792,
+      "correlation": 0.9999177406877199,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "NEGLIGIBLE",
+      "stems": {
+        "drums": {
+          "rms": 0.12207222183421532,
+          "peak": 0.8211669921875,
+          "relativeDb": -4.975251477251426
+        },
+        "bass": {
+          "rms": 0.15453582930785228,
+          "peak": 0.38958740234375,
+          "relativeDb": -2.927004719760035
+        },
+        "other": {
+          "rms": 0.08292422016096225,
+          "peak": 0.54193115234375,
+          "relativeDb": -8.33396054181531
+        },
+        "vocals": {
+          "rms": 0.0002559527999853651,
+          "peak": 0.004547119140625,
+          "relativeDb": -58.54439076467766
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "A. Cooper - Track Two.mp3",
+      "audioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "duration": 210.21274376417233,
+      "reconstructionSnrDb": 40.736971448145226,
+      "correlation": 0.9999579251155468,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "NEGLIGIBLE",
+      "stems": {
+        "drums": {
+          "rms": 0.14349830697250412,
+          "peak": 0.9849853515625,
+          "relativeDb": -2.0696571518268456
+        },
+        "bass": {
+          "rms": 0.09495410454694657,
+          "peak": 0.322784423828125,
+          "relativeDb": -5.656317844213946
+        },
+        "other": {
+          "rms": 0.053832953879532255,
+          "peak": 0.247222900390625,
+          "relativeDb": -10.585628480919926
+        },
+        "vocals": {
+          "rms": 9.070991066745964e-05,
+          "peak": 0.0029296875,
+          "relativeDb": -66.05349791074526
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "audioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "duration": 137.4968253968254,
+      "reconstructionSnrDb": 28.908920394428087,
+      "correlation": 0.9993570807225789,
+      "lengthDifferenceSamples": -1,
+      "vocalStatus": "SUBSTANTIAL",
+      "stems": {
+        "drums": {
+          "rms": 0.08537596708538175,
+          "peak": 0.653228759765625,
+          "relativeDb": -4.5165341879546315
+        },
+        "bass": {
+          "rms": 0.07499421702830852,
+          "peak": 0.50830078125,
+          "relativeDb": -5.6426914053174295
+        },
+        "other": {
+          "rms": 0.06223944383341484,
+          "peak": 0.543243408203125,
+          "relativeDb": -7.2619328470318205
+        },
+        "vocals": {
+          "rms": 0.0528189251984393,
+          "peak": 0.48345947265625,
+          "relativeDb": -8.68745571879545
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "KaizanBlu - Mirage.mp3",
+      "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "duration": 158.35201814058956,
+      "reconstructionSnrDb": -2.43867728454842,
+      "correlation": 0.12419308842258163,
+      "lengthDifferenceSamples": -2254,
+      "vocalStatus": "NEGLIGIBLE",
+      "stems": {
+        "drums": {
+          "rms": 0.10313834085137281,
+          "peak": 0.862152099609375,
+          "relativeDb": -5.538053538981126
+        },
+        "bass": {
+          "rms": 0.11917263331091572,
+          "peak": 0.46478271484375,
+          "relativeDb": -4.282925637086667
+        },
+        "other": {
+          "rms": 0.11421740717566489,
+          "peak": 0.669036865234375,
+          "relativeDb": -4.651810412465415
+        },
+        "vocals": {
+          "rms": 0.0001814452459590499,
+          "peak": 0.007080078125,
+          "relativeDb": -60.63154447979813
+        }
+      },
+      "status": "REVIEW"
+    },
+    {
+      "filename": "Ketsa - Flawed and Flawless.mp3",
+      "audioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "duration": 201.06448979591838,
+      "reconstructionSnrDb": 21.869283455432736,
+      "correlation": 0.9983375952503296,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "SUBSTANTIAL",
+      "stems": {
+        "drums": {
+          "rms": 0.10399227481135312,
+          "peak": 0.990081787109375,
+          "relativeDb": -7.299670297409725
+        },
+        "bass": {
+          "rms": 0.14075225985931222,
+          "peak": 0.783233642578125,
+          "relativeDb": -4.6705843372138105
+        },
+        "other": {
+          "rms": 0.11617590925109303,
+          "peak": 0.990081787109375,
+          "relativeDb": -6.3373702623811
+        },
+        "vocals": {
+          "rms": 0.025752589497637694,
+          "peak": 0.304351806640625,
+          "relativeDb": -19.42327376292813
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "Lopkerjo - Don't Stop!.mp3",
+      "audioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "duration": 180.3,
+      "reconstructionSnrDb": 29.278083739895546,
+      "correlation": 0.9994391285857672,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "SUBSTANTIAL",
+      "stems": {
+        "drums": {
+          "rms": 0.1535390109075911,
+          "peak": 0.93927001953125,
+          "relativeDb": -3.9302711469807763
+        },
+        "bass": {
+          "rms": 0.08568972889722949,
+          "peak": 0.833465576171875,
+          "relativeDb": -8.996070541926002
+        },
+        "other": {
+          "rms": 0.07432950820447037,
+          "peak": 0.811981201171875,
+          "relativeDb": -10.23142073168838
+        },
+        "vocals": {
+          "rms": 0.12013391025796459,
+          "peak": 0.81689453125,
+          "relativeDb": -6.0613336539134774
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "Niva - Hologram Crush.mp3",
+      "audioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "duration": 223.88,
+      "reconstructionSnrDb": 23.19017257387531,
+      "correlation": 0.997616948660665,
+      "lengthDifferenceSamples": -1,
+      "vocalStatus": "SUBSTANTIAL",
+      "stems": {
+        "drums": {
+          "rms": 0.09000924321143859,
+          "peak": 0.61187744140625,
+          "relativeDb": -5.118155537620574
+        },
+        "bass": {
+          "rms": 0.07274577360614828,
+          "peak": 0.49127197265625,
+          "relativeDb": -6.967742408053948
+        },
+        "other": {
+          "rms": 0.05674833819659029,
+          "peak": 0.56500244140625,
+          "relativeDb": -9.12483477615377
+        },
+        "vocals": {
+          "rms": 0.07743012712355771,
+          "peak": 0.573944091796875,
+          "relativeDb": -6.425698296235033
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "filename": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "audioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "duration": 210.00367346938776,
+      "reconstructionSnrDb": 26.780726667371965,
+      "correlation": 0.9989553290575649,
+      "lengthDifferenceSamples": 0,
+      "vocalStatus": "NEGLIGIBLE",
+      "stems": {
+        "drums": {
+          "rms": 0.14292782576808383,
+          "peak": 0.964752197265625,
+          "relativeDb": -2.899784244844887
+        },
+        "bass": {
+          "rms": 0.052643527052108494,
+          "peak": 0.386810302734375,
+          "relativeDb": -11.57522041384437
+        },
+        "other": {
+          "rms": 0.1131641064463728,
+          "peak": 0.7855224609375,
+          "relativeDb": -4.927946018535987
+        },
+        "vocals": {
+          "rms": 0.00023562937251505746,
+          "peak": 0.006805419921875,
+          "relativeDb": -58.55753145510611
+        }
+      },
+      "status": "PASS"
+    }
+  ]
+}

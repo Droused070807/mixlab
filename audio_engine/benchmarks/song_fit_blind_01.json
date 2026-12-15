@@ -1,0 +1,218 @@
+[
+  {
+    "a": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "b": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "base": 0.6636224108041234,
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.18576,
+      "duration": 7.10531,
+      "ratio": 0.9444456259653399,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.6636224108041234,
+      "clap": 0.47168272733688354,
+      "discogs-effnet-bs1-1": 0.5788768529891968
+    },
+    "picks": [
+      [
+        "MixLab",
+        2
+      ]
+    ],
+    "file": "01.wav",
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "sha256": "3f73d6863ab0c8db30e0071d71afbe5ba3660a776d1e31ed84d9af0f487dc171",
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "a": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "b": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+    "base": 0.617824231975009,
+    "cue": {
+      "startA": 119.00227,
+      "startB": 0.9288,
+      "duration": 7.98766,
+      "ratio": 1.0783701175619274,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.617824231975009,
+      "clap": 0.5345224142074585,
+      "discogs-effnet-bs1-1": 0.4404534101486206
+    },
+    "picks": [
+      [
+        "clap",
+        3
+      ]
+    ],
+    "file": "02.wav",
+    "outgoing": "Dirk Dehler - Schöne Zeit (R&B Version).mp3",
+    "incoming": "Lopkerjo - Don't Stop!.mp3",
+    "sha256": "42901a6b584e53768454ef1216ac11fcb614765139edc942b5ada9519f7e2c2c",
+    "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 4,
+    "transitionRating": 5,
+    "technique": "SMOOTH"
+  },
+  {
+    "a": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "b": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "base": 0.7420439301752397,
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.20898,
+      "duration": 7.10531,
+      "ratio": 0.9652996374000953,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.7420439301752397,
+      "clap": 0.3951786160469055,
+      "discogs-effnet-bs1-1": 0.3968358039855957
+    },
+    "picks": [
+      [
+        "MixLab",
+        1
+      ]
+    ],
+    "file": "03.wav",
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "sha256": "f92b31887c1b88e3f99788c5c353395e17d3945d165c24be89327f6f2bf2eb04",
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  },
+  {
+    "a": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "b": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+    "base": 0.6419775077522221,
+    "cue": {
+      "startA": 183.48408,
+      "startB": 15.04653,
+      "duration": 7.50005,
+      "ratio": 0.9999999999999986,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.6419775077522221,
+      "clap": 0.454501748085022,
+      "discogs-effnet-bs1-1": 0.6280379295349121
+    },
+    "picks": [
+      [
+        "MixLab",
+        3
+      ],
+      [
+        "discogs-effnet-bs1-1",
+        2
+      ]
+    ],
+    "file": "04.wav",
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "VØRM - Try to catch me VØRM.mp3",
+    "sha256": "e56c45597433b2bf02e6f8e23ec98359326e4a691e5ee2b3288cf64215f24e32",
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 4,
+    "technique": "SMOOTH"
+  },
+  {
+    "a": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "b": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "base": 0.5511036206159518,
+    "cue": {
+      "startA": 119.00227,
+      "startB": 30.04662,
+      "duration": 7.98766,
+      "ratio": 1.061727147902442,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.5511036206159518,
+      "clap": 0.6115981936454773,
+      "discogs-effnet-bs1-1": 0.6010943651199341
+    },
+    "picks": [
+      [
+        "clap",
+        2
+      ],
+      [
+        "discogs-effnet-bs1-1",
+        3
+      ]
+    ],
+    "file": "05.wav",
+    "outgoing": "Dirk Dehler - Schöne Zeit (R&B Version).mp3",
+    "incoming": "KaizanBlu - Mirage.mp3",
+    "sha256": "e092be1afbeb2380fc7f9512110283934a9cfc6bbdee5c1bef5c9d8ef6f5896f",
+    "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 5,
+    "transitionRating": 5,
+    "technique": "SMOOTH"
+  },
+  {
+    "a": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+    "b": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "base": 0.5578634030273509,
+    "cue": {
+      "startA": 162.5629,
+      "startB": 0.18576,
+      "duration": 7.24463,
+      "ratio": 0.9629641937138954,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "scores": {
+      "MixLab": 0.5578634030273509,
+      "clap": 0.7072397470474243,
+      "discogs-effnet-bs1-1": 0.7076844573020935
+    },
+    "picks": [
+      [
+        "clap",
+        1
+      ],
+      [
+        "discogs-effnet-bs1-1",
+        1
+      ]
+    ],
+    "file": "06.wav",
+    "outgoing": "Lopkerjo - Don't Stop!.mp3",
+    "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "sha256": "998298bf1650d6689f328210112cd8acf30e2008a238e908832cc972da5b6423",
+    "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+    "incomingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "status": "LISTENER_REVIEWED",
+    "songFitRating": 3,
+    "transitionRating": 3,
+    "technique": "SMOOTH"
+  }
+]

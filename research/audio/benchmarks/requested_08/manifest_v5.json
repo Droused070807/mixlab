@@ -1,0 +1,250 @@
+[
+  {
+    "pair": 1,
+    "outgoing": "Where You Are",
+    "incoming": "Beauty and a Beat",
+    "cue": {
+      "startA": 80.50119047619047,
+      "startB": 15.60375,
+      "duration": 7.619047619047619,
+      "ratio": 1.0158730158730158,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 80.50119047619047,
+        "phase": 1,
+        "score": 0.5670733070553571,
+        "before": 0.5206766128540039,
+        "after": 0.4897722899913788
+      },
+      "incoming": {
+        "time": 15.60375,
+        "phase": 1,
+        "score": 0.5521903376463089,
+        "before": 0.4393375813961029,
+        "after": 0.46142444014549255
+      }
+    },
+    "file": "01.wav",
+    "sha256": "f53cef1e9a5770464c824fd6cdd883786e297d5e5c4533ca2c0b936b3491bf2b"
+  },
+  {
+    "pair": 2,
+    "outgoing": "Club Cant Handle Me",
+    "incoming": "On the Floor",
+    "cue": {
+      "startA": 53.22875,
+      "startB": 35.68346153846154,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 53.22875,
+        "phase": 1,
+        "score": 0.6078190707034669,
+        "before": 0.3756292164325714,
+        "after": 0.38989487290382385
+      },
+      "incoming": {
+        "time": 35.68346153846154,
+        "phase": 1,
+        "score": 0.5375561806799505,
+        "before": 0.2587794363498688,
+        "after": 0.25170770287513733
+      }
+    },
+    "file": "02.wav",
+    "sha256": "87fefd5380dea492adc3a8d53f700fb3599f8f4df3e36c4a1746d83795adade6"
+  },
+  {
+    "pair": 3,
+    "outgoing": "Its That Time FISHER Remix",
+    "incoming": "Memories",
+    "cue": {
+      "startA": 41.16125,
+      "startB": 14.417692307692308,
+      "duration": 7.5,
+      "ratio": 1.015625,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 41.16125,
+        "phase": 3,
+        "score": 0.5744628740538297,
+        "before": 0.6066850423812866,
+        "after": 0.6113314628601074
+      },
+      "incoming": {
+        "time": 14.417692307692308,
+        "phase": 3,
+        "score": 0.5675659070105405,
+        "before": 0.2483406960964203,
+        "after": 0.2665027379989624
+      }
+    },
+    "file": "03.wav",
+    "sha256": "f55fe042fb0f312adea7007825fc7ce0af11aaebd5ab75af8672898a3c3f4bcd"
+  },
+  {
+    "pair": 4,
+    "outgoing": "Aint In LA",
+    "incoming": "Close to Me",
+    "cue": {
+      "startA": 11.731666666666667,
+      "startB": 156.83166666666668,
+      "duration": 6.666666666666667,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 11.731666666666667,
+        "phase": 0,
+        "score": 0.5534383804301117,
+        "before": 0.49361342191696167,
+        "after": 0.5027500987052917
+      },
+      "incoming": {
+        "time": 156.83166666666668,
+        "phase": 0,
+        "score": 0.6170700520504939,
+        "before": 0.5458547472953796,
+        "after": 0.554997980594635
+      }
+    },
+    "file": "04.wav",
+    "sha256": "c49a57ccc0a76ba69653faed2b6f0e678b8ab00de70f8d5d31af5120a0e4d70f"
+  },
+  {
+    "pair": 5,
+    "outgoing": "Dior",
+    "incoming": "Get Ready Ready",
+    "cue": {
+      "startA": 83.6675,
+      "startB": 87.4975,
+      "duration": 7.5,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 83.6675,
+        "phase": 2,
+        "score": 0.5415555036993442,
+        "before": 0.5279251933097839,
+        "after": 0.5302638411521912
+      },
+      "incoming": {
+        "time": 87.4975,
+        "phase": 2,
+        "score": 0.5594485671661705,
+        "before": 0.3338609039783478,
+        "after": 0.3558693528175354
+      }
+    },
+    "file": "05.wav",
+    "sha256": "5c92955bea6901a94c67a0498baaee1d31913095081d29af885697a5b348a95b"
+  },
+  {
+    "pair": 6,
+    "outgoing": "Sexy and I Know It",
+    "incoming": "Shots",
+    "cue": {
+      "startA": 29.166923076923077,
+      "startB": 10.94125,
+      "duration": 7.384615384615385,
+      "ratio": 0.9846153846153847,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 29.166923076923077,
+        "phase": 3,
+        "score": 0.5471331365263015,
+        "before": 0.427838534116745,
+        "after": 0.34836021065711975
+      },
+      "incoming": {
+        "time": 10.94125,
+        "phase": 3,
+        "score": 0.5567020558173889,
+        "before": 0.5857068300247192,
+        "after": 0.5520365238189697
+      }
+    },
+    "file": "06.wav",
+    "sha256": "02692be54ec0db6432591bfc5dd48956c541c967fc0ade4189237aedd3f8df9a"
+  },
+  {
+    "pair": 7,
+    "outgoing": "Where You Are",
+    "incoming": "Shiver",
+    "cue": {
+      "startA": 80.50119047619047,
+      "startB": 71.32238095238094,
+      "duration": 7.619047619047619,
+      "ratio": 1.0,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 80.50119047619047,
+        "phase": 1,
+        "score": 0.5670733070553571,
+        "before": 0.5206766128540039,
+        "after": 0.4897722899913788
+      },
+      "incoming": {
+        "time": 71.32238095238094,
+        "phase": 1,
+        "score": 0.576563498873695,
+        "before": 0.5927858352661133,
+        "after": 0.5957163572311401
+      }
+    },
+    "file": "07.wav",
+    "sha256": "e2a7ea3a59e58de188920578949a85d0af73a74653933d80ead25cf8fa003bb5"
+  },
+  {
+    "pair": 8,
+    "outgoing": "Vogue",
+    "incoming": "Dont Stop the Music",
+    "cue": {
+      "startA": 52.4561475409836,
+      "startB": 11.20170731707317,
+      "duration": 7.868852459016393,
+      "ratio": 1.0081967213114753,
+      "suggested": "HP_CENTER_OVERLAP",
+      "approved": false
+    },
+    "cueEvidence": {
+      "outgoing": {
+        "time": 52.4561475409836,
+        "phase": 2,
+        "score": 0.5710425511704805,
+        "before": 0.39688897132873535,
+        "after": 0.3471619784832001
+      },
+      "incoming": {
+        "time": 11.20170731707317,
+        "phase": 2,
+        "score": 0.5376507673544053,
+        "before": 0.31412649154663086,
+        "after": 0.3171789050102234
+      }
+    },
+    "file": "08.wav",
+    "sha256": "9d830136a2e93b3ef9f33ac77b568cfe1e1240b1989ee19660b77d56394231cf"
+  }
+]

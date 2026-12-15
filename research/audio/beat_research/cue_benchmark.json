@@ -1,0 +1,488 @@
+[
+  {
+    "audioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "filename": "1000 Handz - Shogun.mp3",
+    "duration": 184.89469387755102,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 92,
+    "runtimeSeconds": 4.637,
+    "cues": [
+      {
+        "seconds": 0.1365,
+        "modelScore": 0.714602
+      },
+      {
+        "seconds": 15.9465,
+        "modelScore": 0.586095
+      },
+      {
+        "seconds": 44.585,
+        "modelScore": 0.667515
+      },
+      {
+        "seconds": 73.0181,
+        "modelScore": 0.712735
+      },
+      {
+        "seconds": 80.1436,
+        "modelScore": 0.581816
+      },
+      {
+        "seconds": 101.5588,
+        "modelScore": 0.679609
+      },
+      {
+        "seconds": 115.6466,
+        "modelScore": 0.669151
+      },
+      {
+        "seconds": 129.9488,
+        "modelScore": 0.669745
+      },
+      {
+        "seconds": 158.371,
+        "modelScore": 0.647674
+      },
+      {
+        "seconds": 172.6811,
+        "modelScore": 0.66787
+      },
+      {
+        "seconds": 184.7901,
+        "modelScore": 0.594643
+      }
+    ]
+  },
+  {
+    "audioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+    "filename": "A. Cooper - Track Five.mp3",
+    "duration": 261.48571428571427,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 129,
+    "runtimeSeconds": 5.085,
+    "cues": [
+      {
+        "seconds": 0.0412,
+        "modelScore": 0.609917
+      },
+      {
+        "seconds": 54.3735,
+        "modelScore": 0.509842
+      },
+      {
+        "seconds": 85.3105,
+        "modelScore": 0.513152
+      },
+      {
+        "seconds": 92.238,
+        "modelScore": 0.537526
+      },
+      {
+        "seconds": 125.5429,
+        "modelScore": 0.526464
+      },
+      {
+        "seconds": 167.6909,
+        "modelScore": 0.504919
+      },
+      {
+        "seconds": 178.1299,
+        "modelScore": 0.527456
+      },
+      {
+        "seconds": 195.2595,
+        "modelScore": 0.520288
+      },
+      {
+        "seconds": 232.7461,
+        "modelScore": 0.543874
+      },
+      {
+        "seconds": 260.6483,
+        "modelScore": 0.650602
+      }
+    ]
+  },
+  {
+    "audioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+    "filename": "A. Cooper - Track Two.mp3",
+    "duration": 210.21274376417233,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 105,
+    "runtimeSeconds": 4.289,
+    "cues": [
+      {
+        "seconds": 0.0178,
+        "modelScore": 0.628005
+      },
+      {
+        "seconds": 13.545,
+        "modelScore": 0.59299
+      },
+      {
+        "seconds": 88.4296,
+        "modelScore": 0.559817
+      },
+      {
+        "seconds": 108.9149,
+        "modelScore": 0.539588
+      },
+      {
+        "seconds": 170.1713,
+        "modelScore": 0.573024
+      }
+    ]
+  },
+  {
+    "audioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "filename": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+    "duration": 137.4968253968254,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 69,
+    "runtimeSeconds": 3.2,
+    "cues": [
+      {
+        "seconds": 0.0871,
+        "modelScore": 0.612127
+      },
+      {
+        "seconds": 14.8873,
+        "modelScore": 0.585062
+      },
+      {
+        "seconds": 31.9406,
+        "modelScore": 0.6359
+      },
+      {
+        "seconds": 47.9487,
+        "modelScore": 0.67162
+      },
+      {
+        "seconds": 66.0584,
+        "modelScore": 0.511077
+      },
+      {
+        "seconds": 71.2493,
+        "modelScore": 0.631491
+      },
+      {
+        "seconds": 95.9297,
+        "modelScore": 0.738356
+      },
+      {
+        "seconds": 127.0515,
+        "modelScore": 0.668923
+      },
+      {
+        "seconds": 136.0381,
+        "modelScore": 0.568399
+      }
+    ]
+  },
+  {
+    "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "filename": "KaizanBlu - Mirage.mp3",
+    "duration": 158.35201814058956,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 79,
+    "runtimeSeconds": 3.131,
+    "cues": [
+      {
+        "seconds": 0.0778,
+        "modelScore": 0.664246
+      },
+      {
+        "seconds": 29.9892,
+        "modelScore": 0.601162
+      },
+      {
+        "seconds": 60.0355,
+        "modelScore": 0.6164
+      },
+      {
+        "seconds": 97.4741,
+        "modelScore": 0.61402
+      },
+      {
+        "seconds": 120.0272,
+        "modelScore": 0.664686
+      },
+      {
+        "seconds": 150.0371,
+        "modelScore": 0.543799
+      },
+      {
+        "seconds": 158.2325,
+        "modelScore": 0.604638
+      }
+    ]
+  },
+  {
+    "audioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+    "filename": "Ketsa - Flawed and Flawless.mp3",
+    "duration": 201.06448979591838,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 100,
+    "runtimeSeconds": 3.972,
+    "cues": [
+      {
+        "seconds": 0.1276,
+        "modelScore": 0.620993
+      },
+      {
+        "seconds": 11.8214,
+        "modelScore": 0.661862
+      },
+      {
+        "seconds": 18.6856,
+        "modelScore": 0.600352
+      },
+      {
+        "seconds": 34.0414,
+        "modelScore": 0.685465
+      },
+      {
+        "seconds": 57.5142,
+        "modelScore": 0.644904
+      },
+      {
+        "seconds": 82.0787,
+        "modelScore": 0.57441
+      },
+      {
+        "seconds": 105.3925,
+        "modelScore": 0.739819
+      },
+      {
+        "seconds": 128.9116,
+        "modelScore": 0.662451
+      },
+      {
+        "seconds": 152.3294,
+        "modelScore": 0.644851
+      },
+      {
+        "seconds": 159.3116,
+        "modelScore": 0.566155
+      },
+      {
+        "seconds": 174.6918,
+        "modelScore": 0.679188
+      },
+      {
+        "seconds": 187.3504,
+        "modelScore": 0.582919
+      },
+      {
+        "seconds": 193.269,
+        "modelScore": 0.711845
+      }
+    ]
+  },
+  {
+    "audioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+    "filename": "Lopkerjo - Don't Stop!.mp3",
+    "duration": 180.3,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 90,
+    "runtimeSeconds": 3.57,
+    "cues": [
+      {
+        "seconds": 0.7929,
+        "modelScore": 0.669457
+      },
+      {
+        "seconds": 11.5134,
+        "modelScore": 0.628281
+      },
+      {
+        "seconds": 25.919,
+        "modelScore": 0.677665
+      },
+      {
+        "seconds": 44.4365,
+        "modelScore": 0.538442
+      },
+      {
+        "seconds": 51.7706,
+        "modelScore": 0.521655
+      },
+      {
+        "seconds": 60.5041,
+        "modelScore": 0.515465
+      },
+      {
+        "seconds": 82.7336,
+        "modelScore": 0.541574
+      },
+      {
+        "seconds": 92.1103,
+        "modelScore": 0.502002
+      },
+      {
+        "seconds": 102.3019,
+        "modelScore": 0.607986
+      },
+      {
+        "seconds": 117.7946,
+        "modelScore": 0.63092
+      },
+      {
+        "seconds": 133.3253,
+        "modelScore": 0.703797
+      },
+      {
+        "seconds": 178.745,
+        "modelScore": 0.685645
+      }
+    ]
+  },
+  {
+    "audioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+    "filename": "Niva - Hologram Crush.mp3",
+    "duration": 223.88,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 111,
+    "runtimeSeconds": 4.668,
+    "cues": [
+      {
+        "seconds": 0.1087,
+        "modelScore": 0.599578
+      },
+      {
+        "seconds": 14.2694,
+        "modelScore": 0.528994
+      },
+      {
+        "seconds": 22.4359,
+        "modelScore": 0.69144
+      },
+      {
+        "seconds": 31.9217,
+        "modelScore": 0.589462
+      },
+      {
+        "seconds": 54.3659,
+        "modelScore": 0.504474
+      },
+      {
+        "seconds": 60.1058,
+        "modelScore": 0.542922
+      },
+      {
+        "seconds": 73.8618,
+        "modelScore": 0.506504
+      },
+      {
+        "seconds": 86.3048,
+        "modelScore": 0.536492
+      },
+      {
+        "seconds": 114.3946,
+        "modelScore": 0.661123
+      },
+      {
+        "seconds": 159.4799,
+        "modelScore": 0.728685
+      },
+      {
+        "seconds": 166.9807,
+        "modelScore": 0.729396
+      },
+      {
+        "seconds": 174.4119,
+        "modelScore": 0.623158
+      },
+      {
+        "seconds": 204.252,
+        "modelScore": 0.540008
+      },
+      {
+        "seconds": 219.5426,
+        "modelScore": 0.698215
+      }
+    ]
+  },
+  {
+    "audioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+    "filename": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+    "duration": 210.00367346938776,
+    "model": "disco-eth/cue-detr",
+    "revision": "caca89ab48f3187a98beb0fdf782e7f0626dcad2",
+    "status": "EXPERIMENTAL",
+    "minimumScore": 0.5,
+    "minimumSeparationSeconds": 4.0,
+    "windowCount": 104,
+    "runtimeSeconds": 4.207,
+    "cues": [
+      {
+        "seconds": 0.0141,
+        "modelScore": 0.627592
+      },
+      {
+        "seconds": 5.7213,
+        "modelScore": 0.507384
+      },
+      {
+        "seconds": 14.953,
+        "modelScore": 0.662812
+      },
+      {
+        "seconds": 59.9925,
+        "modelScore": 0.586513
+      },
+      {
+        "seconds": 78.8039,
+        "modelScore": 0.50215
+      },
+      {
+        "seconds": 90.373,
+        "modelScore": 0.514056
+      },
+      {
+        "seconds": 120.2143,
+        "modelScore": 0.535175
+      },
+      {
+        "seconds": 180.0462,
+        "modelScore": 0.63732
+      },
+      {
+        "seconds": 209.9778,
+        "modelScore": 0.719263
+      }
+    ]
+  }
+]

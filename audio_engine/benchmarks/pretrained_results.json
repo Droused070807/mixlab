@@ -1,0 +1,194 @@
+{
+  "pairs": [
+    {
+      "file": "mix-1.wav",
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+      "songFitRating": 2
+    },
+    {
+      "file": "mix-2.wav",
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "songFitRating": 2
+    },
+    {
+      "file": "mix-3.wav",
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+      "songFitRating": 2
+    },
+    {
+      "file": "mix-4.wav",
+      "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "songFitRating": 2
+    },
+    {
+      "file": "mix-5.wav",
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+      "songFitRating": 3
+    },
+    {
+      "file": "00-reference.wav",
+      "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+      "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+      "songFitRating": null
+    },
+    {
+      "file": "03-try-to-dont-stop.wav",
+      "outgoing": "VØRM - Try to catch me VØRM.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "songFitRating": null
+    },
+    {
+      "file": "04-track-two-to-shogun.wav",
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "songFitRating": null
+    }
+  ],
+  "comparisons": {
+    "originalMixLab": {
+      "scores": [
+        76,
+        74,
+        73,
+        72,
+        72
+      ],
+      "wins": 0,
+      "ties": 1,
+      "gapToBestLowerRated": -4
+    },
+    "discogs-effnet-bs1-1-track": {
+      "scores": [
+        0.40223628282546997,
+        0.48638635873794556,
+        0.3089800179004669,
+        0.4045972228050232,
+        0.7387216091156006,
+        0.6834863424301147,
+        0.5063334703445435,
+        0.4311172664165497
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.25233525037765503,
+      "referenceAboveDisliked": 2
+    },
+    "discogs-effnet-bs1-1-cue": {
+      "scores": [
+        0.4725596010684967,
+        0.5165582299232483,
+        0.450975626707077,
+        0.3864630460739136,
+        0.5193673372268677,
+        0.6351504325866699,
+        0.49255502223968506,
+        0.4103887975215912
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.0028091073036193848,
+      "referenceAboveDisliked": 2
+    },
+    "msd-musicnn-1-track": {
+      "scores": [
+        0.6516262292861938,
+        0.8127973079681396,
+        0.5472413897514343,
+        0.5400676727294922,
+        0.9092819690704346,
+        0.8545372486114502,
+        0.6581738591194153,
+        0.7475962042808533
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.09648466110229492,
+      "referenceAboveDisliked": 2
+    },
+    "msd-musicnn-1-cue": {
+      "scores": [
+        0.5988725423812866,
+        0.7615299820899963,
+        0.6350400447845459,
+        0.43201589584350586,
+        0.8509889841079712,
+        0.8212574124336243,
+        0.8364770412445068,
+        0.7696746587753296
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.08945900201797485,
+      "referenceAboveDisliked": 1
+    },
+    "mert-track": {
+      "scores": [
+        0.8216525316238403,
+        0.8062412142753601,
+        0.8102322816848755,
+        0.7895500659942627,
+        0.9205531477928162,
+        0.8876391053199768,
+        0.8647302389144897,
+        0.7800626158714294
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.09890061616897583,
+      "referenceAboveDisliked": 2
+    },
+    "mert-cue": {
+      "scores": [
+        0.6606761813163757,
+        0.7858267426490784,
+        0.7018333077430725,
+        0.755386471748352,
+        0.8291059136390686,
+        0.851357102394104,
+        0.9026027321815491,
+        0.795367956161499
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.043279170989990234,
+      "referenceAboveDisliked": 1
+    },
+    "clap-track": {
+      "scores": [
+        0.224134624004364,
+        0.6157687902450562,
+        0.2041243016719818,
+        0.2764335870742798,
+        0.6866485476493835,
+        0.6874265074729919,
+        0.4858724772930145,
+        0.5294193625450134
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.07087975740432739,
+      "referenceAboveDisliked": 2
+    },
+    "clap-cue": {
+      "scores": [
+        0.46225595474243164,
+        0.6497342586517334,
+        0.34534239768981934,
+        0.27329012751579285,
+        0.6549712419509888,
+        0.5836677551269531,
+        0.5758330225944519,
+        0.5554794669151306
+      ],
+      "wins": 4,
+      "ties": 0,
+      "gapToBestLowerRated": 0.005236983299255371,
+      "referenceAboveDisliked": 2
+    }
+  }
+}

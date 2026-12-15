@@ -1,0 +1,2564 @@
+{
+  "version": "9.3e.1",
+  "tracks": [
+    {
+      "audioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "filename": "1000 Handz - Shogun.mp3",
+      "spanBpm": 137.79745434421693,
+      "localMedianBpm": 135.0210970464135,
+      "localP05Bpm": 134.83146067415728,
+      "localP95Bpm": 156.41025641025647,
+      "stableWindowPct": 75.0,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 67.51054852320675
+        },
+        {
+          "factor": 1.0,
+          "bpm": 135.0210970464135
+        }
+      ],
+      "beatCount": 416,
+      "downbeatCount": 104,
+      "windows": [
+        {
+          "start": 0.18,
+          "end": 12.66,
+          "bpm": 153.84615384615384,
+          "intervalDeviationP95Ms": 243.9999999999997
+        },
+        {
+          "start": 6.4,
+          "end": 19.78,
+          "bpm": 143.49775784753362,
+          "intervalDeviationP95Ms": 187.12500000000048
+        },
+        {
+          "start": 12.66,
+          "end": 26.9,
+          "bpm": 134.8314606741573,
+          "intervalDeviationP95Ms": 15.000000000000902
+        },
+        {
+          "start": 19.78,
+          "end": 34.0,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000000888
+        },
+        {
+          "start": 26.9,
+          "end": 41.12,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000000888
+        },
+        {
+          "start": 34.0,
+          "end": 48.22,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000000888
+        },
+        {
+          "start": 41.12,
+          "end": 55.32,
+          "bpm": 135.21126760563376,
+          "intervalDeviationP95Ms": 16.250000000000764
+        },
+        {
+          "start": 48.22,
+          "end": 62.44,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000000888
+        },
+        {
+          "start": 55.32,
+          "end": 69.56,
+          "bpm": 134.83146067415728,
+          "intervalDeviationP95Ms": 15.000000000007896
+        },
+        {
+          "start": 62.44,
+          "end": 76.66,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 69.56,
+          "end": 83.78,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 76.66,
+          "end": 90.88,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 83.78,
+          "end": 98.0,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 90.88,
+          "end": 104.42,
+          "bpm": 141.80206794682417,
+          "intervalDeviationP95Ms": 212.1250000000059
+        },
+        {
+          "start": 98.0,
+          "end": 110.2,
+          "bpm": 157.37704918032784,
+          "intervalDeviationP95Ms": 170.25000000000583
+        },
+        {
+          "start": 104.42,
+          "end": 116.66,
+          "bpm": 156.86274509803928,
+          "intervalDeviationP95Ms": 162.50000000000097
+        },
+        {
+          "start": 110.2,
+          "end": 123.78,
+          "bpm": 141.38438880706923,
+          "intervalDeviationP95Ms": 204.37499999999326
+        },
+        {
+          "start": 116.66,
+          "end": 130.88,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 123.78,
+          "end": 138.0,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 130.88,
+          "end": 145.1,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 138.0,
+          "end": 152.22,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 145.1,
+          "end": 159.34,
+          "bpm": 134.83146067415723,
+          "intervalDeviationP95Ms": 15.000000000007674
+        },
+        {
+          "start": 152.22,
+          "end": 166.44,
+          "bpm": 135.0210970464135,
+          "intervalDeviationP95Ms": 15.625000000007994
+        },
+        {
+          "start": 159.34,
+          "end": 173.5,
+          "bpm": 135.5932203389831,
+          "intervalDeviationP95Ms": 22.5000000000124
+        }
+      ],
+      "status": "VARIABLE_OR_UNCERTAIN"
+    },
+    {
+      "audioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "filename": "A. Cooper - Track Five.mp3",
+      "spanBpm": 140.22988505747125,
+      "localMedianBpm": 139.94169096209913,
+      "localP05Bpm": 139.5348837209303,
+      "localP95Bpm": 141.44811631641105,
+      "stableWindowPct": 94.5945945945946,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 69.97084548104957
+        },
+        {
+          "factor": 1.0,
+          "bpm": 139.94169096209913
+        }
+      ],
+      "beatCount": 611,
+      "downbeatCount": 169,
+      "windows": [
+        {
+          "start": 0.0,
+          "end": 13.72,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 39.125000000000014
+        },
+        {
+          "start": 6.86,
+          "end": 20.58,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 31.250000000000888
+        },
+        {
+          "start": 13.72,
+          "end": 27.44,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 31.25000000000083
+        },
+        {
+          "start": 20.58,
+          "end": 34.3,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.24999999999691
+        },
+        {
+          "start": 27.44,
+          "end": 41.1,
+          "bpm": 140.55636896046852,
+          "intervalDeviationP95Ms": 53.12499999999687
+        },
+        {
+          "start": 34.3,
+          "end": 48.0,
+          "bpm": 140.14598540145982,
+          "intervalDeviationP95Ms": 49.81249999999719
+        },
+        {
+          "start": 41.1,
+          "end": 54.86,
+          "bpm": 139.53488372093025,
+          "intervalDeviationP95Ms": 49.99999999999738
+        },
+        {
+          "start": 48.0,
+          "end": 61.72,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.24999999999691
+        },
+        {
+          "start": 54.86,
+          "end": 68.58,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.24999999999691
+        },
+        {
+          "start": 61.72,
+          "end": 75.44,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.25000000000011
+        },
+        {
+          "start": 68.58,
+          "end": 82.3,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000004015
+        },
+        {
+          "start": 75.44,
+          "end": 89.16,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000004015
+        },
+        {
+          "start": 82.3,
+          "end": 96.02,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.249999999989804
+        },
+        {
+          "start": 89.16,
+          "end": 102.88,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.2499999999962
+        },
+        {
+          "start": 96.02,
+          "end": 109.74,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 59.12500000000244
+        },
+        {
+          "start": 102.88,
+          "end": 116.6,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000004015
+        },
+        {
+          "start": 109.74,
+          "end": 123.44,
+          "bpm": 140.14598540145982,
+          "intervalDeviationP95Ms": 59.18750000000242
+        },
+        {
+          "start": 116.6,
+          "end": 130.3,
+          "bpm": 140.14598540145968,
+          "intervalDeviationP95Ms": 59.187500000010196
+        },
+        {
+          "start": 123.44,
+          "end": 137.16,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000018225
+        },
+        {
+          "start": 130.3,
+          "end": 144.02,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000018225
+        },
+        {
+          "start": 137.16,
+          "end": 150.4,
+          "bpm": 145.01510574018116,
+          "intervalDeviationP95Ms": 66.25000000000227
+        },
+        {
+          "start": 144.02,
+          "end": 157.26,
+          "bpm": 145.01510574018147,
+          "intervalDeviationP95Ms": 66.25000000000317
+        },
+        {
+          "start": 150.4,
+          "end": 164.1,
+          "bpm": 140.14598540145997,
+          "intervalDeviationP95Ms": 51.875000000018545
+        },
+        {
+          "start": 157.26,
+          "end": 170.96,
+          "bpm": 140.14598540145968,
+          "intervalDeviationP95Ms": 51.87500000001766
+        },
+        {
+          "start": 164.1,
+          "end": 177.82,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.25000000000259
+        },
+        {
+          "start": 170.96,
+          "end": 184.72,
+          "bpm": 139.53488372093034,
+          "intervalDeviationP95Ms": 50.00000000001066
+        },
+        {
+          "start": 177.82,
+          "end": 191.58,
+          "bpm": 139.53488372093003,
+          "intervalDeviationP95Ms": 50.000000000017586
+        },
+        {
+          "start": 184.72,
+          "end": 198.44,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 59.12500000000386
+        },
+        {
+          "start": 191.58,
+          "end": 205.3,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 68.75000000001475
+        },
+        {
+          "start": 198.44,
+          "end": 212.1,
+          "bpm": 140.55636896046855,
+          "intervalDeviationP95Ms": 69.68750000000811
+        },
+        {
+          "start": 205.3,
+          "end": 218.96,
+          "bpm": 140.55636896046855,
+          "intervalDeviationP95Ms": 59.312500000016655
+        },
+        {
+          "start": 212.1,
+          "end": 225.82,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000018225
+        },
+        {
+          "start": 218.96,
+          "end": 232.68,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 51.250000000018225
+        },
+        {
+          "start": 225.82,
+          "end": 239.56,
+          "bpm": 139.73799126637545,
+          "intervalDeviationP95Ms": 50.625000000002274
+        },
+        {
+          "start": 232.68,
+          "end": 246.42,
+          "bpm": 139.73799126637573,
+          "intervalDeviationP95Ms": 49.37500000000394
+        },
+        {
+          "start": 239.56,
+          "end": 253.28,
+          "bpm": 139.94169096209913,
+          "intervalDeviationP95Ms": 29.87500000000329
+        },
+        {
+          "start": 246.42,
+          "end": 260.1,
+          "bpm": 140.3508771929821,
+          "intervalDeviationP95Ms": 27.50000000002384
+        }
+      ],
+      "status": "STABLE"
+    },
+    {
+      "audioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "filename": "A. Cooper - Track Two.mp3",
+      "spanBpm": 119.30818839163574,
+      "localMedianBpm": 140.96916299559467,
+      "localP05Bpm": 73.90365246936051,
+      "localP95Bpm": 141.1453744493393,
+      "stableWindowPct": 62.5,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 70.48458149779734
+        },
+        {
+          "factor": 1.0,
+          "bpm": 140.96916299559467
+        }
+      ],
+      "beatCount": 408,
+      "downbeatCount": 84,
+      "windows": [
+        {
+          "start": 0.02,
+          "end": 27.24,
+          "bpm": 70.53637031594417,
+          "intervalDeviationP95Ms": 10.625000000000107
+        },
+        {
+          "start": 13.62,
+          "end": 35.34,
+          "bpm": 88.39779005524859,
+          "intervalDeviationP95Ms": 258.75000000000205
+        },
+        {
+          "start": 27.24,
+          "end": 42.14,
+          "bpm": 128.85906040268455,
+          "intervalDeviationP95Ms": 383.3749999999996
+        },
+        {
+          "start": 35.34,
+          "end": 48.94,
+          "bpm": 141.17647058823536,
+          "intervalDeviationP95Ms": 15.00000000000501
+        },
+        {
+          "start": 42.14,
+          "end": 55.76,
+          "bpm": 140.96916299559473,
+          "intervalDeviationP95Ms": 14.375000000004912
+        },
+        {
+          "start": 48.94,
+          "end": 62.56,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.37500000000469
+        },
+        {
+          "start": 55.76,
+          "end": 69.38,
+          "bpm": 140.96916299559473,
+          "intervalDeviationP95Ms": 14.375000000001004
+        },
+        {
+          "start": 62.56,
+          "end": 76.18,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.374999999997584
+        },
+        {
+          "start": 69.38,
+          "end": 83.0,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.374999999997584
+        },
+        {
+          "start": 76.18,
+          "end": 91.5,
+          "bpm": 125.32637075718021,
+          "intervalDeviationP95Ms": 381.24999999999966
+        },
+        {
+          "start": 83.0,
+          "end": 98.32,
+          "bpm": 125.32637075718021,
+          "intervalDeviationP95Ms": 381.24999999999966
+        },
+        {
+          "start": 91.5,
+          "end": 105.12,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.374999999997584
+        },
+        {
+          "start": 98.32,
+          "end": 111.94,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.375000000003979
+        },
+        {
+          "start": 105.12,
+          "end": 118.74,
+          "bpm": 140.96916299559481,
+          "intervalDeviationP95Ms": 14.375000000012239
+        },
+        {
+          "start": 111.94,
+          "end": 131.92,
+          "bpm": 96.09609609609615,
+          "intervalDeviationP95Ms": 235.62500000000614
+        },
+        {
+          "start": 118.74,
+          "end": 145.54,
+          "bpm": 71.64179104477613,
+          "intervalDeviationP95Ms": 22.50000000001373
+        },
+        {
+          "start": 131.92,
+          "end": 154.06,
+          "bpm": 86.72086720867203,
+          "intervalDeviationP95Ms": 271.87500000001296
+        },
+        {
+          "start": 145.54,
+          "end": 160.86,
+          "bpm": 125.32637075717999,
+          "intervalDeviationP95Ms": 370.24999999999454
+        },
+        {
+          "start": 154.06,
+          "end": 167.68,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.374999999997584
+        },
+        {
+          "start": 160.86,
+          "end": 174.48,
+          "bpm": 140.96916299559496,
+          "intervalDeviationP95Ms": 14.375000000011262
+        },
+        {
+          "start": 167.68,
+          "end": 181.28,
+          "bpm": 141.17647058823536,
+          "intervalDeviationP95Ms": 19.500000000011834
+        },
+        {
+          "start": 174.48,
+          "end": 188.1,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 25.625000000007248
+        },
+        {
+          "start": 181.28,
+          "end": 194.9,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 25.624999999994458
+        },
+        {
+          "start": 188.1,
+          "end": 201.72,
+          "bpm": 140.96916299559467,
+          "intervalDeviationP95Ms": 14.375000000010374
+        }
+      ],
+      "status": "VARIABLE_OR_UNCERTAIN"
+    },
+    {
+      "audioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "filename": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "spanBpm": 111.69513797634691,
+      "localMedianBpm": 120.00000000000001,
+      "localP05Bpm": 82.23707998773955,
+      "localP95Bpm": 120.20288518542917,
+      "stableWindowPct": 71.42857142857143,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 60.00000000000001
+        },
+        {
+          "factor": 1.0,
+          "bpm": 120.00000000000001
+        }
+      ],
+      "beatCount": 256,
+      "downbeatCount": 65,
+      "windows": [
+        {
+          "start": 0.02,
+          "end": 15.98,
+          "bpm": 120.30075187969925,
+          "intervalDeviationP95Ms": 21.249999999999545
+        },
+        {
+          "start": 8.0,
+          "end": 23.98,
+          "bpm": 120.15018773466834,
+          "intervalDeviationP95Ms": 20.62499999999956
+        },
+        {
+          "start": 15.98,
+          "end": 32.0,
+          "bpm": 119.85018726591761,
+          "intervalDeviationP95Ms": 20.62499999999956
+        },
+        {
+          "start": 23.98,
+          "end": 39.98,
+          "bpm": 120.00000000000003,
+          "intervalDeviationP95Ms": 20.000000000003237
+        },
+        {
+          "start": 32.0,
+          "end": 47.98,
+          "bpm": 120.15018773466836,
+          "intervalDeviationP95Ms": 20.625000000003226
+        },
+        {
+          "start": 39.98,
+          "end": 55.98,
+          "bpm": 120.0,
+          "intervalDeviationP95Ms": 20.000000000003126
+        },
+        {
+          "start": 47.98,
+          "end": 65.5,
+          "bpm": 109.5890410958904,
+          "intervalDeviationP95Ms": 452.4999999999999
+        },
+        {
+          "start": 55.98,
+          "end": 79.0,
+          "bpm": 83.40573414422241,
+          "intervalDeviationP95Ms": 300.6249999999959
+        },
+        {
+          "start": 65.5,
+          "end": 89.48,
+          "bpm": 80.06672226855711,
+          "intervalDeviationP95Ms": 270.6250000000023
+        },
+        {
+          "start": 79.0,
+          "end": 97.5,
+          "bpm": 103.78378378378379,
+          "intervalDeviationP95Ms": 430.8750000000046
+        },
+        {
+          "start": 89.48,
+          "end": 105.5,
+          "bpm": 119.85018726591763,
+          "intervalDeviationP95Ms": 20.624999999995897
+        },
+        {
+          "start": 97.5,
+          "end": 113.48,
+          "bpm": 120.15018773466831,
+          "intervalDeviationP95Ms": 20.624999999995897
+        },
+        {
+          "start": 105.5,
+          "end": 121.48,
+          "bpm": 120.15018773466831,
+          "intervalDeviationP95Ms": 20.624999999995897
+        },
+        {
+          "start": 113.48,
+          "end": 129.48,
+          "bpm": 120.00000000000011,
+          "intervalDeviationP95Ms": 20.00000000000246
+        }
+      ],
+      "status": "VARIABLE_OR_UNCERTAIN"
+    },
+    {
+      "audioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "filename": "KaizanBlu - Mirage.mp3",
+      "spanBpm": 52.814083755668186,
+      "localMedianBpm": 64.0,
+      "localP05Bpm": 43.089086384642734,
+      "localP95Bpm": 64.0,
+      "stableWindowPct": 85.71428571428571,
+      "tempoHypotheses": [
+        {
+          "factor": 1.0,
+          "bpm": 64.0
+        },
+        {
+          "factor": 2.0,
+          "bpm": 128.0
+        }
+      ],
+      "beatCount": 133,
+      "downbeatCount": 38,
+      "windows": [
+        {
+          "start": 0.02,
+          "end": 56.28,
+          "bpm": 34.12726626377533,
+          "intervalDeviationP95Ms": 5393.875
+        },
+        {
+          "start": 41.28,
+          "end": 71.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 19.75000000000406
+        },
+        {
+          "start": 56.28,
+          "end": 86.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 22.500000000000142
+        },
+        {
+          "start": 71.28,
+          "end": 101.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 391.25000000000597
+        },
+        {
+          "start": 86.28,
+          "end": 116.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 391.25000000000597
+        },
+        {
+          "start": 101.28,
+          "end": 131.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 22.499999999993747
+        },
+        {
+          "start": 116.28,
+          "end": 146.28,
+          "bpm": 64.0,
+          "intervalDeviationP95Ms": 19.75000000000406
+        }
+      ],
+      "status": "VARIABLE_OR_UNCERTAIN"
+    },
+    {
+      "audioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "filename": "Ketsa - Flawed and Flawless.mp3",
+      "spanBpm": 81.08108108108108,
+      "localMedianBpm": 81.9812126387703,
+      "localP05Bpm": 81.98121263877023,
+      "localP95Bpm": 82.05128205128206,
+      "stableWindowPct": 100.0,
+      "tempoHypotheses": [
+        {
+          "factor": 1.0,
+          "bpm": 81.9812126387703
+        },
+        {
+          "factor": 2.0,
+          "bpm": 163.9624252775406
+        }
+      ],
+      "beatCount": 262,
+      "downbeatCount": 67,
+      "windows": [
+        {
+          "start": 0.04,
+          "end": 23.44,
+          "bpm": 82.05128205128204,
+          "intervalDeviationP95Ms": 28.749999999999822
+        },
+        {
+          "start": 11.74,
+          "end": 35.16,
+          "bpm": 81.9812126387703,
+          "intervalDeviationP95Ms": 19.1874999999997
+        },
+        {
+          "start": 23.44,
+          "end": 46.86,
+          "bpm": 81.98121263877029,
+          "intervalDeviationP95Ms": 11.87500000000108
+        },
+        {
+          "start": 35.16,
+          "end": 58.58,
+          "bpm": 81.98121263877027,
+          "intervalDeviationP95Ms": 11.87500000000119
+        },
+        {
+          "start": 46.86,
+          "end": 70.28,
+          "bpm": 81.98121263877027,
+          "intervalDeviationP95Ms": 11.87500000000119
+        },
+        {
+          "start": 58.58,
+          "end": 81.98,
+          "bpm": 82.05128205128203,
+          "intervalDeviationP95Ms": 11.250000000001315
+        },
+        {
+          "start": 70.28,
+          "end": 93.7,
+          "bpm": 81.98121263877027,
+          "intervalDeviationP95Ms": 11.87500000000119
+        },
+        {
+          "start": 81.98,
+          "end": 105.4,
+          "bpm": 81.98121263877027,
+          "intervalDeviationP95Ms": 11.87500000000119
+        },
+        {
+          "start": 93.7,
+          "end": 117.1,
+          "bpm": 82.05128205128209,
+          "intervalDeviationP95Ms": 19.124999999996493
+        },
+        {
+          "start": 105.4,
+          "end": 128.82,
+          "bpm": 81.98121263877033,
+          "intervalDeviationP95Ms": 11.875000000000746
+        },
+        {
+          "start": 117.1,
+          "end": 140.52,
+          "bpm": 81.98121263877023,
+          "intervalDeviationP95Ms": 11.875000000001634
+        },
+        {
+          "start": 128.82,
+          "end": 152.24,
+          "bpm": 81.98121263877023,
+          "intervalDeviationP95Ms": 11.875000000001634
+        },
+        {
+          "start": 140.52,
+          "end": 163.94,
+          "bpm": 81.98121263877033,
+          "intervalDeviationP95Ms": 11.875000000000746
+        },
+        {
+          "start": 152.24,
+          "end": 175.66,
+          "bpm": 81.98121263877033,
+          "intervalDeviationP95Ms": 11.875000000000746
+        },
+        {
+          "start": 163.94,
+          "end": 187.34,
+          "bpm": 82.05128205128203,
+          "intervalDeviationP95Ms": 11.250000000001315
+        }
+      ],
+      "status": "STABLE"
+    },
+    {
+      "audioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "filename": "Lopkerjo - Don't Stop!.mp3",
+      "spanBpm": 131.94210703466845,
+      "localMedianBpm": 132.23140495867773,
+      "localP05Bpm": 132.04951856946354,
+      "localP95Bpm": 132.41379310344828,
+      "stableWindowPct": 95.65217391304348,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 66.11570247933886
+        },
+        {
+          "factor": 1.0,
+          "bpm": 132.23140495867773
+        }
+      ],
+      "beatCount": 393,
+      "downbeatCount": 100,
+      "windows": [
+        {
+          "start": 0.14,
+          "end": 15.14,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 37.75000000000029
+        },
+        {
+          "start": 7.86,
+          "end": 22.4,
+          "bpm": 132.04951856946354,
+          "intervalDeviationP95Ms": 14.37500000000047
+        },
+        {
+          "start": 15.14,
+          "end": 29.68,
+          "bpm": 132.04951856946354,
+          "intervalDeviationP95Ms": 14.374999999999494
+        },
+        {
+          "start": 22.4,
+          "end": 36.94,
+          "bpm": 132.04951856946354,
+          "intervalDeviationP95Ms": 14.374999999998694
+        },
+        {
+          "start": 29.68,
+          "end": 44.2,
+          "bpm": 132.23140495867764,
+          "intervalDeviationP95Ms": 13.749999999998819
+        },
+        {
+          "start": 36.94,
+          "end": 51.46,
+          "bpm": 132.23140495867764,
+          "intervalDeviationP95Ms": 13.750000000002371
+        },
+        {
+          "start": 44.2,
+          "end": 58.74,
+          "bpm": 132.04951856946354,
+          "intervalDeviationP95Ms": 14.375000000002247
+        },
+        {
+          "start": 51.46,
+          "end": 65.98,
+          "bpm": 132.23140495867764,
+          "intervalDeviationP95Ms": 13.750000000002371
+        },
+        {
+          "start": 58.74,
+          "end": 73.26,
+          "bpm": 132.23140495867764,
+          "intervalDeviationP95Ms": 13.750000000002371
+        },
+        {
+          "start": 65.98,
+          "end": 80.5,
+          "bpm": 132.23140495867773,
+          "intervalDeviationP95Ms": 13.75000000000215
+        },
+        {
+          "start": 73.26,
+          "end": 87.78,
+          "bpm": 132.23140495867773,
+          "intervalDeviationP95Ms": 13.75000000000215
+        },
+        {
+          "start": 80.5,
+          "end": 95.02,
+          "bpm": 132.23140495867773,
+          "intervalDeviationP95Ms": 13.75000000000215
+        },
+        {
+          "start": 87.78,
+          "end": 102.28,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 95.02,
+          "end": 109.52,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 102.28,
+          "end": 116.78,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 109.52,
+          "end": 124.02,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 116.78,
+          "end": 131.28,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 124.02,
+          "end": 138.52,
+          "bpm": 132.41379310344814,
+          "intervalDeviationP95Ms": 13.125000000002718
+        },
+        {
+          "start": 131.28,
+          "end": 145.78,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 138.52,
+          "end": 153.02,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 145.78,
+          "end": 160.28,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 153.02,
+          "end": 167.52,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        },
+        {
+          "start": 160.28,
+          "end": 174.78,
+          "bpm": 132.41379310344828,
+          "intervalDeviationP95Ms": 13.125000000002274
+        }
+      ],
+      "status": "STABLE"
+    },
+    {
+      "audioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "filename": "Niva - Hologram Crush.mp3",
+      "spanBpm": 128.0072628234226,
+      "localMedianBpm": 128.0,
+      "localP05Bpm": 127.82956058588542,
+      "localP95Bpm": 128.17089452603477,
+      "stableWindowPct": 100.0,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 64.0
+        },
+        {
+          "factor": 1.0,
+          "bpm": 128.0
+        }
+      ],
+      "beatCount": 471,
+      "downbeatCount": 118,
+      "windows": [
+        {
+          "start": 0.04,
+          "end": 15.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000000426
+        },
+        {
+          "start": 7.54,
+          "end": 22.52,
+          "bpm": 128.17089452603471,
+          "intervalDeviationP95Ms": 11.875000000000412
+        },
+        {
+          "start": 15.04,
+          "end": 30.02,
+          "bpm": 128.17089452603471,
+          "intervalDeviationP95Ms": 11.875000000000412
+        },
+        {
+          "start": 22.52,
+          "end": 37.52,
+          "bpm": 127.99999999999997,
+          "intervalDeviationP95Ms": 11.250000000001915
+        },
+        {
+          "start": 30.02,
+          "end": 45.02,
+          "bpm": 127.99999999999997,
+          "intervalDeviationP95Ms": 11.250000000003869
+        },
+        {
+          "start": 37.52,
+          "end": 52.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 45.02,
+          "end": 60.04,
+          "bpm": 127.82956058588552,
+          "intervalDeviationP95Ms": 10.625000000004103
+        },
+        {
+          "start": 52.52,
+          "end": 67.54,
+          "bpm": 127.82956058588546,
+          "intervalDeviationP95Ms": 10.625000000003881
+        },
+        {
+          "start": 60.04,
+          "end": 75.04,
+          "bpm": 127.99999999999994,
+          "intervalDeviationP95Ms": 11.250000000003757
+        },
+        {
+          "start": 67.54,
+          "end": 82.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 75.04,
+          "end": 90.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 82.54,
+          "end": 97.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 90.04,
+          "end": 105.02,
+          "bpm": 128.1708945260348,
+          "intervalDeviationP95Ms": 11.875000000004299
+        },
+        {
+          "start": 97.54,
+          "end": 112.52,
+          "bpm": 128.1708945260348,
+          "intervalDeviationP95Ms": 11.875000000004299
+        },
+        {
+          "start": 105.02,
+          "end": 120.04,
+          "bpm": 127.8295605858854,
+          "intervalDeviationP95Ms": 10.62500000000366
+        },
+        {
+          "start": 112.52,
+          "end": 127.54,
+          "bpm": 127.8295605858854,
+          "intervalDeviationP95Ms": 10.62500000000366
+        },
+        {
+          "start": 120.04,
+          "end": 135.04,
+          "bpm": 128.0000000000001,
+          "intervalDeviationP95Ms": 11.250000000018634
+        },
+        {
+          "start": 127.54,
+          "end": 142.54,
+          "bpm": 128.0000000000001,
+          "intervalDeviationP95Ms": 11.250000000018634
+        },
+        {
+          "start": 135.04,
+          "end": 150.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 142.54,
+          "end": 157.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 150.04,
+          "end": 165.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 157.54,
+          "end": 172.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 165.04,
+          "end": 180.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000002558
+        },
+        {
+          "start": 172.54,
+          "end": 187.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.249999999989768
+        },
+        {
+          "start": 180.04,
+          "end": 195.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.249999999989768
+        },
+        {
+          "start": 187.54,
+          "end": 202.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000002558
+        },
+        {
+          "start": 195.04,
+          "end": 210.04,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 202.54,
+          "end": 217.54,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        }
+      ],
+      "status": "STABLE"
+    },
+    {
+      "audioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "filename": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "spanBpm": 127.93360045792788,
+      "localMedianBpm": 128.0,
+      "localP05Bpm": 127.19548538456658,
+      "localP95Bpm": 128.17089452603477,
+      "stableWindowPct": 100.0,
+      "tempoHypotheses": [
+        {
+          "factor": 0.5,
+          "bpm": 64.0
+        },
+        {
+          "factor": 1.0,
+          "bpm": 128.0
+        }
+      ],
+      "beatCount": 448,
+      "downbeatCount": 112,
+      "windows": [
+        {
+          "start": 0.02,
+          "end": 15.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000000426
+        },
+        {
+          "start": 7.52,
+          "end": 22.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000000426
+        },
+        {
+          "start": 15.02,
+          "end": 30.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000000426
+        },
+        {
+          "start": 22.52,
+          "end": 37.52,
+          "bpm": 127.99999999999997,
+          "intervalDeviationP95Ms": 11.250000000001915
+        },
+        {
+          "start": 30.02,
+          "end": 45.02,
+          "bpm": 127.99999999999997,
+          "intervalDeviationP95Ms": 11.250000000003869
+        },
+        {
+          "start": 37.52,
+          "end": 52.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 45.02,
+          "end": 60.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 52.52,
+          "end": 67.52,
+          "bpm": 128.00000000000006,
+          "intervalDeviationP95Ms": 11.250000000004201
+        },
+        {
+          "start": 60.02,
+          "end": 75.0,
+          "bpm": 128.17089452603474,
+          "intervalDeviationP95Ms": 11.875000000004077
+        },
+        {
+          "start": 67.52,
+          "end": 82.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 75.0,
+          "end": 90.02,
+          "bpm": 127.82956058588552,
+          "intervalDeviationP95Ms": 10.625000000004103
+        },
+        {
+          "start": 82.52,
+          "end": 97.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 90.02,
+          "end": 105.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 97.52,
+          "end": 112.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 105.02,
+          "end": 120.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 112.52,
+          "end": 127.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.250000000003979
+        },
+        {
+          "start": 120.02,
+          "end": 135.02,
+          "bpm": 127.99999999999987,
+          "intervalDeviationP95Ms": 11.250000000017746
+        },
+        {
+          "start": 127.52,
+          "end": 142.52,
+          "bpm": 127.99999999999987,
+          "intervalDeviationP95Ms": 11.250000000017746
+        },
+        {
+          "start": 135.02,
+          "end": 150.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 142.52,
+          "end": 157.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 150.02,
+          "end": 165.02,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 157.52,
+          "end": 172.52,
+          "bpm": 128.0,
+          "intervalDeviationP95Ms": 11.25000000001819
+        },
+        {
+          "start": 165.02,
+          "end": 180.0,
+          "bpm": 128.1708945260348,
+          "intervalDeviationP95Ms": 11.87500000001851
+        },
+        {
+          "start": 172.52,
+          "end": 187.5,
+          "bpm": 128.1708945260348,
+          "intervalDeviationP95Ms": 11.87500000001851
+        },
+        {
+          "start": 180.0,
+          "end": 195.12,
+          "bpm": 126.98412698412695,
+          "intervalDeviationP95Ms": 28.25000000000306
+        },
+        {
+          "start": 187.5,
+          "end": 202.62,
+          "bpm": 126.98412698412695,
+          "intervalDeviationP95Ms": 28.249999999987427
+        }
+      ],
+      "status": "STABLE"
+    }
+  ],
+  "pairs": [
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9679999999999996,
+      "stretchPct": 3.200000000000036,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9679999999999996,
+      "stretchPct": 3.200000000000036,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0330578512396698,
+      "stretchPct": 3.3057851239669755,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0330578512396698,
+      "stretchPct": 3.3057851239669755,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9449035812672179,
+      "stretchPct": 5.509641873278214,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0583090379008744,
+      "stretchPct": 5.830903790087438,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0,
+      "stretchPct": 0.0,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.992711370262391,
+      "stretchPct": 0.728862973760902,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0073421439060202,
+      "stretchPct": 0.7342143906020171,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9793388429752069,
+      "stretchPct": 2.0661157024793098,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0210970464135019,
+      "stretchPct": 2.109704641350185,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 66.11570247933886,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9679999999999996,
+      "stretchPct": 3.200000000000036,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 66.11570247933886,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.0330578512396698,
+      "stretchPct": 3.3057851239669755,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9648382559774964,
+      "stretchPct": 3.5161744022503605,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0364431486880468,
+      "stretchPct": 3.6443148688046767,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9578059071729961,
+      "stretchPct": 4.219409282700393,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.044052863436123,
+      "stretchPct": 4.405286343612302,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 67.51054852320675,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.948,
+      "stretchPct": 5.200000000000005,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.948,
+      "stretchPct": 5.200000000000005,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.948,
+      "stretchPct": 5.200000000000005,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 67.51054852320675,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.0548523206751055,
+      "stretchPct": 5.485232067510548,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0548523206751055,
+      "stretchPct": 5.485232067510548,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0548523206751055,
+      "stretchPct": 5.485232067510548,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9380165289256204,
+      "stretchPct": 6.198347107437963,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 60.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.9375000000000001,
+      "stretchPct": 6.249999999999989,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9375000000000001,
+      "stretchPct": 6.249999999999989,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9375000000000001,
+      "stretchPct": 6.249999999999989,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0660792951541844,
+      "stretchPct": 6.6079295154184425,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 60.00000000000001,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0666666666666664,
+      "stretchPct": 6.666666666666643,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0666666666666664,
+      "stretchPct": 6.666666666666643,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0666666666666664,
+      "stretchPct": 6.666666666666643,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 69.97084548104957,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9146666666666666,
+      "stretchPct": 8.533333333333337,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9146666666666666,
+      "stretchPct": 8.533333333333337,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9146666666666666,
+      "stretchPct": 8.533333333333337,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 70.48458149779734,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9080000000000003,
+      "stretchPct": 9.199999999999974,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9080000000000003,
+      "stretchPct": 9.199999999999974,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 128.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9080000000000003,
+      "stretchPct": 9.199999999999974,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 132.23140495867773,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.9074999999999999,
+      "stretchPct": 9.250000000000014,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 69.97084548104957,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.0932944606413995,
+      "stretchPct": 9.329446064139946,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0932944606413995,
+      "stretchPct": 9.329446064139946,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.0932944606413995,
+      "stretchPct": 9.329446064139946,
+      "subdivisionAdjusted": false,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 70.48458149779734,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 1.1013215859030834,
+      "stretchPct": 10.132158590308338,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1013215859030834,
+      "stretchPct": 10.132158590308338,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 128.0,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1013215859030834,
+      "stretchPct": 10.132158590308338,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 132.23140495867773,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1019283746556476,
+      "stretchPct": 10.192837465564764,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 135.0210970464135,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.8887500000000002,
+      "stretchPct": 11.124999999999986,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 135.0210970464135,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1251758087201125,
+      "stretchPct": 12.517580872011248,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 70.48458149779734,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.8597650513950069,
+      "stretchPct": 14.023494860499309,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 139.94169096209913,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.8575,
+      "stretchPct": 14.249999999999996,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 69.97084548104957,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.8534985422740523,
+      "stretchPct": 14.650145772594769,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 140.96916299559467,
+      "incomingBpm": 120.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.8512500000000004,
+      "stretchPct": 14.874999999999961,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 70.48458149779734,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.163108454312554,
+      "stretchPct": 16.310845431255405,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "A. Cooper - Track Five.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 139.94169096209913,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1661807580174925,
+      "stretchPct": 16.618075801749256,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "A. Cooper - Track Five.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "2d0383f0f2cdd4fcd1a5f8f7efce741ea478a2c2a99cee7f783d38efffd6a85b",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 69.97084548104957,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1716481639624254,
+      "stretchPct": 17.164816396242543,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "A. Cooper - Track Two.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 140.96916299559467,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.1747430249632889,
+      "stretchPct": 17.474302496328885,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 67.51054852320675,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.8234880450070321,
+      "stretchPct": 17.65119549929679,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 66.11570247933886,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.806473829201102,
+      "stretchPct": 19.3526170798898,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 67.51054852320675,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.214346712211785,
+      "stretchPct": 21.434671221178505,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "KaizanBlu - Mirage.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.7806666666666665,
+      "stretchPct": 21.933333333333348,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.7806666666666665,
+      "stretchPct": 21.933333333333348,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 64.0,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.7806666666666665,
+      "stretchPct": 21.933333333333348,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 66.11570247933886,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.2399658411614005,
+      "stretchPct": 23.996584116140053,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Ketsa - Flawed and Flawless.mp3",
+      "incoming": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "outgoingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "incomingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "outgoingBpm": 81.9812126387703,
+      "incomingBpm": 60.00000000000001,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 0.5,
+      "incomingTimeRatio": 0.7318749999999999,
+      "stretchPct": 26.812500000000007,
+      "subdivisionAdjusted": true,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "KaizanBlu - Mirage.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.280956447480786,
+      "stretchPct": 28.0956447480786,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.280956447480786,
+      "stretchPct": 28.0956447480786,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "V\u00d8RM - Try to catch me V\u00d8RM.mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 64.0,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 0.5,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 1.280956447480786,
+      "stretchPct": 28.0956447480786,
+      "subdivisionAdjusted": true,
+      "stableTracks": true,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "outgoing": "Dirk Dehler - Sch\u00f6ne Zeit (R&B Version).mp3",
+      "incoming": "Ketsa - Flawed and Flawless.mp3",
+      "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "incomingAudioId": "2b29bfdb8fb10d1fc270e300a36e231423a6e439f4ffc7e084728bef05f7f20c",
+      "outgoingBpm": 120.00000000000001,
+      "incomingBpm": 81.9812126387703,
+      "outgoingFactor": 1.0,
+      "incomingFactor": 1.0,
+      "incomingTimeRatio": 0.6831767719897525,
+      "stretchPct": 31.682322801024753,
+      "subdivisionAdjusted": false,
+      "stableTracks": false,
+      "tempoEligible": false,
+      "status": "RESEARCH_ONLY"
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}

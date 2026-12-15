@@ -1,0 +1,175 @@
+{
+  "recipe": {
+    "technique": "HP_CENTER_OVERLAP",
+    "bars": 4,
+    "beats": 16,
+    "volume": "Overlap",
+    "edgeRampMs": 10,
+    "eq": "Center bass swap",
+    "crossoverHz": 180,
+    "bassSwapRange": [
+      0.375,
+      0.625
+    ],
+    "filter": "High pass filter out",
+    "filterStart": 0.25,
+    "sweepHz": [
+      30,
+      1800
+    ]
+  },
+  "clips": [
+    {
+      "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+      "incoming": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+      "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "incomingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "outgoingStart": 97.98,
+      "incomingStart": 1.36,
+      "outgoingEnd": 105.36,
+      "incomingEnd": 8.86,
+      "incomingTimeRatio": 0.9839999999999995,
+      "beatDriftP95Ms": 10.431999999995332,
+      "file": "00-reference.wav",
+      "status": "LISTENER_APPROVED",
+      "sha256": "700fa3aafa6e62bfff72e4e13593aaf69bb9df0b91d11668f4dab45c5cb2d5e8"
+    },
+    {
+      "outgoing": "Niva - Hologram Crush.mp3",
+      "incoming": "VØRM - Try to catch me VØRM.mp3",
+      "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "incomingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "outgoingStart": 211.92,
+      "incomingStart": 60.02,
+      "outgoingEnd": 219.4,
+      "incomingEnd": 67.52,
+      "incomingTimeRatio": 0.9973333333333367,
+      "beatDriftP95Ms": 16.511999999997684,
+      "file": "01-hologram-to-try.wav",
+      "status": "LISTENER_REVIEWED",
+      "candidateId": "db7fe33a75255e6b4546",
+      "sha256": "0451d0315e78922d3f89b9aeb9c12908f922c988152d504af58268b971139fee",
+      "rating": 4
+    },
+    {
+      "outgoing": "Lopkerjo - Don't Stop!.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingStart": 126.28,
+      "incomingStart": 44.66,
+      "outgoingEnd": 133.54,
+      "incomingEnd": 51.78,
+      "incomingTimeRatio": 1.0196629213483126,
+      "beatDriftP95Ms": 17.348314606741507,
+      "file": "02-dont-stop-to-shogun.wav",
+      "status": "LISTENER_REVIEWED",
+      "candidateId": "157843bb187596805605",
+      "sha256": "e2629565e85a5de6e6a1fe8747adc43352697935af4b45355b870c3c172b7517",
+      "rating": 3
+    },
+    {
+      "outgoing": "VØRM - Try to catch me VØRM.mp3",
+      "incoming": "Lopkerjo - Don't Stop!.mp3",
+      "outgoingAudioId": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "incomingAudioId": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "outgoingStart": 112.52,
+      "incomingStart": 51.92,
+      "outgoingEnd": 120.02,
+      "incomingEnd": 59.2,
+      "incomingTimeRatio": 1.0302197802197801,
+      "beatDriftP95Ms": 17.703296703299994,
+      "file": "03-try-to-dont-stop.wav",
+      "status": "LISTENER_REVIEWED",
+      "candidateId": "667d51e8aa42f083307c",
+      "sha256": "1f4e9a26eb1dfb2df9b527b8251d8c9ae018b3150f98340d72049442abbdec46",
+      "rating": 2,
+      "listenerFeedback": "Beats sound far out of sync and the songs do not blend well.",
+      "pairPreference": "DISLIKED"
+    },
+    {
+      "outgoing": "A. Cooper - Track Two.mp3",
+      "incoming": "1000 Handz - Shogun.mp3",
+      "outgoingAudioId": "28f115a74a8b2d4160a8c6a01b3ba1cd7659a99ea6a5f31f091b51d43687b884",
+      "incomingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "outgoingStart": 102.14,
+      "incomingStart": 44.66,
+      "outgoingEnd": 108.96,
+      "incomingEnd": 51.78,
+      "incomingTimeRatio": 0.9578651685393242,
+      "beatDriftP95Ms": 20.91011235954936,
+      "file": "04-track-two-to-shogun.wav",
+      "status": "LISTENER_REVIEWED",
+      "candidateId": "bef3087b165d1219cea3",
+      "sha256": "a85760072d0f36fc20ba7a47e084191fe99142c5de672af21af9c312c5214948",
+      "rating": 1,
+      "listenerFeedback": "Beats sound far out of sync and the songs do not blend well.",
+      "pairPreference": "DISLIKED"
+    },
+    {
+      "outgoing": "1000 Handz - Shogun.mp3",
+      "incoming": "Niva - Hologram Crush.mp3",
+      "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "incomingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "outgoingStart": 94.44,
+      "incomingStart": 60.04,
+      "outgoingEnd": 101.58,
+      "incomingEnd": 67.54,
+      "incomingTimeRatio": 0.9519999999999992,
+      "beatDriftP95Ms": 15.775999999999256,
+      "file": "05-shogun-to-hologram.wav",
+      "status": "LISTENER_REVIEWED",
+      "candidateId": "f3e93ded188737d808cb",
+      "sha256": "f3a26b3ea8347d6151409ddfbb017348373855392f184ecf4ce4d6947fb62629",
+      "rating": 3
+    }
+  ],
+  "ratingScale": {
+    "min": 1,
+    "max": 5
+  },
+  "timingTrials": [
+    {
+      "original": "03-try-to-dont-stop.wav",
+      "file": "03-retimed.wav",
+      "cue": {
+        "startA": 112.52,
+        "startB": 51.92,
+        "duration": 7.5,
+        "ratio": 1.0331
+      },
+      "technique": "HP_CENTER_OVERLAP",
+      "status": "LISTENER_REVIEWED",
+      "listenerFeedback": "Revision sounds acceptable, but the songs do not work together for this listener.",
+      "sha256": "4822415b4abc8ec98631dad7756e65e8310d6feceedf6192ed001cf98266b34f"
+    },
+    {
+      "original": "04-track-two-to-shogun.wav",
+      "file": "04-quick-cut.wav",
+      "cue": {
+        "startA": 102.14,
+        "startB": 44.672999999999995,
+        "duration": 6.82,
+        "ratio": 0.9578651685393242
+      },
+      "technique": "CUT",
+      "status": "LISTENER_REVIEWED",
+      "listenerFeedback": "Revision sounds acceptable, but the songs do not work together for this listener.",
+      "sha256": "dfb1fdfda40e131e3c8660ac4f46d0618663f437850a5336e5d22ed8d9fae6de"
+    },
+    {
+      "original": "03-try-to-dont-stop.wav",
+      "file": "03-eight-bars.wav",
+      "bars": 8,
+      "cue": {
+        "startA": 105.02,
+        "startB": 51.92,
+        "duration": 15,
+        "ratio": 1.0331
+      },
+      "technique": "HP_CENTER_OVERLAP",
+      "status": "UNRATED",
+      "sha256": "1a18a5e40cb619c51bfc0dd524321a0962b789a24c8b57cf73f0f22fc91016a5"
+    }
+  ]
+}

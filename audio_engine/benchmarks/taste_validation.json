@@ -1,0 +1,1221 @@
+{
+  "summary": {
+    "classic": {
+      "wins": 41,
+      "ties": 3,
+      "losses": 42
+    },
+    "personal": {
+      "wins": 44,
+      "ties": 6,
+      "losses": 36
+    }
+  },
+  "seeds": 6,
+  "comparisons": [
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 16,
+      "classic": [
+        66,
+        77
+      ],
+      "personal": [
+        66,
+        72
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 16,
+      "classic": [
+        74,
+        77
+      ],
+      "personal": [
+        62,
+        66
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        82,
+        77
+      ],
+      "personal": [
+        70,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        75,
+        77
+      ],
+      "personal": [
+        68,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "a4796f7cfb4ad60bcf238564dd87b13d469df2bc7ef60f1820d175dcbcab8d2d",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        72,
+        77
+      ],
+      "personal": [
+        64,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "43e4e5e4ad1ce79e6e21e5f6b42f81a8b5a50410bf2057fc99e29070406462ac",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        50,
+        77
+      ],
+      "personal": [
+        61,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 25,
+      "classic": [
+        79,
+        77
+      ],
+      "personal": [
+        67,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "3709702bf89b0116cd3e78ee2aa52236cce0e4f4a90e0dc217d45b5e8acbb9a2",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        63,
+        77
+      ],
+      "personal": [
+        62,
+        71
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ed8fb403eb41a78b0bed220e39c95c23ab901277938004c6a30b7459d6bd76c6",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 26,
+      "classic": [
+        75,
+        77
+      ],
+      "personal": [
+        68,
+        71
+      ]
+    },
+    {
+      "seed": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "preferred": "6a608e07728f145d285c6b85d7d98d452324a1c3e613f3f43ad865a65b79e87b",
+      "other": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "train": 25,
+      "classic": [
+        84,
+        73
+      ],
+      "personal": [
+        71,
+        60
+      ]
+    },
+    {
+      "seed": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "preferred": "ec83ad3792acbf710531c98097ef3daaa9a930713501b2237dad7c1f33d21493",
+      "other": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "train": 25,
+      "classic": [
+        88,
+        73
+      ],
+      "personal": [
+        70,
+        60
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 25,
+      "classic": [
+        64,
+        72
+      ],
+      "personal": [
+        65,
+        67
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "b3a390a5b0b97abc3fe8a4836c5821dfff10e2d5e493a82acccd5039cfd568c7",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 25,
+      "classic": [
+        75,
+        72
+      ],
+      "personal": [
+        70,
+        67
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "2787c43f874ffd8b5580728f0a46992643e822665b6b80258273ab2cad2395d9",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 25,
+      "classic": [
+        51,
+        72
+      ],
+      "personal": [
+        51,
+        67
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 24,
+      "classic": [
+        85,
+        72
+      ],
+      "personal": [
+        74,
+        66
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 24,
+      "classic": [
+        81,
+        72
+      ],
+      "personal": [
+        68,
+        66
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "other": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "train": 24,
+      "classic": [
+        74,
+        72
+      ],
+      "personal": [
+        69,
+        67
+      ]
+    },
+    {
+      "seed": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "preferred": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "other": "16b75c5bc9788f90b587d2967ca8d63fdb2df8b2a433d0302ccba91010862184",
+      "train": 27,
+      "classic": [
+        72,
+        80
+      ],
+      "personal": [
+        72,
+        72
+      ]
+    },
+    {
+      "seed": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "preferred": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "other": "532f4ee0357fc48154edb2db20f8af4e8135dab8541221081db0756b1ec950df",
+      "train": 27,
+      "classic": [
+        72,
+        75
+      ],
+      "personal": [
+        72,
+        70
+      ]
+    },
+    {
+      "seed": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+      "preferred": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "other": "af350d53f65b4db6de8671b43c85920727d8cf5b1cbbfd3e614258746e9862a6",
+      "train": 27,
+      "classic": [
+        72,
+        79
+      ],
+      "personal": [
+        72,
+        70
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "train": 20,
+      "classic": [
+        82,
+        66
+      ],
+      "personal": [
+        75,
+        69
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "train": 20,
+      "classic": [
+        75,
+        66
+      ],
+      "personal": [
+        71,
+        69
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 20,
+      "classic": [
+        66,
+        77
+      ],
+      "personal": [
+        69,
+        70
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "other": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "train": 32,
+      "classic": [
+        55,
+        62
+      ],
+      "personal": [
+        58,
+        61
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "other": "ea549ba2555b8711df5c516914ed7a436312c3fbd23f1745ca5701572cf5dea0",
+      "train": 37,
+      "classic": [
+        62,
+        75
+      ],
+      "personal": [
+        62,
+        68
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "3973144e9aa9a7397d837b8be1cbad3d11824bafc42702edf7262b395b6703e8",
+      "other": "cb5e663b98efa2449534193d5b45c70df3b29c47989c0a3c390bb3e6509e9f8f",
+      "train": 37,
+      "classic": [
+        62,
+        71
+      ],
+      "personal": [
+        62,
+        67
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "train": 20,
+      "classic": [
+        82,
+        74
+      ],
+      "personal": [
+        69,
+        65
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "train": 20,
+      "classic": [
+        75,
+        74
+      ],
+      "personal": [
+        67,
+        65
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 20,
+      "classic": [
+        74,
+        77
+      ],
+      "personal": [
+        65,
+        67
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 30,
+      "classic": [
+        64,
+        80
+      ],
+      "personal": [
+        68,
+        73
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "a7ca9fed1e2624f6566adb763e07da0e58588f823dcebfaeaf5ab1988ee691ee",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 30,
+      "classic": [
+        64,
+        82
+      ],
+      "personal": [
+        68,
+        70
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "other": "ea549ba2555b8711df5c516914ed7a436312c3fbd23f1745ca5701572cf5dea0",
+      "train": 33,
+      "classic": [
+        55,
+        75
+      ],
+      "personal": [
+        58,
+        68
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "other": "cb5e663b98efa2449534193d5b45c70df3b29c47989c0a3c390bb3e6509e9f8f",
+      "train": 33,
+      "classic": [
+        55,
+        71
+      ],
+      "personal": [
+        58,
+        66
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 29,
+      "classic": [
+        79,
+        61
+      ],
+      "personal": [
+        68,
+        57
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 29,
+      "classic": [
+        76,
+        61
+      ],
+      "personal": [
+        69,
+        57
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 28,
+      "classic": [
+        73,
+        61
+      ],
+      "personal": [
+        61,
+        57
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 28,
+      "classic": [
+        73,
+        61
+      ],
+      "personal": [
+        63,
+        57
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "b3a390a5b0b97abc3fe8a4836c5821dfff10e2d5e493a82acccd5039cfd568c7",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 30,
+      "classic": [
+        75,
+        80
+      ],
+      "personal": [
+        72,
+        73
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "b3a390a5b0b97abc3fe8a4836c5821dfff10e2d5e493a82acccd5039cfd568c7",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 30,
+      "classic": [
+        75,
+        82
+      ],
+      "personal": [
+        72,
+        70
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "2787c43f874ffd8b5580728f0a46992643e822665b6b80258273ab2cad2395d9",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 30,
+      "classic": [
+        51,
+        80
+      ],
+      "personal": [
+        52,
+        73
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "2787c43f874ffd8b5580728f0a46992643e822665b6b80258273ab2cad2395d9",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 30,
+      "classic": [
+        51,
+        82
+      ],
+      "personal": [
+        52,
+        70
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "train": 31,
+      "classic": [
+        82,
+        75
+      ],
+      "personal": [
+        71,
+        69
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "a4796f7cfb4ad60bcf238564dd87b13d469df2bc7ef60f1820d175dcbcab8d2d",
+      "train": 31,
+      "classic": [
+        82,
+        72
+      ],
+      "personal": [
+        71,
+        65
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "43e4e5e4ad1ce79e6e21e5f6b42f81a8b5a50410bf2057fc99e29070406462ac",
+      "train": 31,
+      "classic": [
+        82,
+        50
+      ],
+      "personal": [
+        71,
+        64
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 30,
+      "classic": [
+        82,
+        79
+      ],
+      "personal": [
+        71,
+        66
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        82,
+        77
+      ],
+      "personal": [
+        71,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "3709702bf89b0116cd3e78ee2aa52236cce0e4f4a90e0dc217d45b5e8acbb9a2",
+      "train": 31,
+      "classic": [
+        82,
+        63
+      ],
+      "personal": [
+        71,
+        63
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "11662d206275949f8fcd3555b8448c00c9c952cf5eb9c0698a853a23b0e78265",
+      "other": "ed8fb403eb41a78b0bed220e39c95c23ab901277938004c6a30b7459d6bd76c6",
+      "train": 31,
+      "classic": [
+        82,
+        75
+      ],
+      "personal": [
+        71,
+        68
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "other": "01b90613950fb52012bab966daa969fcb46ae3e3e1516f5fb9b9935a6f416a5b",
+      "train": 30,
+      "classic": [
+        79,
+        55
+      ],
+      "personal": [
+        68,
+        58
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "01b90613950fb52012bab966daa969fcb46ae3e3e1516f5fb9b9935a6f416a5b",
+      "train": 30,
+      "classic": [
+        76,
+        55
+      ],
+      "personal": [
+        69,
+        58
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "01b90613950fb52012bab966daa969fcb46ae3e3e1516f5fb9b9935a6f416a5b",
+      "train": 29,
+      "classic": [
+        73,
+        55
+      ],
+      "personal": [
+        62,
+        58
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "01b90613950fb52012bab966daa969fcb46ae3e3e1516f5fb9b9935a6f416a5b",
+      "train": 29,
+      "classic": [
+        73,
+        55
+      ],
+      "personal": [
+        64,
+        58
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "a4796f7cfb4ad60bcf238564dd87b13d469df2bc7ef60f1820d175dcbcab8d2d",
+      "train": 31,
+      "classic": [
+        75,
+        72
+      ],
+      "personal": [
+        69,
+        65
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "43e4e5e4ad1ce79e6e21e5f6b42f81a8b5a50410bf2057fc99e29070406462ac",
+      "train": 31,
+      "classic": [
+        75,
+        50
+      ],
+      "personal": [
+        69,
+        64
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "train": 30,
+      "classic": [
+        75,
+        79
+      ],
+      "personal": [
+        69,
+        66
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        75,
+        77
+      ],
+      "personal": [
+        69,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "3709702bf89b0116cd3e78ee2aa52236cce0e4f4a90e0dc217d45b5e8acbb9a2",
+      "train": 31,
+      "classic": [
+        75,
+        63
+      ],
+      "personal": [
+        69,
+        63
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ea72d7433ffcc50b3e6d52ede277f96f553697b6ffae86dce10e0bbfdc809048",
+      "other": "ed8fb403eb41a78b0bed220e39c95c23ab901277938004c6a30b7459d6bd76c6",
+      "train": 31,
+      "classic": [
+        75,
+        75
+      ],
+      "personal": [
+        69,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "a4796f7cfb4ad60bcf238564dd87b13d469df2bc7ef60f1820d175dcbcab8d2d",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        72,
+        77
+      ],
+      "personal": [
+        65,
+        68
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "train": 30,
+      "classic": [
+        76,
+        79
+      ],
+      "personal": [
+        69,
+        68
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "other": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "train": 29,
+      "classic": [
+        79,
+        73
+      ],
+      "personal": [
+        68,
+        64
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "other": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+      "train": 30,
+      "classic": [
+        79,
+        78
+      ],
+      "personal": [
+        68,
+        67
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "e47b65e4b94916c98e742e6454e5af0d95f24ee5ddb9fd60e8c49946c1fef189",
+      "other": "00600d5dcaf411800a88877e161e3fb61bb6b4d9b2500e762fbca0b7582fc68f",
+      "train": 30,
+      "classic": [
+        79,
+        74
+      ],
+      "personal": [
+        68,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "43e4e5e4ad1ce79e6e21e5f6b42f81a8b5a50410bf2057fc99e29070406462ac",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        50,
+        77
+      ],
+      "personal": [
+        64,
+        68
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 29,
+      "classic": [
+        85,
+        80
+      ],
+      "personal": [
+        74,
+        72
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 29,
+      "classic": [
+        85,
+        82
+      ],
+      "personal": [
+        74,
+        70
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "train": 29,
+      "classic": [
+        76,
+        73
+      ],
+      "personal": [
+        69,
+        64
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "train": 29,
+      "classic": [
+        76,
+        73
+      ],
+      "personal": [
+        69,
+        62
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "train": 29,
+      "classic": [
+        76,
+        73
+      ],
+      "personal": [
+        69,
+        64
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+      "train": 30,
+      "classic": [
+        76,
+        78
+      ],
+      "personal": [
+        69,
+        67
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "c096d2e4823f4919dce4cbfdcb901e0bc889236964db74e16f537370e37c6cde",
+      "other": "00600d5dcaf411800a88877e161e3fb61bb6b4d9b2500e762fbca0b7582fc68f",
+      "train": 30,
+      "classic": [
+        76,
+        74
+      ],
+      "personal": [
+        69,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 30,
+      "classic": [
+        79,
+        77
+      ],
+      "personal": [
+        66,
+        68
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 29,
+      "classic": [
+        81,
+        80
+      ],
+      "personal": [
+        69,
+        72
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 29,
+      "classic": [
+        81,
+        82
+      ],
+      "personal": [
+        69,
+        69
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "other": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+      "train": 29,
+      "classic": [
+        74,
+        80
+      ],
+      "personal": [
+        70,
+        73
+      ]
+    },
+    {
+      "seed": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+      "preferred": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "other": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+      "train": 29,
+      "classic": [
+        74,
+        82
+      ],
+      "personal": [
+        70,
+        71
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "train": 28,
+      "classic": [
+        73,
+        73
+      ],
+      "personal": [
+        61,
+        63
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "23c8c53364095c7c53dacc7c1ac7ab96c5bf862ea8abfdeb5aad15e247f6d8de",
+      "train": 28,
+      "classic": [
+        73,
+        73
+      ],
+      "personal": [
+        64,
+        64
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "3709702bf89b0116cd3e78ee2aa52236cce0e4f4a90e0dc217d45b5e8acbb9a2",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        63,
+        77
+      ],
+      "personal": [
+        63,
+        68
+      ]
+    },
+    {
+      "seed": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+      "preferred": "ed8fb403eb41a78b0bed220e39c95c23ab901277938004c6a30b7459d6bd76c6",
+      "other": "4f6138bda782542f08efb688a2b57a69299386550161dba30927deeab2c1e2b1",
+      "train": 31,
+      "classic": [
+        75,
+        77
+      ],
+      "personal": [
+        68,
+        68
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+      "train": 29,
+      "classic": [
+        73,
+        78
+      ],
+      "personal": [
+        62,
+        67
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "d63ae310849c99ead4a788eb4dd2fa2c2a4efd0e7099516c6704706c99289ad2",
+      "other": "00600d5dcaf411800a88877e161e3fb61bb6b4d9b2500e762fbca0b7582fc68f",
+      "train": 29,
+      "classic": [
+        73,
+        74
+      ],
+      "personal": [
+        62,
+        68
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+      "train": 29,
+      "classic": [
+        73,
+        78
+      ],
+      "personal": [
+        64,
+        67
+      ]
+    },
+    {
+      "seed": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+      "preferred": "55376f25a445e09b7765eebce746cc19a091e0a2bb6671f119c056cc5dd7ea14",
+      "other": "00600d5dcaf411800a88877e161e3fb61bb6b4d9b2500e762fbca0b7582fc68f",
+      "train": 29,
+      "classic": [
+        73,
+        74
+      ],
+      "personal": [
+        64,
+        68
+      ]
+    },
+    {
+      "seed": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+      "preferred": "6a608e07728f145d285c6b85d7d98d452324a1c3e613f3f43ad865a65b79e87b",
+      "other": "ec83ad3792acbf710531c98097ef3daaa9a930713501b2237dad7c1f33d21493",
+      "train": 36,
+      "classic": [
+        84,
+        88
+      ],
+      "personal": [
+        73,
+        73
+      ]
+    },
+    {
+      "seed": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+      "preferred": "cb5e663b98efa2449534193d5b45c70df3b29c47989c0a3c390bb3e6509e9f8f",
+      "other": "ea549ba2555b8711df5c516914ed7a436312c3fbd23f1745ca5701572cf5dea0",
+      "train": 38,
+      "classic": [
+        71,
+        75
+      ],
+      "personal": [
+        66,
+        68
+      ]
+    }
+  ]
+}

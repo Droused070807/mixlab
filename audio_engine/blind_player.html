@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MixLab · Blind listening</title>
+<style>
+*{box-sizing:border-box}body{background:#0b100f;color:#f5faf6;font:16px system-ui;margin:0}main{max-width:600px;margin:6vh auto;padding:20px}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{color:#79efb3;letter-spacing:2px;font:bold 12px monospace}h1{font-size:40px;letter-spacing:-2px;margin:28px 0 10px}p,small{color:#acbdb5;line-height:1.5}audio{width:100%;margin:8px 0}button{background:#192520;color:white;border:1px solid #33443c;border-radius:12px;padding:13px;font:inherit;cursor:pointer}section button{flex:1;font-weight:650}button[aria-pressed=true],#next,#copy{background:#79efb3;color:#07130e}button:disabled{opacity:.35;cursor:default}button:hover{border-color:#79efb3}h3{font-size:16px;margin:22px 0 4px}section{margin:10px 0}nav{margin-top:28px}input{background:#192520;color:white;border:0;font:16px monospace;padding:12px;width:100%;margin-bottom:10px}
+</style>
+<main><header>MIXLAB / BLIND 02 <span id="count"></span></header>
+<h1 id="title"></h1><p>Listen for how the songs fit together and how smoothly one gives way to the other.</p>
+<audio controls id="player"></audio>
+<div id="ratings"></div>
+<nav><button id="prev">← Back</button><small>Saved in this browser</small><button id="next">Next →</button></nav>
+<div id="result" hidden><p>Paste these scores into chat to reveal the picks.</p><input readonly id="output" aria-label="Your scores"><button id="copy">Copy ratings</button></div>
+<p><a style="color:#9fbcb1;font-size:12px" href="credits.html" target="_blank">Library credits</a></p></main>
+<script>
+const $=id=>document.getElementById(id),key='mixlab.blind02.v1';
+let votes=JSON.parse(localStorage.getItem(key)||'null')||Array.from({length:CLIP_COUNT},()=>[0,0]);
+let i=Math.max(0,votes.findIndex(v=>!v.every(Boolean)));
+function update(){
+ $('count').textContent=votes.filter(v=>v.every(Boolean)).length+' / CLIP_COUNT rated';
+ $('next').disabled=!votes[i].every(Boolean);
+ $('prev').disabled=i===0;
+ $('next').textContent=i===votes.length-1?'Finish':'Next →';
+ $('output').value=votes.map(v=>v.join('/')).join(', ');
+ document.querySelectorAll('section').forEach((s,k)=>Array.from(s.children).forEach((b,n)=>b.setAttribute('aria-pressed',votes[i][k]===n+1)));
+}
+function show(){
+ $('copy').textContent='Copy ratings';
+ $('result').hidden=true;
+ $('title').textContent='Mix '+String(i+1).padStart(2,'0');
+ $('player').src=String(i+1).padStart(2,'0')+'.wav';
+ $('ratings').replaceChildren();
+ ['Song fit','Transition quality'].forEach((label,k)=>{
+ const heading=document.createElement('h3'),hint=document.createElement('small'),s=document.createElement('section');
+ heading.textContent=label;hint.textContent=k?'1 · Jarring   —   5 · Seamless':'1 · Clash   —   5 · Great together';
+ s.setAttribute('aria-label',label);
+ for(let n=1;n<=5;n++){
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{votes[i][k]=n;update();localStorage.setItem(key,JSON.stringify(votes))};s.append(b)
+ }
+ $('ratings').append(heading,hint,s)
+ });update()
+}
+$('prev').onclick=()=>{i--;show()};
+$('next').onclick=()=>{if(i<votes.length-1){i++;show()}else{$('result').hidden=false;$('result').scrollIntoView()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);$('copy').textContent='Copied'}catch{$('output').select()}};
+show()
+</script></html>

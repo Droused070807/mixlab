@@ -24,8 +24,82 @@ Open **http://127.0.0.1:8000/**.
 
 Spotify PKCE sign-in and paginated playlist import (subject to Spotify app access), manual/bulk tracks, rough BPM detection for locally selected audio, Spotify transition preset picker, illustrated waveform curves, heuristic transitions, smart reorder, local storage and JSON export.
 
-**Limitations:** imported Spotify BPM and keys are unknown. Waveforms are illustrative, local BPM is a rough estimate, and there is no playback or direct Spotify transition syncing. This is a planner, not an audio-mixing engine.
+**Limitations:** imported Spotify BPM and keys are unknown. Waveforms are illustrative, local BPM is a rough estimate, and Studio does not play or sync Spotify transitions. Audio Lab uses separate local recordings.
 
 ## Updating
 
 Run `git pull` and `npm run dev` after new commits.
+
+## Local transition previews
+
+Audio Lab runs in Vite development mode. Use Python 3.12, FFmpeg and the Rubber Band CLI on your PATH. For a fresh checkout, install dependencies from the project root.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install fastapi uvicorn duckdb
+python3.12 -m venv .venv-audio
+.venv-audio/bin/python -m pip install -r audio_engine/requirements.lock.txt
+mkdir -p research/audio/input
+```
+
+Place two or more local MP3, WAV, FLAC or M4A files in `research/audio/input`. Run analysis again whenever you add recordings. Studio's file picker does not populate this library.
+
+```sh
+.venv-audio/bin/python -m audio_engine.analyze
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8877
+```
+
+Run `npm run dev` in another terminal. Open Audio Lab and select a different recording on each deck. Choose Smooth blend, Bass swap or Quick cut to render a preview. Press play or Save WAV. Changing either track clears the in-memory previews. Manual decks play independently.
+
+The API launches `.venv-audio/bin/python` for rendering. Set `MIXLAB_AUDIO_PYTHON` to override this interpreter. Run the audio tests with `.venv-audio/bin/python -m unittest audio_engine.test_preview`.
+
+### Cue selection
+
+Listener-approved entries in `research/audio/beat_research/transition_intelligence.json` apply only to the exact recording IDs in the tested order. The listener pick refers to prior research, not a rating of the new WAV. Other pairs use a 16-beat overlap near the end of A and the first detected beat of B. This estimate assumes a steady grid and does not verify phrase boundaries, key or vocal overlap. The fallback rejects drift over 120 ms or duration adjustments over 8%. Deck B stays time-stretched through the end of the clip.
+
+### Picking a local recording
+
+Audio Lab ranks playable Deck B candidates for the selected Deck A before rendering. Classic is the default. The optional two-stage mode shortlists playable tracks by 60% CLAP and 40% EffNet. It keeps the top half (minimum 6 when available, maximum 16), plus playable likes and approved cues. Poor pairs are excluded. It then scores the shortlist using rhythm (45%), tone (25%), texture (15%), level (10%) and tempo (5%) before applying feedback. The selectable single-pass hybrid mode uses CLAP (40%), Discogs-EffNet (25%), rhythm (15%), whole-track chroma (10%), level (5%) and tempo (5%). Classic MixLab is selectable and is the fallback for a missing or invalid index entry. Classic compares the cue regions for onset patterns (30%), spectral balance (20%), RMS level (15%) and tempo adjustment (10%), plus whole-track chroma (25%). The score is a heuristic. A score below 60 stays off the shortlist unless the pair is liked or has an approved transition. Eligible likes come first, followed by previously approved transitions and then other suggestions.
+
+Good pair and Poor pair are symmetric recording preferences stored in this browser at this origin. Poor pairs stay available manually. Clear preference overrides a benchmark exclusion locally. Votes also adjust similar candidates for the same starting track by up to six points. Preview ratings do not count as song-pair votes. Run tests with `.venv-audio/bin/python -m unittest audio_engine.test_compatibility audio_engine.test_preview`.
+
+### Local neural indexes
+
+The [source manifest](audio_engine/library_sources.json) lists the 189 added recordings, their licenses, artist credits, download links and SHA-256 hashes. The local input files, analyses, weights, embeddings and listening clips under research/audio are excluded from Git. The index is keyed by the recording hash. The web API reads cached vectors without importing PyTorch or TensorFlow.
+
+For new recordings, run the analysis step above, then run the following from the repository root with Python 3.12 and FFmpeg. For a fresh environment install the audio requirements and the three ML packages listed below. Place the CLAP checkpoint directory and Discogs-EffNet graph from the [model instructions](audio_engine/benchmarks/pretrained.md) in research/audio/models or set MIXLAB_MODELS. Both are already present in this local workspace.
+
+```sh
+.venv-audio/bin/python -m pip install tensorflow==2.22.0 torch==2.15.0 transformers==4.57.6
+.venv-audio/bin/python -m audio_engine.embeddings
+```
+
+Refresh Audio Lab after indexing. The runner skips existing entries. To rebuild a corrupt entry move its JSON file out of research/audio/embeddings_v1 and repeat the command.
+
+### Blind round 2
+
+Three starting tracks each get a candidate from Classic, CLAP, EffNet and hybrid. Selection is restricted to the new catalog and a maximum 5% stretch. Shared choices play once. All clips use smooth fades, four bars and five seconds of context per side. This round uses saved benchmark preferences only. Browser votes stay in the browser.
+
+The local round already exists. To serve it again run `python3 -m http.server 8013 --bind 127.0.0.1 --directory research/audio/benchmarks/blind_02/listen` and open http://127.0.0.1:8013/. Keep the key outside the served directory. On a new installation with the original recordings and indexes, `python -m audio_engine.blind_hybrid` generates a fresh randomized order. Preserve the existing key when interpreting saved ratings.
+
+### Blind round 3
+
+The [round 2 analysis](audio_engine/benchmarks/round_02_analysis.md) motivated an experimental two-stage comparison. Four starting tracks each get one pick per ranker (Classic, Hybrid, Two-stage). The common candidate pool excludes rated pairs in either order and limits stretch to 5%. Previously liked and disliked pairs provide feedback examples outside the pool. This round tests fresh pairs within the same library, not generalization to unfamiliar artists.
+
+Run `python3 -m http.server 8014 --bind 127.0.0.1 --directory research/audio/benchmarks/blind_03/listen` to restart the player. The key must stay outside the served folder. To generate a new copy only in a workspace without an existing key, use `python -m audio_engine.blind_hybrid 3`. The order is randomized and cannot be used with ratings from another copy.
+
+### Personalized ranking and blind round 4
+
+Personalized is an experiment alongside Classic. Run `python -m audio_engine.taste` after adding numeric song-fit feedback to the song_fit_*.json files. The runner reconstructs features from the saved cues and local vectors. Each unordered recording pair contributes its latest reviewed rating in file order. The model uses ridge regression (penalty 20) on the five Classic features plus CLAP and EffNet similarity. The serving score averages Classic and predicted song fit scaled to 100, then applies the existing taste adjustment. Browser votes affect the live shortlist separately. Transition execution scores never train the song-fit model.
+
+A candidate needs playable timing, a Classic score of at least 60, a final score of at least 60, and an estimated fit of at least 3/5. Explicit likes and prior approvals can clear score thresholds, while poor-pair votes still exclude the match. Missing model data falls back to Classic. If no eligible track remains, an engine can pass.
+
+[Validation](audio_engine/benchmarks/taste_validation.json) compares differently rated candidates with the same outgoing track. Each comparison removes all training rows involving any of its three recordings. Scores use frozen cue features without explicit votes, automatic approval, or final selection gates. In the first 31 ratings, Classic won 32 of 52 comparisons with two ties, and Personalized won 31 with two ties. Five starting tracks contribute comparisons and 29 comparisons share one starting track, so the outcomes are correlated. The [fitted model](audio_engine/benchmarks/taste_v1.json) is experimental.
+
+Round 4 used six fixed starting tracks and the 141 new incoming recordings marked expansion. Each engine could pick one previously unrated pair per starting song within the 5% stretch limit or pass. Count shared picks once per engine and report passes separately. The private key is outside the listening directory. Restart the existing player with:
+
+```sh
+python3 -m http.server 8015 --bind 127.0.0.1 --directory research/audio/benchmarks/blind_04/listen
+```
+
+The original clip order must be preserved for interpreting ratings. Only on a new workspace without that key, `python -m audio_engine.blind_hybrid 4` creates a randomized round. Run the test suite with `python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview`.

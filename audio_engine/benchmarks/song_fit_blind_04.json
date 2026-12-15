@@ -1,0 +1,267 @@
+[
+  {
+    "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "incomingAudioId": "6a608e07728f145d285c6b85d7d98d452324a1c3e613f3f43ad865a65b79e87b",
+    "picks": [
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 131.30884,
+      "startB": 0.53406,
+      "duration": 7.50005,
+      "ratio": 0.9758320539176126,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "KaizanBlu - Mirage.mp3",
+    "incoming": "Mini Mouse - Natte gympies 6a608e0.mp3",
+    "file": "01.wav",
+    "sha256": "9baeeabee182dccab642b1779cba8d9bfd3b5d8c4c7871387fab1a79560aba2a",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 4,
+    "transitionRating": 5
+  },
+  {
+    "outgoingAudioId": "0f73c9765bf35edac145a8531247744e0b8ac7aa947e06b1517a9849572affb2",
+    "incomingAudioId": "ec83ad3792acbf710531c98097ef3daaa9a930713501b2237dad7c1f33d21493",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 131.30884,
+      "startB": 14.83755,
+      "duration": 7.50005,
+      "ratio": 1.0157232917340975,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "KaizanBlu - Mirage.mp3",
+    "incoming": "The Red Notes - Phasey(Mini Mouse remix) ec83ad3.mp3",
+    "file": "02.wav",
+    "sha256": "e2230b1b33c3d93646b8254c26f1baf9aff5a897da902bf407b45fc57e46c9cd",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "incomingAudioId": "ea549ba2555b8711df5c516914ed7a436312c3fbd23f1745ca5701572cf5dea0",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 119.00227,
+      "startB": 0.1161,
+      "duration": 7.98766,
+      "ratio": 0.9971014420388278,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 40,
+    "outgoing": "Dirk Dehler - Schöne Zeit (R&B Version).mp3",
+    "incoming": "Doc - Nein Absolut Nicht ea549ba.mp3",
+    "file": "03.wav",
+    "sha256": "a58b04f72a2d004bdb784cb02e3393f3e778ef75d25a5da4d34c51b45f6812fc",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "47fb5087b9250d34e752f98981071b673916e5cc4b39827b397e6bd9d3441c06",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.67338,
+      "duration": 7.38395,
+      "ratio": 1.0159758607784428,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 62,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Kamil Greben vs Macho - Stroboskop 47fb508.mp3",
+    "file": "04.wav",
+    "sha256": "9d3cbaecad4d4b60a81025bb55721bb6c71118304c2b80f07daf02f4857dfa91",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "548cf1efec5922fa802cf5fc7775d6cd05f70ca5053eaa9bf737b0a52f4ec00e",
+    "incomingAudioId": "00600d5dcaf411800a88877e161e3fb61bb6b4d9b2500e762fbca0b7582fc68f",
+    "picks": [
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 177.40045,
+      "startB": 0.55728,
+      "duration": 7.38395,
+      "ratio": 0.9578325130820778,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 62,
+    "outgoing": "Chromeo - Fancy Footwork (Lyrics) - SuperbLyrics.mp3",
+    "incoming": "Post Machinery Environment - Empire 00600d5.mp3",
+    "file": "05.wav",
+    "sha256": "44c85feb480110d8ad6163116e36a8a8c554416af40f13479ef4ab7748ee3692",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "f45f9f71472768f7f1b363e537fbad310d6d063ef4c1446e2cf44d7c8124951d",
+    "incomingAudioId": "cb5e663b98efa2449534193d5b45c70df3b29c47989c0a3c390bb3e6509e9f8f",
+    "picks": [
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 119.00227,
+      "startB": 8.24308,
+      "duration": 7.98766,
+      "ratio": 1.039273674472828,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 40,
+    "outgoing": "Dirk Dehler - Schöne Zeit (R&B Version).mp3",
+    "incoming": "Ivek - My Heart Your Mind cb5e663.mp3",
+    "file": "06.wav",
+    "sha256": "ea53287127f99891b92433f67968a698232cfa8798d7ae8fc146b795a97d9a74",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 4
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "aecf4fc43b762492afb4e0282b03b2e724af9f272a67826cc4d52b56e37da88d",
+    "picks": [
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.06966,
+      "duration": 7.50005,
+      "ratio": 0.9787891284658675,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "Mr.DeVo_ - Sloppy head aecf4fc.mp3",
+    "file": "07.wav",
+    "sha256": "71b5f4cd4a0a2e24f9fae3ddaeb741410cf1b178751aae73beeac6da4c5437ef",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+    "incomingAudioId": "532f4ee0357fc48154edb2db20f8af4e8135dab8541221081db0756b1ec950df",
+    "picks": [
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 204.6839,
+      "startB": 0.30186,
+      "duration": 7.50005,
+      "ratio": 1.0062318879467662,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "Niva - Hologram Crush.mp3",
+    "incoming": "Phish Funk - Beautiful Geometry (Marc Burt remix) 532f4ee.mp3",
+    "file": "08.wav",
+    "sha256": "c524ba60b803e1587e6c4045aa0e03b8d166ce70bc1bf0bbc99e3aefccff52e1",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "90680142ca0aebdaf401ee7a76398887978c31c25c5202bad10d2fb18497fb51",
+    "incomingAudioId": "ed8fb403eb41a78b0bed220e39c95c23ab901277938004c6a30b7459d6bd76c6",
+    "picks": [
+      "Classic",
+      "Personalized"
+    ],
+    "cue": {
+      "startA": 158.03501,
+      "startB": 0.06966,
+      "duration": 7.10531,
+      "ratio": 1.0000000000000004,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 38,
+    "outgoing": "1000 Handz - Shogun.mp3",
+    "incoming": "F5 - Facial art ed8fb40.mp3",
+    "file": "09.wav",
+    "sha256": "371a43b99b851b2797aa923711c08049728c3dea3bccb88e5310d285ef39ce03",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 3,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "1f1ed4447c88e055339b42a51cbe391a6a00fd15bfb3bb84593f23ec83289561",
+    "incomingAudioId": "af350d53f65b4db6de8671b43c85920727d8cf5b1cbbfd3e614258746e9862a6",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 204.6839,
+      "startB": 1.69506,
+      "duration": 7.50005,
+      "ratio": 0.9728927931176745,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "Niva - Hologram Crush.mp3",
+    "incoming": "Post Machinery Environment - Big Cheese (mix 1) af350d5.mp3",
+    "file": "10.wav",
+    "sha256": "7f8d038fdfbc8c019c62d954bed06e8e91b8c440f5cf99a46eef645232ca6c17",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 3
+  },
+  {
+    "outgoingAudioId": "3454180e2acef0d1e05795e70c9b39ca03caa7275bcd6a73b07b62a53a8a03c9",
+    "incomingAudioId": "482b15a42acca2277c37ad74cdb0aafa8f91d5d243a2a44e047ae8ed5d8a8f7d",
+    "picks": [
+      "Classic"
+    ],
+    "cue": {
+      "startA": 183.48408,
+      "startB": 0.06966,
+      "duration": 7.50005,
+      "ratio": 0.9938461456915715,
+      "suggested": "SMOOTH",
+      "approved": false
+    },
+    "poolSize": 58,
+    "outgoing": "Prospa - Free Your Mind (Lyrics) - OnLyrics United Kingdom 🇬🇧.mp3",
+    "incoming": "genius 8 - 06-Genius 8 - CxzA (Soroa not a genius remix) 482b15a.mp3",
+    "file": "11.wav",
+    "sha256": "174e3175896bb69a548c71946ad444f275faf557b32aa0ce3540bf0f3bbbcc6f",
+    "status": "LISTENER_REVIEWED",
+    "technique": "SMOOTH",
+    "songFitRating": 2,
+    "transitionRating": 3
+  }
+]

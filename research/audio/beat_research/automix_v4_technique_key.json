@@ -1,0 +1,157 @@
+{
+  "version": "9.4a",
+  "status": "RESEARCH_ONLY",
+  "seed": 94,
+  "renders": [
+    {
+      "file": "Test_01.wav",
+      "originalMix": "Mix_09",
+      "candidateId": "7d6ece5479ed6c931549",
+      "technique": "LATE_HANDOFF",
+      "duration": 50.0,
+      "gain": 0.9141060662874436,
+      "peak": 0.9020606279373169,
+      "sha256": "e9c786700871e34f199d6cfd38912021016c4832c745529f55c886b9308bbf42"
+    },
+    {
+      "file": "Test_02.wav",
+      "originalMix": "Mix_09",
+      "candidateId": "7d6ece5479ed6c931549",
+      "technique": "QUICK_CUT",
+      "duration": 50.0,
+      "gain": 0.9141060662874436,
+      "peak": 0.9499999284744263,
+      "sha256": "b387767a7dabf311ade8fac5193829d9f0b626db42dc07a816af1db31cebe8b2"
+    },
+    {
+      "file": "Test_03.wav",
+      "originalMix": "Mix_09",
+      "candidateId": "7d6ece5479ed6c931549",
+      "technique": "SMOOTH",
+      "duration": 50.0,
+      "gain": 0.9141060662874436,
+      "peak": 0.9346706867218018,
+      "sha256": "04ee38fed519e6a7cedb82793868dcb3d908578a2ac84c73cb917384ab6ae847"
+    },
+    {
+      "file": "Test_04.wav",
+      "originalMix": "Mix_16",
+      "candidateId": "07f9b447946d95cea433",
+      "technique": "SMOOTH",
+      "duration": 35.02,
+      "gain": 0.9509509386955795,
+      "peak": 0.9499999284744263,
+      "sha256": "85f943edad7d5d0cdbb392267da246302832b32861c35ffd62666d23d3d72c2d"
+    },
+    {
+      "file": "Test_05.wav",
+      "originalMix": "Mix_05",
+      "candidateId": "20794aea77c488e3e667",
+      "technique": "EARLY_HANDOFF",
+      "duration": 35.0,
+      "gain": 0.8649865815556494,
+      "peak": 0.8989517688751221,
+      "sha256": "3e7ce8e0710ea5f37ee25da6ad315cdfdeca8736030c97547e4231830463ebd9"
+    },
+    {
+      "file": "Test_06.wav",
+      "originalMix": "Mix_16",
+      "candidateId": "07f9b447946d95cea433",
+      "technique": "QUICK_CUT",
+      "duration": 35.02,
+      "gain": 0.9509509386955795,
+      "peak": 0.9499999284744263,
+      "sha256": "fc01312368a61726cb2cacd5c5824583fbf7293ef36d1ee88e9b34c49ecac8e0"
+    },
+    {
+      "file": "Test_07.wav",
+      "originalMix": "Mix_09",
+      "candidateId": "7d6ece5479ed6c931549",
+      "technique": "EARLY_HANDOFF",
+      "duration": 50.0,
+      "gain": 0.9141060662874436,
+      "peak": 0.9499999284744263,
+      "sha256": "aabe616fcec8cace809f7a4f0795e1a5d03c1fa098bbf3ce9194269f866e848d"
+    },
+    {
+      "file": "Test_08.wav",
+      "originalMix": "Mix_16",
+      "candidateId": "07f9b447946d95cea433",
+      "technique": "LATE_HANDOFF",
+      "duration": 35.02,
+      "gain": 0.9509509386955795,
+      "peak": 0.9499999284744263,
+      "sha256": "c154a2b839ec22241b005b021f68b2eb8127d0566c3e43b6a0f41202b203745b"
+    },
+    {
+      "file": "Test_09.wav",
+      "originalMix": "Mix_05",
+      "candidateId": "20794aea77c488e3e667",
+      "technique": "SMOOTH",
+      "duration": 35.0,
+      "gain": 0.8649865815556494,
+      "peak": 0.9432617425918579,
+      "sha256": "e05b6d959d9ebed7c72ef028fdf0a4ac378ac5e28351c76ae38c7dc9ce3b9ddd"
+    },
+    {
+      "file": "Test_10.wav",
+      "originalMix": "Mix_16",
+      "candidateId": "07f9b447946d95cea433",
+      "technique": "BASS_SWAP",
+      "duration": 35.02,
+      "gain": 0.9509509386955795,
+      "peak": 0.9499999284744263,
+      "sha256": "422ac087d88194107931d8d7935e8eca1fcccc8294817bbf957144917a6e0d68"
+    },
+    {
+      "file": "Test_11.wav",
+      "originalMix": "Mix_09",
+      "candidateId": "7d6ece5479ed6c931549",
+      "technique": "BASS_SWAP",
+      "duration": 50.0,
+      "gain": 0.9141060662874436,
+      "peak": 0.9344111680984497,
+      "sha256": "83da20d22eb29dc574e1973c0c2bb1964d29d19d53c8f9cf285f9afef3925c4e"
+    },
+    {
+      "file": "Test_12.wav",
+      "originalMix": "Mix_05",
+      "candidateId": "20794aea77c488e3e667",
+      "technique": "QUICK_CUT",
+      "duration": 35.0,
+      "gain": 0.8649865815556494,
+      "peak": 0.9500000476837158,
+      "sha256": "d0c21f1f64a74d2060755b33de1c7114fc6d233810712b8ff637a7fbce5d6ff3"
+    },
+    {
+      "file": "Test_13.wav",
+      "originalMix": "Mix_05",
+      "candidateId": "20794aea77c488e3e667",
+      "technique": "BASS_SWAP",
+      "duration": 35.0,
+      "gain": 0.8649865815556494,
+      "peak": 0.9439207315444946,
+      "sha256": "a0f159df9461bf7ae07d7b40b7c3f442a3c219b86149b5583d547d1fe3b79319"
+    },
+    {
+      "file": "Test_14.wav",
+      "originalMix": "Mix_05",
+      "candidateId": "20794aea77c488e3e667",
+      "technique": "LATE_HANDOFF",
+      "duration": 35.0,
+      "gain": 0.8649865815556494,
+      "peak": 0.8535453081130981,
+      "sha256": "09c43efe46abfc0c7e80abf00bd3eafc063e9f65a7f1a41679401ccd9e21ca64"
+    },
+    {
+      "file": "Test_15.wav",
+      "originalMix": "Mix_16",
+      "candidateId": "07f9b447946d95cea433",
+      "technique": "EARLY_HANDOFF",
+      "duration": 35.02,
+      "gain": 0.9509509386955795,
+      "peak": 0.9499999284744263,
+      "sha256": "08b00c7f4b87ec11a2c1a33d995a3c3ae5073cc994774a1988e60c81ed19f0e1"
+    }
+  ]
+}
