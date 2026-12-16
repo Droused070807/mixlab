@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "11.2B.2",
+  "status": "HUMAN_VALIDATED_SAMPLES",
+  "scope": "ten 15-second excerpts including irregular regions; full recordings not validated",
+  "previewManifestSha256": "37eb7124ac0d1116dc76295d014fe467528482e1a49e40d7d17e6c37df9f6582",
+  "recordings": [
+    {
+      "track": "club_cant_handle_me",
+      "recordingSha256": "955f247b58ecec6b5459a4fdfb70896e6569311ac49ba388111a1469250ea79d",
+      "analysisSha256": "286db3cbdb7dd36906da68f2225b2911fcbb974e7640ff164d34b5eca3225b10",
+      "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331"
+    },
+    {
+      "track": "on_the_floor",
+      "recordingSha256": "a4a1a5e9a327b1e84d85e0c4f7fc8d37bf27e01346d57774ce41dfacc04ffd49",
+      "analysisSha256": "109d7e6cd9194d5781e5f9a65801f27787dd5d1b35f19344fee79aa22abaf75c",
+      "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331"
+    }
+  ],
+  "judgments": [
+    {
+      "track": "club_cant_handle_me",
+      "label": "intro",
+      "startSeconds": 0,
+      "previewSha256": "d4f0de874a9ab03a8983cecd06a3d6f7854f59ba9c280b2a05f391d1fd76490e",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "club_cant_handle_me",
+      "label": "first-section",
+      "startSeconds": 32,
+      "previewSha256": "d9d0be86b0603d32f2d670a09df567426b469bbf97cb0121ed0063ab606ce422",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "club_cant_handle_me",
+      "label": "middle",
+      "startSeconds": 110,
+      "previewSha256": "0afc90bddea373d52dca1d86b5b514605c7a5b202f69cdf75060d367c1978acc",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "club_cant_handle_me",
+      "label": "later",
+      "startSeconds": 180,
+      "previewSha256": "5fffadc279a27086cd3445290458926202101b9748fe36ee6a447737050b1d55",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "club_cant_handle_me",
+      "label": "irregular-end",
+      "startSeconds": 218,
+      "previewSha256": "23d919ab6ae6ca64201b964a087725bae21866cb21a05601cbe13675416a5158",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "on_the_floor",
+      "label": "intro",
+      "startSeconds": 0,
+      "previewSha256": "3d4a5cd2ff4aae0351331beb3c98e9bf3d24c90ba963bfc8d2d3d4c7a9f772cf",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "on_the_floor",
+      "label": "irregular-intro",
+      "startSeconds": 15,
+      "previewSha256": "b6a5b2ce813a5d169eedba2dcb6874b5f8b02462ca9b721235b56448cb3f764f",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "on_the_floor",
+      "label": "first-section",
+      "startSeconds": 45,
+      "previewSha256": "e9cc945c735062fd0b2f333bfc75650eb9d53a007e3dc2255d5cd1d58903b674",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "on_the_floor",
+      "label": "middle",
+      "startSeconds": 125,
+      "previewSha256": "8a7571692d3af852eb8f634223638c7ec0eb75b32107d558a602bee8edbcddf1",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    },
+    {
+      "track": "on_the_floor",
+      "label": "later",
+      "startSeconds": 210,
+      "previewSha256": "58654fb4c4d3464ef2b1c0534295ad08d58bc002d449202bd97853e40de64f09",
+      "beatMarkers": "PASS",
+      "downbeatMarkers": "PASS",
+      "source": "user: yup all of them match"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "11.2B.3-precandidate",
+  "status": "EXPLORATORY_FALLBACK_DECLARED_AFTER_STRUCTURE_INSPECTION_BEFORE_RENDER_OR_LISTENING",
+  "reason": "No qualified outgoing ENERGY_FALL boundary under the frozen primary rule. This pair is a coverage failure for that rule.",
+  "selection": "Use the existing structure_ranking.py role weights: outgoing TEXTURE_CHANGE weight 0.6 and incoming ENERGY_RISE weight 1.0. Reuse its boundary strength min(1, novelty/2), proximity exp(-0.5*(distance/1.5)^2) within 4 seconds, and structure combination 0.45 exit + 0.20 entry + 0.35 arrival. Evaluate exact detected downbeats and individual four-beat bars. Rank valid four-bar boundary pairs by this structure score, breaking ties by predicted affine maximum beat error. Use the top pair for 4, 8, and 16 bars when each is valid. Use the next distinct valid boundary pair for the fourth candidate. Include the previous failed cue as baseline.",
+  "renderTechnique": "HP_CENTER_OVERLAP",
+  "gainPolicy": "FFmpeg two-pass linear loudnorm target -16 LUFS, -1 dBTP ceiling",
+  "constraints": [
+    "Tempo adjustment within the existing 8 percent preview limit",
+    "All overlap bars individually detected as four beats",
+    "No BPM override or irregular-bar repair",
+    "Human validation artifacts must exist before rendering"
+  ],
+  "interpretationLimit": "Ratings from this fallback cannot validate the frozen primary energy-fall rule or establish performance on unseen pairs."
+}

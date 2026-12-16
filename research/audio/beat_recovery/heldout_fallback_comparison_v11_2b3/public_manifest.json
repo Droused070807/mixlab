@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "11.2B.3",
+  "status": "EXPLORATORY_HUMAN_LISTENING_REQUIRED",
+  "outgoingRecordingSha256": "955f247b58ecec6b5459a4fdfb70896e6569311ac49ba388111a1469250ea79d",
+  "incomingRecordingSha256": "a4a1a5e9a327b1e84d85e0c4f7fc8d37bf27e01346d57774ce41dfacc04ffd49",
+  "humanValidationSha256": "4fb0e6e52abacdcc96ba3cf487c16e32cbc380405e2cee46a484fca5d8009d7b",
+  "fallbackProtocolSha256": "3bf53955f98284cbdadeee4ea4f05fd31d5718c28c0911a8c9ff5ffc8136db04",
+  "commonGainPolicy": "FFmpeg loudnorm two-pass linear, target -16 LUFS and -1 dBTP; all clips use same HP_CENTER_OVERLAP engine",
+  "interpretationLimit": "Fallback selected after structure inspection; cannot validate frozen primary rule",
+  "clips": [
+    {
+      "blindId": "H01",
+      "file": "H01.wav",
+      "sha256": "311a47a1f354b7d2b309e15124e6b91e703f70fb8a09d41bc2a05ed08d91b314",
+      "technique": "HP_CENTER_OVERLAP",
+      "targetIntegratedLufs": -16,
+      "targetTruePeakDbtp": -1,
+      "measuredOutputLufs": "-16.00",
+      "measuredOutputTruePeakDbtp": "-4.62"
+    },
+    {
+      "blindId": "H02",
+      "file": "H02.wav",
+      "sha256": "253ebe1e1ba1005ec85ee3cebd7c276b483501b19236b4acc911704a72b2a317",
+      "technique": "HP_CENTER_OVERLAP",
+      "targetIntegratedLufs": -16,
+      "targetTruePeakDbtp": -1,
+      "measuredOutputLufs": "-16.00",
+      "measuredOutputTruePeakDbtp": "-5.24"
+    },
+    {
+      "blindId": "H03",
+      "file": "H03.wav",
+      "sha256": "44c805529465241b76ba3de5e75b110e2fb70957d239ec77abdedf4c42d3c701",
+      "technique": "HP_CENTER_OVERLAP",
+      "targetIntegratedLufs": -16,
+      "targetTruePeakDbtp": -1,
+      "measuredOutputLufs": "-16.00",
+      "measuredOutputTruePeakDbtp": "-4.96"
+    },
+    {
+      "blindId": "H04",
+      "file": "H04.wav",
+      "sha256": "3a0421598d0a673cf660ad0fecdcd4653ddd86400a800bd235d70e6a6a85b3c7",
+      "technique": "HP_CENTER_OVERLAP",
+      "targetIntegratedLufs": -16,
+      "targetTruePeakDbtp": -1,
+      "measuredOutputLufs": "-16.00",
+      "measuredOutputTruePeakDbtp": "-4.31"
+    },
+    {
+      "blindId": "H05",
+      "file": "H05.wav",
+      "sha256": "b25f30a1895ea2715e3394554f391e99a146ed97f816f51f40be71baffbde0d4",
+      "technique": "HP_CENTER_OVERLAP",
+      "targetIntegratedLufs": -16,
+      "targetTruePeakDbtp": -1,
+      "measuredOutputLufs": "-16.01",
+      "measuredOutputTruePeakDbtp": "-5.27"
+    }
+  ]
+}
