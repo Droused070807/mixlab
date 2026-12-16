@@ -1,10 +1,13 @@
 """Render a compact, source-linked research timing timeline."""
 import html
 import json
+import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-tracks = json.loads((BASE/'musical_structure_v11_2a.json').read_text())['tracks']
+source_name = sys.argv[1] if len(sys.argv)>1 else 'musical_structure_v11_2a.json'
+output_name = sys.argv[2] if len(sys.argv)>2 else 'timeline_v11_2a.html'
+tracks = json.loads((BASE/source_name).read_text())['tracks']
 parts=['<!doctype html><meta charset="utf-8"><title>MixLab V11.2A timing timelines</title><style>body{font:15px system-ui;background:#101218;color:#eee;margin:24px}svg{width:100%;background:#191d26;margin:16px 0 38px} .note{color:#bbb}</style><h1>MixLab V11.2A · musical timing</h1><p class="note">Cyan ticks: beats. White lines: downbeats. Yellow lines: unverified feature-change boundaries. Red bars: irregular beat counts. Energy is measured STFT RMS per bar. Vocal activity is unknown.</p>']
 for label,track in tracks.items():
     dur=track['durationSeconds']; scale=1300/dur; b=track['bars']; energies=[x['features'][0] for x in b]; low=min(energies); high=max(energies)
@@ -24,4 +27,4 @@ for label,track in tracks.items():
     svg.append('<rect x="30" y="244" width="1300" height="28" fill="#555"/><text x="38" y="263" fill="white" font-size="12">VOCAL ACTIVITY UNKNOWN · no validated fingerprint-matched measurement</text></svg>')
     parts.append(f'<h2>{html.escape(label.replace("_"," ").title())}</h2>'+''.join(svg))
 parts.append('<p class="note">Method and numeric values: <a href="musical_structure_v11_2a.json">musical_structure_v11_2a.json</a>. Boundaries remain unverified research signals.</p>')
-(BASE/'timeline_v11_2a.html').write_text('\n'.join(parts))
+(BASE/output_name).write_text('\n'.join(parts))

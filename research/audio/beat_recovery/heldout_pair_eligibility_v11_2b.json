@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "11.2B",
+  "status": "NO_PRIMARY_CANDIDATE_UNDER_FROZEN_RULE",
+  "protocolSha256": "6d8718a29b337c00c241053a0916d4d94ffcd6367b08d524c8f0710ad3c5272f",
+  "structureSha256": "598b481fd8369552354a64a0da463b45d8a458cf0508c647c64510f89510012e",
+  "qualifiedOutgoingEnergyFallCount": 0,
+  "qualifiedIncomingEnergyRiseCount": 6,
+  "reason": "No outgoing qualified ENERGY_FALL; the V11.2A primary exit/arrival pairing cannot be replicated without changing the frozen selection rule.",
+  "nextGate": "Human validation of sampled beat/downbeat previews, especially irregular regions.",
+  "rendered": false,
+  "fallbackSelected": false,
+  "claimOfGeneralization": false
+}

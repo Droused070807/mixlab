@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "11.2B-preanalysis",
+  "status": "FROZEN_BEFORE_TARGET_BEAT_OR_STRUCTURE_ANALYSIS",
+  "directedPair": {
+    "outgoing": "Club Cant Handle Me",
+    "outgoingRecordingSha256": "955f247b58ecec6b5459a4fdfb70896e6569311ac49ba388111a1469250ea79d",
+    "incoming": "On the Floor",
+    "incomingRecordingSha256": "a4a1a5e9a327b1e84d85e0c4f7fc8d37bf27e01346d57774ce41dfacc04ffd49"
+  },
+  "method": "Replicate V11.2A research workflow without tuning its novelty thresholds or render technique. Use Beat This! final0, cpu, dbn=false, four threads. Use existing four-bar phrase novelty method. Require individually valid four-beat bars for every proposed overlap. Prefer an outgoing measured energy fall and incoming measured energy rise at the overlap arrival, then compare 4, 8, and 16 bars at those same boundaries if valid. A fourth candidate may use the next earlier qualified exit/arrival boundary pair. Include previous failed cue as baseline. If a defined candidate cannot satisfy these constraints, omit it and record why.",
+  "renderTechnique": "HP_CENTER_OVERLAP",
+  "gainPolicy": "FFmpeg two-pass linear loudnorm targeting -16 LUFS and -1 dBTP ceiling",
+  "humanGate": "No transition renders until beat and downbeat previews of both exact recordings pass human listening validation",
+  "blinding": "Randomize anonymous filenames, store mapping separately, request song-fit and transition-quality ratings separately",
+  "prohibitedAdaptation": [
+    "No model or threshold tuning on this pair",
+    "No BPM override",
+    "No automatic repair of irregular bars",
+    "No production transition changes"
+  ]
+}

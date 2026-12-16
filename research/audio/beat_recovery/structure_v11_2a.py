@@ -1,6 +1,7 @@
 """Research-only adaptation of phrase_intelligence.py to the two fingerprinted grids."""
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,12 @@ from scipy.signal import find_peaks, stft
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[2]
 OUT = {}
-for key, name in [("where_you_are", "where_you_are_v11_1b2.json"), ("beauty_and_a_beat", "beauty_and_a_beat_v11_2a.json")]:
+settings = [("where_you_are", "where_you_are_v11_1b2.json"), ("beauty_and_a_beat", "beauty_and_a_beat_v11_2a.json")]
+output_name = 'musical_structure_v11_2a.json'
+if len(sys.argv) == 4:
+    settings = [("club_cant_handle_me", sys.argv[1]), ("on_the_floor", sys.argv[2])]
+    output_name = sys.argv[3]
+for key, name in settings:
     a = json.loads((BASE / name).read_text())
     source = ROOT / a["recording"]
     sr = 11025
@@ -52,5 +58,5 @@ for key, name in [("where_you_are", "where_you_are_v11_1b2.json"), ("beauty_and_
         boundaries.append(dict(seconds=bars[i]["start"],barIndex=bars[i]["index"],novelty=float(novelty[i]),energyChangeDb=ed,bassRatioChange=bd,onsetChange=od,type=label,localFourBeatGrid=valid,status="UNVERIFIED_BOUNDARY"))
     irregular=[dict(index=b["index"],start=b["start"],end=b["end"],beatCount=b["beatCount"]) for b in bars if b["beatCount"]!=4]
     OUT[key]=dict(recordingSha256=a["recordingSha256"],checkpointSha256=a["checkpointSha256"],method="adaptation of audio_engine/phrase_intelligence.py: four-bar feature novelty, 75th percentile/.35 height, .15 prominence, four-bar peak separation",featureMethod="ffmpeg mono 11025 Hz; scipy STFT 2048-point, 512-hop; RMS, positive spectral flux, centroid, five band ratios",durationSeconds=len(y)/sr,beats=a["beats"],downbeats=a["downbeats"],bars=bars,boundaries=boundaries,irregularBars=irregular,vocalActivity="UNKNOWN; no validated detector or stem annotation for these exact recordings",cueDetr="No fingerprint-matched CUE-DETR output found; existing research model was not rerun",status="RESEARCH_ONLY")
-(BASE/'musical_structure_v11_2a.json').write_text(json.dumps(dict(schemaVersion='11.2A',tracks=OUT),indent=2)+'\n')
+(BASE/output_name).write_text(json.dumps(dict(schemaVersion='11.2A' if len(sys.argv)==1 else '11.2B',tracks=OUT),indent=2)+'\n')
 for key,d in OUT.items(): print(key,'duration',round(d['durationSeconds'],2),'boundaries',[(round(x['seconds'],2),x['type'],x['localFourBeatGrid']) for x in d['boundaries']],'irregular',d['irregularBars'])
