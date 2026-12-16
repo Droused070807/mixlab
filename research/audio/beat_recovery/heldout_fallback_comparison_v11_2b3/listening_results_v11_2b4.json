@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "11.2B.4",
+  "status": "LISTENER_RATED",
+  "publicManifestSha256": "eabcff36685952efc3995c31f81d7080e04b974057c3e91cc159bc17117574a6",
+  "blindKeySha256": "f0103e40e0a23d0a7b22ce10471d1139c554add048f221d0afdb184ca05fe8b9",
+  "ratings": [
+    {
+      "blindId": "H01",
+      "candidateId": "BASELINE",
+      "songFit_1to5": 3,
+      "transitionQuality_1to5": 2,
+      "audioSha256": "311a47a1f354b7d2b309e15124e6b91e703f70fb8a09d41bc2a05ed08d91b314",
+      "source": "user response; HO4 and HO5 normalized to H04 and H05",
+      "notes": null
+    },
+    {
+      "blindId": "H02",
+      "candidateId": "ALT4",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 4,
+      "audioSha256": "253ebe1e1ba1005ec85ee3cebd7c276b483501b19236b4acc911704a72b2a317",
+      "source": "user response; HO4 and HO5 normalized to H04 and H05",
+      "notes": null
+    },
+    {
+      "blindId": "H03",
+      "candidateId": "F16",
+      "songFit_1to5": 5,
+      "transitionQuality_1to5": 5,
+      "audioSha256": "44c805529465241b76ba3de5e75b110e2fb70957d239ec77abdedf4c42d3c701",
+      "source": "user response; HO4 and HO5 normalized to H04 and H05",
+      "notes": null
+    },
+    {
+      "blindId": "H04",
+      "candidateId": "F8",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 4,
+      "audioSha256": "3a0421598d0a673cf660ad0fecdcd4653ddd86400a800bd235d70e6a6a85b3c7",
+      "source": "user response; HO4 and HO5 normalized to H04 and H05",
+      "notes": null
+    },
+    {
+      "blindId": "H05",
+      "candidateId": "F4",
+      "songFit_1to5": 5,
+      "transitionQuality_1to5": 5,
+      "audioSha256": "b25f30a1895ea2715e3394554f391e99a146ed97f816f51f40be71baffbde0d4",
+      "source": "user response; HO4 and HO5 normalized to H04 and H05",
+      "notes": null
+    }
+  ]
+}

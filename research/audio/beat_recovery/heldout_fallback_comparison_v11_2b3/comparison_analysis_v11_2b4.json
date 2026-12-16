@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "11.2B.4",
+  "status": "EXPLORATORY_LISTENER_RATED",
+  "sourceRatingsSha256": "0f83fdbc85d2b9818922e1ed1dbf1f9548a6c211b187a343b25e78f105f01158",
+  "rows": [
+    {
+      "blindId": "H01",
+      "candidateId": "BASELINE",
+      "songFit": 3,
+      "transitionQuality": 2,
+      "bars": null,
+      "outgoingStartSeconds": 75.7265625,
+      "outgoingEndSeconds": null,
+      "incomingStartSeconds": 170.92615384615385,
+      "incomingArrivalSeconds": null,
+      "predictedMaxAffineBeatErrorMs": null,
+      "structureScore": null,
+      "audioSha256": "311a47a1f354b7d2b309e15124e6b91e703f70fb8a09d41bc2a05ed08d91b314"
+    },
+    {
+      "blindId": "H02",
+      "candidateId": "ALT4",
+      "songFit": 4,
+      "transitionQuality": 4,
+      "bars": 4,
+      "outgoingStartSeconds": 39.64,
+      "outgoingEndSeconds": 47.16,
+      "incomingStartSeconds": 153.3,
+      "incomingArrivalSeconds": 160.68,
+      "predictedMaxAffineBeatErrorMs": 22.547425474223143,
+      "structureScore": 25.09010753803543,
+      "audioSha256": "253ebe1e1ba1005ec85ee3cebd7c276b483501b19236b4acc911704a72b2a317"
+    },
+    {
+      "blindId": "H03",
+      "candidateId": "F16",
+      "songFit": 5,
+      "transitionQuality": 5,
+      "bars": 16,
+      "outgoingStartSeconds": 17.14,
+      "outgoingEndSeconds": 47.16,
+      "incomingStartSeconds": 40.68,
+      "incomingArrivalSeconds": 70.22,
+      "predictedMaxAffineBeatErrorMs": 27.677725118486332,
+      "structureScore": 25.60832496871197,
+      "audioSha256": "44c805529465241b76ba3de5e75b110e2fb70957d239ec77abdedf4c42d3c701"
+    },
+    {
+      "blindId": "H04",
+      "candidateId": "F8",
+      "songFit": 4,
+      "transitionQuality": 4,
+      "bars": 8,
+      "outgoingStartSeconds": 32.14,
+      "outgoingEndSeconds": 47.16,
+      "incomingStartSeconds": 55.44,
+      "incomingArrivalSeconds": 70.22,
+      "predictedMaxAffineBeatErrorMs": 17.591339648172617,
+      "structureScore": 27.843283409696912,
+      "audioSha256": "3a0421598d0a673cf660ad0fecdcd4653ddd86400a800bd235d70e6a6a85b3c7"
+    },
+    {
+      "blindId": "H05",
+      "candidateId": "F4",
+      "songFit": 5,
+      "transitionQuality": 5,
+      "bars": 4,
+      "outgoingStartSeconds": 39.64,
+      "outgoingEndSeconds": 47.16,
+      "incomingStartSeconds": 62.82,
+      "incomingArrivalSeconds": 70.22,
+      "predictedMaxAffineBeatErrorMs": 17.621621621619415,
+      "structureScore": 25.60832496871197,
+      "audioSha256": "b25f30a1895ea2715e3394554f391e99a146ed97f816f51f40be71baffbde0d4"
+    }
+  ],
+  "summary": {
+    "baselineSongFit": 3,
+    "baselineTransitionQuality": 2,
+    "alternativeTransitionQualities": [
+      4,
+      5,
+      4,
+      5
+    ],
+    "alternativeMedianTransitionQuality": 4.5,
+    "perfectListenerRatings": [
+      "F4",
+      "F16"
+    ]
+  },
+  "findings": [
+    "All four exploratory alternatives exceeded the re-rendered failed baseline on song fit and transition quality.",
+    "F4 and F16 share the same outgoing end and incoming arrival, and both received 5/5 song fit and 5/5 transition quality.",
+    "F8 shares those boundaries but received 4/4 despite the highest structure score of the selected alternatives.",
+    "The primary frozen energy-fall rule had no eligible outgoing boundary on this recording. These results evaluate a post-structure texture-change fallback only.",
+    "This is one listener round on one additional directed pair; it does not establish generalization to further recordings or production reliability.",
+    "Vocal collision remains unmeasured."
+  ]
+}
