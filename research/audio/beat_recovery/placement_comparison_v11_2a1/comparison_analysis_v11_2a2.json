@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "11.2A.2",
+  "status": "RESEARCH_ONLY_LISTENER_RATED",
+  "sourceRatingsSha256": "a38be5464ba8ecfc8e7d6b83b0df7f1fbffe37bb2d13494f8f79195b462f8370",
+  "rows": [
+    {
+      "candidateId": "P1",
+      "blindId": "C01",
+      "songFit": 5,
+      "transitionQuality": 4,
+      "bars": 4,
+      "outgoingStart": 78.14,
+      "incomingStart": 52.64,
+      "outgoingEnd": 85.76,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 7.6200000000000045,
+      "outgoingDownbeatOffsetSeconds": null,
+      "incomingDownbeatOffsetSeconds": null,
+      "predictedMaxBeatErrorMs": 21.382978723402008
+    },
+    {
+      "candidateId": "P2",
+      "blindId": "C02",
+      "songFit": 4,
+      "transitionQuality": 3,
+      "bars": 8,
+      "outgoingStart": 70.52,
+      "incomingStart": 45.16,
+      "outgoingEnd": 85.76,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 15.240000000000009,
+      "outgoingDownbeatOffsetSeconds": null,
+      "incomingDownbeatOffsetSeconds": null,
+      "predictedMaxBeatErrorMs": 42.880000000002696
+    },
+    {
+      "candidateId": "P3",
+      "blindId": "C03",
+      "songFit": 4,
+      "transitionQuality": 4,
+      "bars": 16,
+      "outgoingStart": 55.28,
+      "incomingStart": 30.16,
+      "outgoingEnd": 85.76,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 30.480000000000004,
+      "outgoingDownbeatOffsetSeconds": null,
+      "incomingDownbeatOffsetSeconds": null,
+      "predictedMaxBeatErrorMs": 42.88000000000268
+    },
+    {
+      "candidateId": "BASELINE",
+      "blindId": "C04",
+      "songFit": 4,
+      "transitionQuality": 2,
+      "bars": null,
+      "outgoingStart": 86.23809523809523,
+      "incomingStart": 60.6140625,
+      "outgoingEnd": null,
+      "incomingArrival": null,
+      "overlapSeconds": 7.619047619047619,
+      "outgoingDownbeatOffsetSeconds": 0.4780952380952215,
+      "incomingDownbeatOffsetSeconds": 0.45406250000000625,
+      "predictedMaxBeatErrorMs": null
+    },
+    {
+      "candidateId": "P4",
+      "blindId": "C05",
+      "songFit": 4,
+      "transitionQuality": 4,
+      "bars": 8,
+      "outgoingStart": 32.42,
+      "incomingStart": 30.16,
+      "outgoingEnd": 47.68,
+      "incomingArrival": 45.16,
+      "overlapSeconds": 15.259999999999998,
+      "outgoingDownbeatOffsetSeconds": null,
+      "incomingDownbeatOffsetSeconds": null,
+      "predictedMaxBeatErrorMs": 32.02666666666542
+    }
+  ],
+  "comparison": {
+    "baselineTransitionQuality": 2,
+    "alternativeTransitionQualities": [
+      4,
+      3,
+      4,
+      4
+    ],
+    "alternativeMedianTransitionQuality": 4.0,
+    "bestOverallCandidate": "P1",
+    "bestOverallSongFit": 5,
+    "bestOverallTransitionQuality": 4
+  },
+  "interpretation": [
+    "All four new placements exceeded the re-rendered failed baseline on transition quality for this one pair.",
+    "P1 is the strongest combined fit/transition judgment in this listening round.",
+    "P1, P2 and P3 share the same exit and arrival change points but use different overlap lengths; P4 tests a different placement.",
+    "The baseline starts about one detected beat after the nearest downbeat on each deck; this is evidence of weak phrase placement, not proof of its sole failure cause.",
+    "No conclusion about unseen song pairs or production reliability follows from one pair and one listener round.",
+    "Vocal collision remains unmeasured."
+  ]
+}

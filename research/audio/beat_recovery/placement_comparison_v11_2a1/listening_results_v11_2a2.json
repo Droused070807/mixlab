@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "11.2A.2",
+  "publicManifestSha256": "5148fdd86bc9ef1e021a36d6f59236d85da4c1c309dbde9eea43844b637b7043",
+  "blindKeySha256": "2480c069a76a799be822be9a869c6c155e5c9396b699b72a067c4bc9a554fc9f",
+  "ratings": [
+    {
+      "blindId": "C01",
+      "candidateId": "P1",
+      "songFit_1to5": 5,
+      "transitionQuality_1to5": 4,
+      "audioSha256": "c09c45b9be34ed92f6103a9d1a98172351ea27291a0fc52b11a9a0cc279087e5",
+      "source": "user response",
+      "notes": null
+    },
+    {
+      "blindId": "C02",
+      "candidateId": "P2",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 3,
+      "audioSha256": "232d4490acc3b0c99a19009b165ccd1479899ee9e3dd001a9d4d6f4087e66299",
+      "source": "user response",
+      "notes": null
+    },
+    {
+      "blindId": "C03",
+      "candidateId": "P3",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 4,
+      "audioSha256": "f2911371c76c77ceb9d6e1e000893eb04a6cd10053165dff6dd8694f15fa03fa",
+      "source": "user response",
+      "notes": null
+    },
+    {
+      "blindId": "C04",
+      "candidateId": "BASELINE",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 2,
+      "audioSha256": "06286e731b4671a3d7245349f4a6d9a9b162351af82b9b4d14ae76013cc985df",
+      "source": "user response",
+      "notes": null
+    },
+    {
+      "blindId": "C05",
+      "candidateId": "P4",
+      "songFit_1to5": 4,
+      "transitionQuality_1to5": 4,
+      "audioSha256": "db7653a9e2516247d9c3a0197d1ea4e5950cf06972d821f027eb0f8d5d048e96",
+      "source": "user response",
+      "notes": null
+    }
+  ],
+  "status": "LISTENER_RATED"
+}
