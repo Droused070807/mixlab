@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "11.2A.1",
+  "instructions": "Rate before opening blind_key.json. Song fit and transition quality are separate.",
+  "ratings": [
+    {
+      "blindId": "C01",
+      "songFit_1to5": null,
+      "transitionQuality_1to5": null,
+      "beatAlignment_1to5": null,
+      "phraseArrival_1to5": null,
+      "vocalCollision": "UNKNOWN",
+      "failureReason": null,
+      "notes": null
+    },
+    {
+      "blindId": "C02",
+      "songFit_1to5": null,
+      "transitionQuality_1to5": null,
+      "beatAlignment_1to5": null,
+      "phraseArrival_1to5": null,
+      "vocalCollision": "UNKNOWN",
+      "failureReason": null,
+      "notes": null
+    },
+    {
+      "blindId": "C03",
+      "songFit_1to5": null,
+      "transitionQuality_1to5": null,
+      "beatAlignment_1to5": null,
+      "phraseArrival_1to5": null,
+      "vocalCollision": "UNKNOWN",
+      "failureReason": null,
+      "notes": null
+    },
+    {
+      "blindId": "C04",
+      "songFit_1to5": null,
+      "transitionQuality_1to5": null,
+      "beatAlignment_1to5": null,
+      "phraseArrival_1to5": null,
+      "vocalCollision": "UNKNOWN",
+      "failureReason": null,
+      "notes": null
+    },
+    {
+      "blindId": "C05",
+      "songFit_1to5": null,
+      "transitionQuality_1to5": null,
+      "beatAlignment_1to5": null,
+      "phraseArrival_1to5": null,
+      "vocalCollision": "UNKNOWN",
+      "failureReason": null,
+      "notes": null
+    }
+  ]
+}

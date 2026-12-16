@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "11.2A.1",
+  "judgmentType": "human_beat_downbeat_listening_validation",
+  "recordingSha256": "059da1537f7d96aec7a7c040db64882739581bb75a6aa1176e12b30eb8e740a4",
+  "analysisSha256": "e5ceb4bb08b6b33960e954b33d031f44098bd15663e7e5fc9d6b388901693ae2",
+  "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+  "previewManifestSha256": "2a359d107784d508f5b7305f392b2e50d6cf39ded9942f0c1728db8602bee4f3",
+  "scope": "four sampled excerpts only; full recording not validated",
+  "judgments": [
+    {
+      "label": "01-intro",
+      "startSeconds": 0.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "1746fe28a387e7cdb04fecf2fd4b5dfae4b6bd57d6943aaadb2ea380be2e5820",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report: yeah they all sound good"
+    },
+    {
+      "label": "02-first-section",
+      "startSeconds": 32.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "f21f1d230b0a44eebd9979d375907327bc2a1a993dff02f01813a17a90d03b46",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report: yeah they all sound good"
+    },
+    {
+      "label": "03-middle",
+      "startSeconds": 108.6,
+      "durationSeconds": 15.0,
+      "previewSha256": "aaf82e74124ce5e8fa63a87fa53aea3691b9464c463d166c77c57f1b9792ce8e",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report: yeah they all sound good"
+    },
+    {
+      "label": "04-later-section",
+      "startSeconds": 181.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "5261713599367b756d73de56bde6c2682b6678b697fadf6343975ed6e116da26",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report: yeah they all sound good"
+    }
+  ]
+}

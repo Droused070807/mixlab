@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "11.2A.1",
+  "status": "KEEP_HIDDEN_UNTIL_RATINGS_COMPLETE",
+  "mapping": [
+    {
+      "blindId": "C01",
+      "candidateId": "P1",
+      "cue": {
+        "startA": 78.14,
+        "startB": 52.64,
+        "duration": 7.6200000000000045,
+        "ratio": 1.0132978723404267
+      }
+    },
+    {
+      "blindId": "C02",
+      "candidateId": "P2",
+      "cue": {
+        "startA": 70.52,
+        "startB": 45.16,
+        "duration": 15.240000000000009,
+        "ratio": 1.0160000000000007
+      }
+    },
+    {
+      "blindId": "C03",
+      "candidateId": "P3",
+      "cue": {
+        "startA": 55.28,
+        "startB": 30.16,
+        "duration": 30.480000000000004,
+        "ratio": 1.0160000000000002
+      }
+    },
+    {
+      "blindId": "C04",
+      "candidateId": "BASELINE",
+      "cue": {
+        "startA": 86.23809523809523,
+        "startB": 60.6140625,
+        "duration": 7.619047619047619,
+        "ratio": 1.0158730158730158
+      }
+    },
+    {
+      "blindId": "C05",
+      "candidateId": "P4",
+      "cue": {
+        "startA": 32.42,
+        "startB": 30.16,
+        "duration": 15.259999999999998,
+        "ratio": 1.0173333333333334
+      }
+    }
+  ]
+}

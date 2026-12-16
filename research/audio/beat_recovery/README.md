@@ -19,3 +19,16 @@ The exact source recording fingerprints, model output, dependency versions, timi
 `where_you_are_human_validation_v11_2a.json` records the user's four sampled listening passes and binds them to the exact analysis and preview fingerprints. `beauty_and_a_beat_v11_2a.json` contains the next recording's raw Beat This! output. `structure_v11_2a.py` adapts the existing `audio_engine/phrase_intelligence.py` novelty method to these two grids; its boundaries remain unverified research signals. `placements_v11_2a.py` prepares timing comparisons without rendering. `timeline_v11_2a.html` shows both grids and research signals. Vocal activity is unknown for these exact recordings.
 
 The local checkpoint selectively includes the lock, instructions, code, compact JSON evidence, manifests, and HTML timeline. Source MP3s, model weights, environments, and generated WAVs are excluded. Beauty and a Beat must pass human beat/downbeat listening validation before the prepared transition experiment is rendered.
+
+## V11.2A.1 human gate and placement comparison
+
+The user subsequently confirmed that beats and downbeats sounded correct in all four sampled Beauty and a Beat previews. `beauty_and_a_beat_human_validation_v11_2a1.json` records those four judgments with exact fingerprints. It does not validate the entire recording.
+
+The renderer needs SciPy in addition to the original Beat This! lock. The local beat-intelligence environment received `scipy==1.16.3`; the additive pin is in `preview_requirements.lock.txt`. Reproduce with:
+
+```bash
+"$HOME/.mixlab/envs/beat-intelligence/bin/python" -m pip install -r research/audio/beat_recovery/preview_requirements.lock.txt
+PYTHONPATH=. "$HOME/.mixlab/envs/beat-intelligence/bin/python" research/audio/beat_recovery/render_placement_comparison_v11_2a1.py
+```
+
+Rendering also used FFmpeg 9.0.1 and Rubber Band 4.0.0. The output under `placement_comparison_v11_2a1/` contains five WAVs, a public manifest, an evaluation template, and a separate concealed key. All five use `audio_engine.preview.render` with `HP_CENTER_OVERLAP`. FFmpeg two-pass linear loudness normalization targets -16 LUFS and a -1 dBTP ceiling. The rendered WAVs remain local and are excluded from Git.
