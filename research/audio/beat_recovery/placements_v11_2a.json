@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "11.2A",
+  "pair": {
+    "outgoingSha256": "ea90df06ddc92fc96548d3ae20990cab6209068e1b498318176d4b2a023f6f6e",
+    "incomingSha256": "059da1537f7d96aec7a7c040db64882739581bb75a6aa1176e12b30eb8e740a4"
+  },
+  "status": "PREPARED_NOT_RENDERED",
+  "method": "Hand-selected combinations of existing phrase_intelligence.py boundaries, exact Beat This! downbeats, four-beat bar validity and affine beat comparison; not a production ranking",
+  "techniqueForFutureComparison": "HP_CENTER_OVERLAP",
+  "vocalActivity": "UNKNOWN",
+  "candidates": [
+    {
+      "id": "BASELINE",
+      "status": "PREVIOUS_FAILED_RENDER",
+      "outgoingStart": 86.23809523809523,
+      "incomingStart": 60.6140625,
+      "overlapSeconds": 7.619047619047619,
+      "incomingPlaybackSpeedRatio": 1.0158730158730158,
+      "technique": "HP_CENTER_OVERLAP",
+      "renderSha256": "407743451d8e03021ed2b3401cb694c891d50eba6ebc438fc58674fbd6c133c3",
+      "listenerFeedback": "song fit 4/5; transition 1/5; disliked placement",
+      "outgoingDownbeatOffsetSeconds": 0.4780952380952215,
+      "incomingDownbeatOffsetSeconds": 0.45406250000000625
+    },
+    {
+      "id": "P1",
+      "status": "UNRENDERED_RESEARCH_CANDIDATE",
+      "bars": 4,
+      "outgoingStart": 78.14,
+      "outgoingEnd": 85.76,
+      "incomingStart": 52.64,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 7.6200000000000045,
+      "outgoingLocalBpm": 126.05042016806722,
+      "incomingLocalBpm": 127.84090909090911,
+      "incomingPlaybackSpeedRatio": 0.9868766404199464,
+      "incomingDurationStretchRatio": 1.0132978723404267,
+      "predictedAffineBeatError": {
+        "beatCount": 16,
+        "maxAbsoluteMs": 21.382978723402008,
+        "medianAbsoluteMs": 6.941489361698685,
+        "endSignedMs": 6.3829787233999316
+      },
+      "outgoingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "incomingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 85.76,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_FALL",
+        "novelty": 0.8696191846059937
+      },
+      "entryBoundary": {
+        "seconds": 45.16,
+        "distanceSeconds": 7.480000000000004,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 1.0225126742690018
+      },
+      "arrivalBoundary": {
+        "seconds": 60.16,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_RISE",
+        "novelty": 0.9574592524529469
+      },
+      "vocalCollisionRisk": "UNKNOWN",
+      "musicalQuality": "UNVERIFIED"
+    },
+    {
+      "id": "P2",
+      "status": "UNRENDERED_RESEARCH_CANDIDATE",
+      "bars": 8,
+      "outgoingStart": 70.52,
+      "outgoingEnd": 85.76,
+      "incomingStart": 45.16,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 15.240000000000009,
+      "outgoingLocalBpm": 126.01626016260158,
+      "incomingLocalBpm": 128.09917355371897,
+      "incomingPlaybackSpeedRatio": 0.9842519685039364,
+      "incomingDurationStretchRatio": 1.0160000000000007,
+      "predictedAffineBeatError": {
+        "beatCount": 32,
+        "maxAbsoluteMs": 42.880000000002696,
+        "medianAbsoluteMs": 16.559999999997256,
+        "endSignedMs": 7.6799999999904625
+      },
+      "outgoingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "incomingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 85.76,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_FALL",
+        "novelty": 0.8696191846059937
+      },
+      "entryBoundary": {
+        "seconds": 45.16,
+        "distanceSeconds": 0.0,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 1.0225126742690018
+      },
+      "arrivalBoundary": {
+        "seconds": 60.16,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_RISE",
+        "novelty": 0.9574592524529469
+      },
+      "vocalCollisionRisk": "UNKNOWN",
+      "musicalQuality": "UNVERIFIED"
+    },
+    {
+      "id": "P3",
+      "status": "UNRENDERED_RESEARCH_CANDIDATE",
+      "bars": 16,
+      "outgoingStart": 55.28,
+      "outgoingEnd": 85.76,
+      "incomingStart": 30.16,
+      "incomingArrival": 60.16,
+      "overlapSeconds": 30.480000000000004,
+      "outgoingLocalBpm": 126.0,
+      "incomingLocalBpm": 128.0487804878049,
+      "incomingPlaybackSpeedRatio": 0.9842519685039368,
+      "incomingDurationStretchRatio": 1.0160000000000002,
+      "predictedAffineBeatError": {
+        "beatCount": 64,
+        "maxAbsoluteMs": 42.88000000000268,
+        "medianAbsoluteMs": 17.679999999995406,
+        "endSignedMs": 7.679999999990459
+      },
+      "outgoingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "incomingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 85.76,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_FALL",
+        "novelty": 0.8696191846059937
+      },
+      "entryBoundary": {
+        "seconds": 45.16,
+        "distanceSeconds": 14.999999999999996,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 1.0225126742690018
+      },
+      "arrivalBoundary": {
+        "seconds": 60.16,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_RISE",
+        "novelty": 0.9574592524529469
+      },
+      "vocalCollisionRisk": "UNKNOWN",
+      "musicalQuality": "UNVERIFIED"
+    },
+    {
+      "id": "P4",
+      "status": "UNRENDERED_RESEARCH_CANDIDATE",
+      "bars": 8,
+      "outgoingStart": 32.42,
+      "outgoingEnd": 47.68,
+      "incomingStart": 30.16,
+      "incomingArrival": 45.16,
+      "overlapSeconds": 15.259999999999998,
+      "outgoingLocalBpm": 125.84573748308524,
+      "incomingLocalBpm": 128.099173553719,
+      "incomingPlaybackSpeedRatio": 0.982961992136304,
+      "incomingDurationStretchRatio": 1.0173333333333334,
+      "predictedAffineBeatError": {
+        "beatCount": 32,
+        "maxAbsoluteMs": 32.02666666666542,
+        "medianAbsoluteMs": 11.01333333333499,
+        "endSignedMs": 8.319999999998924
+      },
+      "outgoingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "incomingBarsFourBeat": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 47.68,
+        "distanceSeconds": 0.0,
+        "type": "ENERGY_FALL",
+        "novelty": 0.869477799735157
+      },
+      "entryBoundary": {
+        "seconds": 45.16,
+        "distanceSeconds": 14.999999999999996,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 1.0225126742690018
+      },
+      "arrivalBoundary": {
+        "seconds": 45.16,
+        "distanceSeconds": 0.0,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 1.0225126742690018
+      },
+      "vocalCollisionRisk": "UNKNOWN",
+      "musicalQuality": "UNVERIFIED"
+    }
+  ],
+  "blindExperiment": {
+    "renderGate": "Beauty and a Beat human beat/downbeat listening validation must pass first",
+    "files": [
+      {
+        "blindId": "T01",
+        "candidateId": "BASELINE"
+      },
+      {
+        "blindId": "T02",
+        "candidateId": "P1"
+      },
+      {
+        "blindId": "T03",
+        "candidateId": "P2"
+      },
+      {
+        "blindId": "T04",
+        "candidateId": "P3"
+      },
+      {
+        "blindId": "T05",
+        "candidateId": "P4"
+      }
+    ],
+    "filenameMappingVisibility": "Keep key separate from blinded clips; randomize presentation before rendering",
+    "commonGainPolicy": "Apply one identical integrated-loudness target and true-peak ceiling to all rendered transitions; do not normalize per excerpt by ear",
+    "evaluationFields": [
+      "songFit_1to5",
+      "transitionQuality_1to5",
+      "beatAlignment_1to5",
+      "phraseArrival_1to5",
+      "vocalCollision_yes_no_unknown",
+      "preferredPlacement",
+      "failureReason",
+      "listenerNotes"
+    ]
+  }
+}

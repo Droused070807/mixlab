@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "11.2A",
+  "judgmentType": "human_beat_downbeat_listening_validation",
+  "recordingSha256": "ea90df06ddc92fc96548d3ae20990cab6209068e1b498318176d4b2a023f6f6e",
+  "analysisSha256": "affc77dc654fb2203a0086315933f492ecbd470b94561a05a789fa96544b4b63",
+  "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+  "model": "beat-this==1.1.0 final0",
+  "previewManifestSha256": "db9d4154c94d94ed974824b5e874658a878f099683456eeb35da4f430dfb587a",
+  "scope": "four sampled excerpts only; full recording not validated",
+  "judgments": [
+    {
+      "label": "01-intro",
+      "startSeconds": 0.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "8eb881a7f3995f0408ee813d7f129ff36ddb2bdc2a4168d3bd6c2ba34b4f1a86",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report, V11.1C"
+    },
+    {
+      "label": "02-first-section",
+      "startSeconds": 32.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "48da682caf6f9d88bf4ef33616046f576ffd05e598be45f3e4777a038a689f23",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report, V11.1C"
+    },
+    {
+      "label": "03-middle",
+      "startSeconds": 113.3,
+      "durationSeconds": 15.0,
+      "previewSha256": "dc46a39c53d796409219c2ad49cdb6fd637786501502cc4123ace126c7ed3a88",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report, V11.1C"
+    },
+    {
+      "label": "04-late-energetic",
+      "startSeconds": 192.0,
+      "durationSeconds": 15.0,
+      "previewSha256": "27dfd0ed0dffa4101380a33d20cde247a16102f338c00ca4a8a63c5bee4cd675",
+      "beats": "PASS",
+      "downbeats": "PASS",
+      "source": "user report, V11.1C"
+    }
+  ]
+}

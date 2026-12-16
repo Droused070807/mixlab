@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "11.2A",
+  "recordingSha256": "ea90df06ddc92fc96548d3ae20990cab6209068e1b498318176d4b2a023f6f6e",
+  "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+  "bars": [
+    {
+      "index": 70,
+      "start": 133.16,
+      "end": 133.32,
+      "beatCount": 1,
+      "neighborDownbeats": [
+        131.42,
+        133.16,
+        133.32,
+        135.22
+      ],
+      "neighborBeats": [
+        130.94,
+        131.42,
+        131.88,
+        132.36,
+        132.84,
+        133.16,
+        133.32,
+        133.62,
+        133.74,
+        134.22,
+        134.76,
+        135.22,
+        135.72
+      ],
+      "downbeatSpacingSeconds": 0.1599999999999966,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 71,
+      "start": 133.32,
+      "end": 135.22,
+      "beatCount": 5,
+      "neighborDownbeats": [
+        133.16,
+        133.32,
+        135.22,
+        137.18
+      ],
+      "neighborBeats": [
+        132.84,
+        133.16,
+        133.32,
+        133.62,
+        133.74,
+        134.22,
+        134.76,
+        135.22,
+        135.72,
+        136.2,
+        136.72,
+        137.18,
+        137.66
+      ],
+      "downbeatSpacingSeconds": 1.9000000000000057,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 83,
+      "start": 156.24,
+      "end": 157.9,
+      "beatCount": 7,
+      "neighborDownbeats": [
+        154.32,
+        156.24,
+        157.9,
+        158.14
+      ],
+      "neighborBeats": [
+        153.84,
+        154.32,
+        154.8,
+        155.28,
+        155.76,
+        156.24,
+        156.46,
+        156.7,
+        156.94,
+        157.18,
+        157.42,
+        157.66,
+        157.9,
+        158.14,
+        158.38,
+        158.6
+      ],
+      "downbeatSpacingSeconds": 1.6599999999999966,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 84,
+      "start": 157.9,
+      "end": 158.14,
+      "beatCount": 1,
+      "neighborDownbeats": [
+        156.24,
+        157.9,
+        158.14,
+        159.8
+      ],
+      "neighborBeats": [
+        155.76,
+        156.24,
+        156.46,
+        156.7,
+        156.94,
+        157.18,
+        157.42,
+        157.66,
+        157.9,
+        158.14,
+        158.38,
+        158.6,
+        158.84,
+        159.08,
+        159.32,
+        159.56,
+        159.8,
+        160.28
+      ],
+      "downbeatSpacingSeconds": 0.23999999999998067,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 85,
+      "start": 158.14,
+      "end": 159.8,
+      "beatCount": 7,
+      "neighborDownbeats": [
+        157.9,
+        158.14,
+        159.8,
+        161.7
+      ],
+      "neighborBeats": [
+        157.42,
+        157.66,
+        157.9,
+        158.14,
+        158.38,
+        158.6,
+        158.84,
+        159.08,
+        159.32,
+        159.56,
+        159.8,
+        160.28,
+        160.76,
+        161.22,
+        161.7,
+        162.18
+      ],
+      "downbeatSpacingSeconds": 1.660000000000025,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 95,
+      "start": 176.94,
+      "end": 179.1,
+      "beatCount": 5,
+      "neighborDownbeats": [
+        175.04,
+        176.94,
+        179.1,
+        181.0
+      ],
+      "neighborBeats": [
+        174.56,
+        175.04,
+        175.52,
+        176.0,
+        176.46,
+        176.94,
+        177.42,
+        177.9,
+        178.38,
+        178.62,
+        179.1,
+        179.58,
+        180.06,
+        180.52,
+        181.0,
+        181.48
+      ],
+      "downbeatSpacingSeconds": 2.1599999999999966,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    },
+    {
+      "index": 123,
+      "start": 230.52,
+      "end": 231.46,
+      "beatCount": 1,
+      "neighborDownbeats": [
+        228.62,
+        230.52,
+        231.46
+      ],
+      "neighborBeats": [
+        228.14,
+        228.62,
+        229.1,
+        229.56,
+        230.04,
+        230.52,
+        231.46
+      ],
+      "downbeatSpacingSeconds": 0.9399999999999977,
+      "interpretation": "UNRESOLVED: could be extra/missing downbeat or musical meter change; needs localized listening"
+    }
+  ],
+  "status": "UNREPAIRED"
+}

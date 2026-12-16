@@ -1,0 +1,47 @@
+{
+  "recordingSha256": "ea90df06ddc92fc96548d3ae20990cab6209068e1b498318176d4b2a023f6f6e",
+  "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+  "markerDesign": "880 Hz short beat tick; 1320 Hz louder downbeat chime; no time stretch",
+  "previews": [
+    {
+      "label": "01-intro",
+      "startSeconds": 0.0,
+      "durationSeconds": 15.0,
+      "beatMarkers": 32,
+      "downbeatMarkers": 8,
+      "originalRms": 0.13783064484596252,
+      "gainApplied": 1.0,
+      "sha256": "8eb881a7f3995f0408ee813d7f129ff36ddb2bdc2a4168d3bd6c2ba34b4f1a86"
+    },
+    {
+      "label": "02-first-section",
+      "startSeconds": 32.0,
+      "durationSeconds": 15.0,
+      "beatMarkers": 31,
+      "downbeatMarkers": 8,
+      "originalRms": 0.3863336145877838,
+      "gainApplied": 0.8718596793413356,
+      "sha256": "48da682caf6f9d88bf4ef33616046f576ffd05e598be45f3e4777a038a689f23"
+    },
+    {
+      "label": "03-middle",
+      "startSeconds": 113.3,
+      "durationSeconds": 15.0,
+      "beatMarkers": 32,
+      "downbeatMarkers": 8,
+      "originalRms": 0.26395970582962036,
+      "gainApplied": 0.9133478765851429,
+      "sha256": "dc46a39c53d796409219c2ad49cdb6fd637786501502cc4123ace126c7ed3a88"
+    },
+    {
+      "label": "04-late-energetic",
+      "startSeconds": 192.0,
+      "durationSeconds": 15.0,
+      "beatMarkers": 31,
+      "downbeatMarkers": 8,
+      "originalRms": 0.4266320765018463,
+      "gainApplied": 0.7942835187101976,
+      "sha256": "27dfd0ed0dffa4101380a33d20cde247a16102f338c00ca4a8a63c5bee4cd675"
+    }
+  ]
+}

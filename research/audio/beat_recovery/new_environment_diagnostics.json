@@ -1,0 +1,58 @@
+[
+  {
+    "step": "startup",
+    "seconds": 0.014,
+    "exitStatus": 0,
+    "stdout": "",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "numpy",
+    "seconds": 0.721,
+    "exitStatus": 0,
+    "stdout": "2.5.5\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "torch",
+    "seconds": 7.887,
+    "exitStatus": 0,
+    "stdout": "2.15.0\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "torchaudio",
+    "seconds": 1.311,
+    "exitStatus": 0,
+    "stdout": "2.11.1\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "beat_this",
+    "seconds": 0.032,
+    "exitStatus": 0,
+    "stdout": "/Users/huntergray/.mixlab/envs/beat-intelligence/lib/python3.12/site-packages/beat_this/__init__.py\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "checkpoint",
+    "seconds": 0.081,
+    "exitStatus": 0,
+    "stdout": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  {
+    "step": "construct",
+    "seconds": 1.105,
+    "exitStatus": 0,
+    "stdout": "constructed\n",
+    "stderr": "",
+    "timedOut": false
+  }
+]
