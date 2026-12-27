@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "11.2C-trial3",
+  "markerDesign": "Prominent high double-tone beat tick; lower bell-like downbeat; 78% short music duck at markers; downbeat replaces coincident beat tick; source timing preserved",
+  "tracks": [
+    {
+      "track": "sexy_and_i_know_it",
+      "recordingSha256": "43bf8ea28b19b18d0fe7421618acdb204c5c09487d3634b50c577c3825448ae7",
+      "analysisSha256": "e450e617cad341457a94eb533e1f86c4d3a3d44ed9f86dfe7adee9a06b8f29c0",
+      "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+      "previews": [
+        {
+          "label": "intro",
+          "startSeconds": 0,
+          "durationSeconds": 15.0,
+          "beatMarkers": 24,
+          "downbeatMarkers": 9,
+          "originalRms": 0.3795040547847748,
+          "gainApplied": 0.7463756631323646,
+          "file": "sexy_and_i_know_it--intro.wav",
+          "sha256": "792979968d4cecea9ce6d709f0d6b8174cea616ec6f2452100eefbc0b445caab"
+        },
+        {
+          "label": "first-section",
+          "startSeconds": 29,
+          "durationSeconds": 15.0,
+          "beatMarkers": 25,
+          "downbeatMarkers": 8,
+          "originalRms": 0.30233868956565857,
+          "gainApplied": 0.5891019238195604,
+          "file": "sexy_and_i_know_it--first-section.wav",
+          "sha256": "37e8183fea61a81062492e39c2c0abbc833fb33754854003a78a20c01cdd7aa1"
+        },
+        {
+          "label": "middle",
+          "startSeconds": 80,
+          "durationSeconds": 15.0,
+          "beatMarkers": 24,
+          "downbeatMarkers": 8,
+          "originalRms": 0.4230146110057831,
+          "gainApplied": 0.6931109490303011,
+          "file": "sexy_and_i_know_it--middle.wav",
+          "sha256": "1c7e193f794bcbeab2112f429e11c02ad14e32a3df9542276766f52e4a17d9ea"
+        },
+        {
+          "label": "irregular-late",
+          "startSeconds": 178,
+          "durationSeconds": 15.0,
+          "beatMarkers": 17,
+          "downbeatMarkers": 15,
+          "originalRms": 0.3736795485019684,
+          "gainApplied": 0.7227188204882274,
+          "file": "sexy_and_i_know_it--irregular-late.wav",
+          "sha256": "e4e599d379477d71c7fc3985b8368092ee86c2d9b4eb55b03113268eaad25874"
+        },
+        {
+          "label": "end",
+          "startSeconds": 210,
+          "durationSeconds": 15.0,
+          "beatMarkers": 24,
+          "downbeatMarkers": 9,
+          "originalRms": 0.3576183021068573,
+          "gainApplied": 0.7298595090679978,
+          "file": "sexy_and_i_know_it--end.wav",
+          "sha256": "6401d1bff1b33eaf8b8e1fbadbfbe3c3e314ca0f67a5c1b00d8c9edfe576642c"
+        }
+      ]
+    },
+    {
+      "track": "shots",
+      "recordingSha256": "4265ec6b3b4c249a7f223c1c91dc9d7a9962e83b0fb747b7f0b26358597a951c",
+      "analysisSha256": "823393a1bd8a02712a37816d99f45ab96375bca0c4740ee41e36dbe19973348d",
+      "checkpointSha256": "8c328b45f59d8dd3dff219253ff6a8d6482be57d0133a29140e2febbf8eb8331",
+      "previews": [
+        {
+          "label": "intro",
+          "startSeconds": 0,
+          "durationSeconds": 15.0,
+          "beatMarkers": 7,
+          "downbeatMarkers": 4,
+          "originalRms": 0.022942332550883293,
+          "gainApplied": 1.0,
+          "file": "shots--intro.wav",
+          "sha256": "2bd88d514f934c6d65d29c815f6e01cea772763ea593101bf124eaaea3c13106"
+        },
+        {
+          "label": "irregular-intro",
+          "startSeconds": 17,
+          "durationSeconds": 15.0,
+          "beatMarkers": 6,
+          "downbeatMarkers": 8,
+          "originalRms": 0.05837034806609154,
+          "gainApplied": 1.0,
+          "file": "shots--irregular-intro.wav",
+          "sha256": "8657b96c395e4671d3a928592a76601b354d082a132298fa527f03d052b8b461"
+        },
+        {
+          "label": "middle",
+          "startSeconds": 110,
+          "durationSeconds": 15.0,
+          "beatMarkers": 24,
+          "downbeatMarkers": 8,
+          "originalRms": 0.1469101905822754,
+          "gainApplied": 0.9600135499959372,
+          "file": "shots--middle.wav",
+          "sha256": "b18e2ed0cc2e016092f5709cd56428207ddca3044547c48dc75cc46432a219c6"
+        },
+        {
+          "label": "irregular-late",
+          "startSeconds": 195,
+          "durationSeconds": 15.0,
+          "beatMarkers": 22,
+          "downbeatMarkers": 8,
+          "originalRms": 0.12496016174554825,
+          "gainApplied": 0.8551149143031709,
+          "file": "shots--irregular-late.wav",
+          "sha256": "df4d34fedd34d882fd4305a3793b66a58194062c599a2f1e1ec3294255541c5f"
+        },
+        {
+          "label": "end",
+          "startSeconds": 225,
+          "durationSeconds": 15.0,
+          "beatMarkers": 24,
+          "downbeatMarkers": 8,
+          "originalRms": 0.16995760798454285,
+          "gainApplied": 0.9467644401823108,
+          "file": "shots--end.wav",
+          "sha256": "0bc9ba74e9fbcb574f460c9e03c37cd030ec941815cce185ddd0bb3b74902b1f"
+        }
+      ]
+    }
+  ]
+}

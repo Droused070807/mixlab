@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "11.2C-trial2",
+  "status": "INELIGIBLE_UNDER_FROZEN_TEXTURE_RULE",
+  "protocolSha256": "523e3d107ca200d7f430adeb12177abaefb20e66bbe94eea87d30694a5d535d4",
+  "qualifiedOutgoingTextureBoundaries": 0,
+  "qualifiedIncomingEnergyRises": 2,
+  "recordingFingerprints": [
+    "4d0d58926ff544367cc3022ff428f0f309a41976ed6b60b29a8351d14f2e0eb5",
+    "e5ee4b0b12cc0b7e6bc791037731dacb8d82b4d0064ce9f89950025c74e61c6c"
+  ],
+  "humanTimingValidation": "NOT_REQUESTED_BECAUSE_NO_ELIGIBLE_CANDIDATE",
+  "rendered": false,
+  "reason": "No qualified outgoing TEXTURE_CHANGE boundary under unchanged research detector",
+  "claimOfGeneralization": false
+}

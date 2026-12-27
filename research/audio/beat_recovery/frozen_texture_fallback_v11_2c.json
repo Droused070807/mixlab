@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "11.2C-preanalysis",
+  "status": "FROZEN_BEFORE_TARGET_BEAT_AND_STRUCTURE_ANALYSIS",
+  "directedPair": {
+    "outgoing": "Dior",
+    "outgoingRecordingSha256": "d9ae2412f2b2ef35a4321c403132b9937b47b8ba3b651a6a8ff9dbd07222732f",
+    "incoming": "Get Ready Ready",
+    "incomingRecordingSha256": "49966d0d2fd860a6422970bb7a12ce2c2a4f2ad3265213b75e7799aa8e6328a2"
+  },
+  "sourceMethod": "heldout_fallback_candidates_v11_2b3.py and heldout_fallback_protocol_v11_2b3.json",
+  "selection": "Use unchanged Beat This! final0 grids and unchanged four-bar phrase novelty thresholds. Restrict outgoing exits to qualified TEXTURE_CHANGE boundaries and incoming arrivals to qualified ENERGY_RISE boundaries. Apply structure_ranking.py weights, proximity, strength cap, and 0.45 exit + 0.20 entry + 0.35 arrival score. Require every overlap bar to have four detected beats and incoming duration stretch within 0.92 to 1.08. Select top four-bar pair, then 8- and 16-bar variants at the same boundaries when valid. Select one next distinct qualified four-bar pair. Include the previous failed cue as baseline. If candidates are unavailable, record coverage failure without changing thresholds or types.",
+  "renderTechnique": "HP_CENTER_OVERLAP",
+  "gainPolicy": "FFmpeg two-pass linear loudnorm with independent final measurement targeting -16 LUFS and -1 dBTP ceiling",
+  "humanGate": "No transition renders until sampled beat and downbeat previews of both exact recordings pass human listening validation",
+  "evaluation": "Blind anonymous files; rate song fit and transition quality separately; reveal key only after ratings",
+  "restrictions": ["No BPM override", "No irregular-bar repair", "No production changes", "No tuning on this pair"]
+}

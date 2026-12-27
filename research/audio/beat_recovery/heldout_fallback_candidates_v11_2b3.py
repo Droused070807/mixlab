@@ -2,15 +2,23 @@
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 
 BASE=Path(__file__).resolve().parent
 ROOT=BASE.parents[2]
-protocol=BASE/'heldout_fallback_protocol_v11_2b3.json'
-structure=json.loads((BASE/'musical_structure_v11_2b.json').read_text())['tracks']
-outgoing=structure['club_cant_handle_me'];incoming=structure['on_the_floor']
+if len(sys.argv)==1:
+    protocol=BASE/'heldout_fallback_protocol_v11_2b3.json'
+    structure=json.loads((BASE/'musical_structure_v11_2b.json').read_text())['tracks']
+    outgoing_key,incoming_key,manifest_index,output_name='club_cant_handle_me','on_the_floor',1,'heldout_fallback_candidates_v11_2b3.json'
+else:
+    outgoing_key,incoming_key,structure_name,manifest_index,output_name,protocol_name=sys.argv[1:7]
+    manifest_index=int(manifest_index)
+    protocol=BASE/protocol_name
+    structure=json.loads((BASE/structure_name).read_text())['tracks']
+outgoing=structure[outgoing_key];incoming=structure[incoming_key]
 ba=np.asarray(outgoing['beats']);bb=np.asarray(incoming['beats'])
 da=np.asarray(outgoing['downbeats']);db=np.asarray(incoming['downbeats'])
 
@@ -67,9 +75,10 @@ for _,ex,ar in options[1:]:
     if ex['barIndex']==options[0][1]['barIndex'] and ar['barIndex']==options[0][2]['barIndex']:continue
     c=candidate(ex,ar,4)
     if c:c['id']='ALT4';selected.append(c);break
-baseline=json.loads((ROOT/'research/audio/benchmarks/requested_08/manifest_v4.json').read_text())[1]
-assert baseline['outgoing']=='Club Cant Handle Me' and baseline['incoming']=='On the Floor'
+baseline=json.loads((ROOT/'research/audio/benchmarks/requested_08/manifest_v4.json').read_text())[manifest_index]
 selected.insert(0,dict(id='BASELINE',status='PREVIOUS_FAILED_CUE',outgoingStart=baseline['cue']['startA'],incomingStart=baseline['cue']['startB'],overlapSeconds=baseline['cue']['duration'],incomingDurationStretchRatio=baseline['cue']['ratio'],technique='HP_CENTER_OVERLAP',previousRenderSha256=baseline['sha256'],outgoingDownbeatOffsetSeconds=float(min(abs(da-baseline['cue']['startA']))),incomingDownbeatOffsetSeconds=float(min(abs(db-baseline['cue']['startB'])))))
-result=dict(schemaVersion='11.2B.3',status='EXPLORATORY_PREPARED_NOT_RENDERED',fallbackProtocolSha256=hashlib.sha256(protocol.read_bytes()).hexdigest(),humanValidationSha256=hashlib.sha256((BASE/'heldout_pair_human_validation_v11_2b2.json').read_bytes()).hexdigest(),pair=dict(outgoingRecordingSha256=outgoing['recordingSha256'],incomingRecordingSha256=incoming['recordingSha256']),eligibleFourBarBoundaryPairs=len(options),candidates=selected,interpretationLimit='Post-structure fallback; cannot validate frozen primary rule')
-(BASE/'heldout_fallback_candidates_v11_2b3.json').write_text(json.dumps(result,indent=2)+'\n')
+result=dict(schemaVersion='11.2B.3' if len(sys.argv)==1 else '11.2C',status='PREPARED_NOT_RENDERED',fallbackProtocolSha256=hashlib.sha256(protocol.read_bytes()).hexdigest(),pair=dict(outgoingRecordingSha256=outgoing['recordingSha256'],incomingRecordingSha256=incoming['recordingSha256']),eligibleFourBarBoundaryPairs=len(options),candidates=selected,interpretationLimit='No listening result yet; report eligibility denominator and human gate separately')
+if len(sys.argv)==1:
+    result['humanValidationSha256']=hashlib.sha256((BASE/'heldout_pair_human_validation_v11_2b2.json').read_bytes()).hexdigest()
+(BASE/output_name).write_text(json.dumps(result,indent=2)+'\n')
 for x in selected:print(x['id'],x['outgoingStart'],x['incomingStart'],x.get('bars'),x.get('structureScore'),x.get('predictedAffineBeatError'))

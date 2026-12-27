@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "11.2C",
+  "status": "INELIGIBLE_UNDER_FROZEN_FALLBACK",
+  "protocolSha256": "296d13f7f4f535f0728b15b7bccaa6bdc12e7627197c59642d20fb78da249e0f",
+  "qualifiedOutgoingTextureBoundaries": 0,
+  "qualifiedIncomingEnergyRises": 1,
+  "tempoChecks": [
+    {
+      "bars": 4,
+      "outgoingDurationRangeSeconds": [
+        7.47999999999999,
+        7.539999999999999
+      ],
+      "incomingDurationRangeSeconds": [
+        9.719999999999999,
+        9.82
+      ],
+      "nearestRatioToUnity": 0.7757201646090535,
+      "withinExistingEightPercentLimit": false
+    },
+    {
+      "bars": 8,
+      "outgoingDurationRangeSeconds": [
+        14.97999999999999,
+        15.020000000000003
+      ],
+      "incomingDurationRangeSeconds": [
+        19.45999999999998,
+        19.54
+      ],
+      "nearestRatioToUnity": 0.7718396711202477,
+      "withinExistingEightPercentLimit": false
+    },
+    {
+      "bars": 16,
+      "outgoingDurationRangeSeconds": [
+        29.97999999999999,
+        30.019999999999996
+      ],
+      "incomingDurationRangeSeconds": [
+        38.93999999999998,
+        38.96000000000001
+      ],
+      "nearestRatioToUnity": 0.7709296353364152,
+      "withinExistingEightPercentLimit": false
+    }
+  ],
+  "humanTimingValidation": "PENDING",
+  "rendered": false,
+  "failureReasons": [
+    "No qualified outgoing TEXTURE_CHANGE boundary",
+    "No valid four-beat overlap within 0.92 to 1.08 duration stretch ratio"
+  ],
+  "claimOfGeneralization": false
+}

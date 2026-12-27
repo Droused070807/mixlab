@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "11.2C",
+  "status": "PREPARED_NOT_RENDERED",
+  "fallbackProtocolSha256": "02d995dbbab1be2030e9baf1389da4fd40dd0a79549453e35e5b60760b86e089",
+  "pair": {
+    "outgoingRecordingSha256": "43bf8ea28b19b18d0fe7421618acdb204c5c09487d3634b50c577c3825448ae7",
+    "incomingRecordingSha256": "4265ec6b3b4c249a7f223c1c91dc9d7a9962e83b0fb747b7f0b26358597a951c"
+  },
+  "eligibleFourBarBoundaryPairs": 3,
+  "candidates": [
+    {
+      "id": "BASELINE",
+      "status": "PREVIOUS_FAILED_CUE",
+      "outgoingStart": 189.35076923076923,
+      "incomingStart": 122.49375,
+      "overlapSeconds": 7.384615384615385,
+      "incomingDurationStretchRatio": 0.9846153846153847,
+      "technique": "HP_CENTER_OVERLAP",
+      "previousRenderSha256": "672cc7865cc524a09089ad4b4dbeb302b04fc1ca35c5e91954e890bd64b8418e",
+      "outgoingDownbeatOffsetSeconds": 0.030769230769237765,
+      "incomingDownbeatOffsetSeconds": 0.8862499999999898
+    },
+    {
+      "status": "EXPLORATORY_UNRENDERED",
+      "bars": 4,
+      "outgoingStart": 22.24,
+      "outgoingEnd": 29.64,
+      "incomingStart": 145.88,
+      "incomingArrival": 153.38,
+      "overlapSeconds": 7.400000000000002,
+      "incomingDurationStretchRatio": 0.9866666666666669,
+      "outgoingLocalBpm": 129.68299711815558,
+      "incomingLocalBpm": 127.84090909090924,
+      "predictedAffineBeatError": {
+        "maxAbsoluteMs": 18.666666666675464,
+        "medianAbsoluteMs": 5.599999999999834
+      },
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 29.64,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 0.673368265545505
+      },
+      "entryBoundary": null,
+      "arrivalBoundary": {
+        "seconds": 153.38,
+        "type": "ENERGY_RISE",
+        "novelty": 1.3058374385830942
+      },
+      "structureScore": 31.942626760068464,
+      "vocalCollisionRisk": "UNKNOWN",
+      "id": "F4"
+    },
+    {
+      "status": "EXPLORATORY_UNRENDERED",
+      "bars": 8,
+      "outgoingStart": 14.86,
+      "outgoingEnd": 29.64,
+      "incomingStart": 138.38,
+      "incomingArrival": 153.38,
+      "overlapSeconds": 14.780000000000001,
+      "incomingDurationStretchRatio": 0.9853333333333334,
+      "outgoingLocalBpm": 129.88826815642457,
+      "incomingLocalBpm": 127.92297111416788,
+      "predictedAffineBeatError": {
+        "maxAbsoluteMs": 21.066666666666418,
+        "medianAbsoluteMs": 7.159999999999968
+      },
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 29.64,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 0.673368265545505
+      },
+      "entryBoundary": {
+        "seconds": 136.5,
+        "type": "ENERGY_FALL"
+      },
+      "arrivalBoundary": {
+        "seconds": 153.38,
+        "type": "ENERGY_RISE",
+        "novelty": 1.3058374385830942
+      },
+      "structureScore": 33.40273895552496,
+      "vocalCollisionRisk": "UNKNOWN",
+      "id": "F8"
+    },
+    {
+      "status": "EXPLORATORY_UNRENDERED",
+      "bars": 16,
+      "outgoingStart": 0.1,
+      "outgoingEnd": 29.64,
+      "incomingStart": 123.38,
+      "incomingArrival": 153.38,
+      "overlapSeconds": 29.54,
+      "incomingDurationStretchRatio": 0.9846666666666667,
+      "outgoingLocalBpm": 129.98624484181568,
+      "incomingLocalBpm": 127.96208530805691,
+      "predictedAffineBeatError": {
+        "maxAbsoluteMs": 33.52000000001016,
+        "medianAbsoluteMs": 9.560000000005534
+      },
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 29.64,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 0.673368265545505
+      },
+      "entryBoundary": null,
+      "arrivalBoundary": {
+        "seconds": 153.38,
+        "type": "ENERGY_RISE",
+        "novelty": 1.3058374385830942
+      },
+      "structureScore": 31.942626760068464,
+      "vocalCollisionRisk": "UNKNOWN",
+      "id": "F16"
+    },
+    {
+      "status": "EXPLORATORY_UNRENDERED",
+      "bars": 4,
+      "outgoingStart": 22.24,
+      "outgoingEnd": 29.64,
+      "incomingStart": 108.38,
+      "incomingArrival": 115.88,
+      "overlapSeconds": 7.400000000000002,
+      "incomingDurationStretchRatio": 0.9866666666666669,
+      "outgoingLocalBpm": 129.68299711815558,
+      "incomingLocalBpm": 127.84090909090898,
+      "predictedAffineBeatError": {
+        "maxAbsoluteMs": 26.133333333323215,
+        "medianAbsoluteMs": 5.600000000006845
+      },
+      "allIndividualBarsValid": true,
+      "exitBoundary": {
+        "seconds": 29.64,
+        "type": "TEXTURE_CHANGE",
+        "novelty": 0.673368265545505
+      },
+      "entryBoundary": {
+        "seconds": 106.5,
+        "type": "ENERGY_FALL"
+      },
+      "arrivalBoundary": {
+        "seconds": 115.88,
+        "type": "ENERGY_RISE",
+        "novelty": 0.8354268923008795
+      },
+      "structureScore": 25.672916400595792,
+      "vocalCollisionRisk": "UNKNOWN",
+      "id": "ALT4"
+    }
+  ],
+  "interpretationLimit": "No listening result yet; report eligibility denominator and human gate separately"
+}

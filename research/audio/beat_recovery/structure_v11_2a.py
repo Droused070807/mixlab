@@ -14,7 +14,7 @@ OUT = {}
 settings = [("where_you_are", "where_you_are_v11_1b2.json"), ("beauty_and_a_beat", "beauty_and_a_beat_v11_2a.json")]
 output_name = 'musical_structure_v11_2a.json'
 if len(sys.argv) == 4:
-    settings = [("club_cant_handle_me", sys.argv[1]), ("on_the_floor", sys.argv[2])]
+    settings = [(name.split('_v11_')[0], name) for name in sys.argv[1:3]]
     output_name = sys.argv[3]
 for key, name in settings:
     a = json.loads((BASE / name).read_text())

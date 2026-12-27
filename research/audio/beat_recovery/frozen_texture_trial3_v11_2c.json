@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "11.2C-trial3-preanalysis",
+  "status": "FROZEN_BEFORE_TARGET_ANALYSIS",
+  "directedPair": {
+    "outgoing": "Sexy and I Know It",
+    "outgoingRecordingSha256": "43bf8ea28b19b18d0fe7421618acdb204c5c09487d3634b50c577c3825448ae7",
+    "incoming": "Shots",
+    "incomingRecordingSha256": "4265ec6b3b4c249a7f223c1c91dc9d7a9962e83b0fb747b7f0b26358597a951c"
+  },
+  "method": "Exactly frozen_texture_fallback_v11_2c.json and the V11.2B.3 texture-change fallback candidate formula; no threshold, type, duration or tempo-limit changes.",
+  "priorTrialOutcomes": [
+    "Dior to Get Ready Ready: ineligible due to no outgoing TEXTURE_CHANGE and tempo gap",
+    "Its That Time FISHER Remix to Memories: ineligible due to no outgoing TEXTURE_CHANGE"
+  ],
+  "denominatorPolicy": "Both previous ineligible pairs remain in the test count; do not report only eligible-pair listening scores as generalization.",
+  "renderGate": "Both exact recordings must pass sampled beat/downbeat human listening validation before transition rendering."
+}
