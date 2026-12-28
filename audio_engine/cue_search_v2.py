@@ -23,10 +23,10 @@ def windows(track, bars):
         out.append((float(grid[0]),float(span),drift,energy))
     return out
 
-def search(a,b,limit=12):
+def search(a,b,limit=12,bars_options=(4,8,16,32)):
     if a["audioId"]==b["audioId"]: raise ValueError("Distinct recordings required")
     candidates=[]
-    for bars in (4,8,16,32):
+    for bars in bars_options:
         wa,wb=windows(a,bars),windows(b,bars)
         if not wa or not wb: continue
         starts=np.array([w[0] for w in wb])
@@ -55,5 +55,5 @@ def main():
     p.add_argument("a",type=Path);p.add_argument("b",type=Path)
     args=p.parse_args()
     a=json.loads(args.a.read_text());b=json.loads(args.b.read_text())
-    print(json.dumps(dict(status="experimental",phraseVerified=False,vocalCollision="not_measured",listenerValidated=False,candidates=search(a,b)),indent=2,allow_nan=False))
+    print(json.dumps(dict(status="experimental",phraseVerified=False,vocalCollision="not_measured",listenerValidated=False,windowCounts={str(n): {"a":len(windows(a,n)), "b":len(windows(b,n))} for n in (4,8,16,32)}, candidatesByBars={str(n):search(a,b,limit=3,bars_options=(n,)) for n in (4,8,16,32)}, candidates=search(a,b)),indent=2,allow_nan=False))
 if __name__=="__main__": main()
