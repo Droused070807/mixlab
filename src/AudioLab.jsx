@@ -509,6 +509,7 @@ export default function AudioLab({initialAudioId='',initialTransition=null}){
         {jobsError&&<p role="alert" className="text-xs text-red-300">{jobsError}</p>}
         <p className="text-xs text-muted">New files are discovered automatically while the worker runs. Refresh the library to load completed analyses.</p>
       </section>}
+      {import.meta.env.DEV&&<section className="panel space-y-2"><h2 className="font-semibold">Listening Lab · experimental</h2><p className="text-sm text-muted">Start a local benchmark listening session, then compare anonymous transitions. Ratings do not change production recommendations.</p><a className="btn inline-block" href="http://127.0.0.1:8878/" target="_blank" rel="noreferrer">Open Listening Lab</a></section>}
       {loading&&<p className="text-muted">Loading local library…</p>}
       {error&&<p className="text-red-400">{error}</p>}
 
