@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "single listener-approved experimental reference; not independent validation",
+  "outgoingAudioId": "0b918efe7a26a90e776037f2dff14812233ade5678098a98bd65fc409f4c9000",
+  "incomingAudioId": "d6699a7aa395044ebd6c6c3647f3cbe7ed3059b61b126e533819267b607efe62",
+  "cue": {
+    "startA": 78.96,
+    "startB": 1.26,
+    "duration": 29.57,
+    "ratio": 0.9852216748768474,
+    "bars": 16
+  },
+  "automation": {
+    "outgoing": [
+      [
+        0,
+        1
+      ],
+      [
+        0.75,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "incomingRampSeconds": 0.03,
+    "eq": "none",
+    "peakCeiling": 0.96
+  },
+  "baseline": {
+    "startA": 209.19,
+    "startB": 0.86,
+    "duration": 7.41,
+    "feedback": "All four techniques failed overall; poor timing and vocal clashes."
+  },
+  "referenceFeedback": "that sounds perfect",
+  "cueProvenance": "Exploratory spectral matching; outgoing repeated sections ambiguous. Rendered approximation approved by listener, not verified original Spotify cue.",
+  "productionPromotion": false
+}
