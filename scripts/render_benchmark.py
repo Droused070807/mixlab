@@ -1,6 +1,5 @@
 """Local-only paired rendering. No automatic promotion or audio downloads."""
 import argparse
-import hashlib
 import json
 import math
 import random
@@ -67,7 +66,9 @@ def run(manifest, output):
                 if prepare(row["a"],row["b"])[1]["planId"] != cue["planId"]:
                     raise ValueError("Plan changed during render")
                 arm.update(status="rendered",metrics=metrics(path),clip=filename,sha256=digest(path),
-                           technique=cue["suggested"])
+                           technique=cue["suggested"],
+                           measurementAvailability={"renderedBeatAlignment":"not_measured",
+                               "vocalCollision":"not_measured", "bassCollision":"not_measured"})
                 trial["clips"].append(filename)
             except Exception as exc:
                 path.unlink(missing_ok=True)
@@ -78,11 +79,15 @@ def run(manifest, output):
         if len(trial["clips"]) == 2:
             trials.append(trial)
         else:
+            for arm in result["arms"].values():
+                if arm.get("clip"):
+                    (output / arm["clip"]).unlink(missing_ok=True)
+                    arm["artifactRetained"] = False
             trial["clips"].clear()
     for name,data in [("private-results.json",{"rows":results,"scope":"rendered_pcm_metrics",
                          "listenerValidated":False,"rendererRevision":job_worker.RENDER_REVISION}),
-                      ("blind-trials.json",{"trials":trials,"ratingScale":"1-5",
-                         "dimensions":["continuity","timing","vocal_clash","overall"]})]:
+                      ("blind-trials.json",{"trials":trials,"choices":["A","B","tie","neither"],
+                         "dimension":"overall_preference"})]:
         (output/name).write_text(json.dumps(data,indent=2,allow_nan=False))
     print(f"{len(trials)} complete blind pairs out of {len(results)} attempted")
 
