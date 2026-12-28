@@ -1,0 +1,68 @@
+{
+  "status": "exploratory_single_pair",
+  "reference": "reference_mix_001",
+  "ratingsScale": [
+    0,
+    10
+  ],
+  "v3": {
+    "conditions": [
+      "4 bars",
+      "8 bars",
+      "16 bars",
+      "32 bars"
+    ],
+    "scores": [
+      5,
+      7,
+      8,
+      9
+    ],
+    "notes": {
+      "32 bars": "end is kinda mid but the mixture was good in the beginning to end ish"
+    }
+  },
+  "v4": {
+    "conditions": [
+      "01_linear",
+      "02_smooth",
+      "03_fast_fade",
+      "04_slow_fade",
+      "05_early_exit",
+      "06_late_exit"
+    ],
+    "scores": [
+      5,
+      5,
+      6,
+      4,
+      7,
+      9
+    ]
+  },
+  "v5": {
+    "conditions": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06"
+    ],
+    "scores": [
+      7,
+      5,
+      6,
+      7,
+      7,
+      7
+    ]
+  },
+  "limitations": [
+    "One listener, one ordered recording pair; repeated nonblind ratings are not independent.",
+    "V4 and V5 are separate sessions; score changes are not causal estimates.",
+    "No V5 improvement demonstrated over its own control.",
+    "Do not use these scores as general preference weights or production promotion evidence."
+  ],
+  "decision": "Test structural cue choice next; keep previous automation as a comparison, not a universal default."
+}
