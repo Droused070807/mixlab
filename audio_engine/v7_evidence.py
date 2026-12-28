@@ -30,6 +30,8 @@ SR = 44100
 STEP = .1
 STEMS = ("drums", "bass", "other", "vocals")
 SCHEMA = "v7.1"
+SHARED = ("numpy", "scipy", "soundfile", "ffmpeg", "library", "analysis", "state")
+NEEDS = dict(cpu=(*SHARED, "rubberband"), gpu=(*SHARED, "torch", "beat_this", "demucs", "cuda"))
 
 
 def state_root():
@@ -287,7 +289,7 @@ def status():
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
-    sub.add_parser("doctor")
+    sub.add_parser("doctor").add_argument("--need", choices=sorted(NEEDS), help="Fail if this role lacks something")
     sub.add_parser("status")
     run = sub.add_parser("run")
     run.add_argument("--device", default="cuda", help="cuda, or an explicit cpu; never falls back silently")
@@ -296,9 +298,16 @@ def main():
     run.add_argument("--watch", action="store_true")
     run.add_argument("--interval", type=int, default=60)
     args = p.parse_args()
-    if args.command != "run":
-        print(json.dumps(doctor() if args.command == "doctor" else status(), indent=2))
+    if args.command == "status":
+        print(json.dumps(status(), indent=2))
         return 0
+    if args.command == "doctor":
+        checks = doctor()
+        print(json.dumps(checks, indent=2))
+        missing = [name for name in NEEDS.get(args.need, ()) if "MISSING" in str(checks[name])]
+        if args.need:
+            print("NOT READY, missing: "+", ".join(missing) if missing else "READY for "+args.need+" steps", flush=True)
+        return int(bool(missing))
     if not input_root().is_dir():
         p.error("Configured library does not exist: "+str(input_root()))
     if args.interval < 5:

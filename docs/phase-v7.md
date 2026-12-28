@@ -21,8 +21,9 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 The page opens on port 8880, so the Listening Lab on 8879 is untouched. The
 base spectral analysis still comes from the existing worker; recordings it has
-not reached are listed under `awaitingBaseAnalysis`. `mixlab-ai` must mount
-`/media/music` and `/state`, which `doctor` checks.
+not reached are listed under `awaitingBaseAnalysis`. GPU steps run in `mixlab-ai-v7`, made once from the
+existing `mixlab-ai` container so it can share the worker's `/state`; pass
+`-Rebuild` after changing `mixlab-ai`.
 
 ## What each part does
 

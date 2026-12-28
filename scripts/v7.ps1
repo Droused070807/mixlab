@@ -8,8 +8,10 @@ Runs V7 on Windows against the existing MixLab containers.
   .\scripts\v7.ps1 results SESSION
   .\scripts\v7.ps1 learn SESSION [SESSION ...]
 
-GPU steps run inside mixlab-ai. CPU steps run in short-lived containers that
-borrow the worker's volumes. Running containers are never stopped or replaced.
+Every step runs in a short-lived container that borrows the worker's volumes, so
+all stages see the same /state. GPU steps use mixlab-ai-v7, an image made once
+from mixlab-ai (installed models included) plus SciPy. Making it pauses mixlab-ai
+briefly and changes nothing in it. Use -Rebuild after changing mixlab-ai.
 #>
 param(
   [Parameter(Mandatory, Position=0)][ValidateSet('doctor','analyze','benchmark','listen','results','learn')][string]$Command,
@@ -17,7 +19,7 @@ param(
   [int]$Pairs = 30, [int]$Trials = 12, [int]$Port = 8880,
   [ValidateSet('development','validation','cross')][string]$Split = 'development',
   [ValidateSet('v3','v6','v7')][string[]]$Arms = @('v3','v6'),
-  [string]$Worker = 'mixlab-worker-1', [string]$Ai = 'mixlab-ai', [string]$AiPython = 'python'
+  [string]$Worker = 'mixlab-worker-1', [string]$Ai = 'mixlab-ai', [switch]$Rebuild
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -31,16 +33,19 @@ function Cpu {
   docker run --rm -u 0 --volumes-from $Worker -v "${repo}:/code:ro" -w /code @paths --entrypoint /opt/audio/bin/python $image -m @args; Check
 }
 function Gpu {
-  # Copy current code instead of assuming how mixlab-ai was mounted or built.
-  docker exec -u 0 $Ai mkdir -p /opt/mixlab-v7; Check
-  docker cp "$repo\audio_engine" "${Ai}:/opt/mixlab-v7/"; Check
-  docker cp "$repo\scripts" "${Ai}:/opt/mixlab-v7/"; Check
-  docker exec -u 0 -w /opt/mixlab-v7 @paths $Ai $AiPython -m @args; Check
+  if ($Rebuild -or -not (docker images -q 'mixlab-ai-v7:latest')) {
+    Write-Host "Preparing the mixlab-ai-v7 image from $Ai (first run only)"
+    docker commit $Ai mixlab-ai-v7:base; Check
+    docker build -t mixlab-ai-v7:latest --build-arg BASE=mixlab-ai-v7:base -f "$repo/docker/v7-ai.Dockerfile" "$repo/docker"; Check
+    $script:Rebuild = $false
+  }
+  # The AI container's own volumes may hold model caches; the worker's come last so its /state wins.
+  docker run --rm --gpus all -u 0 --volumes-from $Ai --volumes-from $Worker -v "${repo}:/code:ro" -w /code @paths --entrypoint python mixlab-ai-v7:latest -m @args; Check
 }
 
 switch ($Command) {
-  'doctor'    { Write-Host "CPU ($Worker image)"; Cpu audio_engine.v7_evidence doctor
-                Write-Host "GPU ($Ai)"; Gpu audio_engine.v7_evidence doctor }
+  'doctor'    { Write-Host "CPU ($Worker image)"; Cpu audio_engine.v7_evidence doctor --need cpu
+                Write-Host "GPU ($Ai)"; Gpu audio_engine.v7_evidence doctor --need gpu }
   'analyze'   { Gpu audio_engine.v7_evidence run }
   'benchmark' { Name $Run 'run'
                 docker run --rm -u 0 --volumes-from $Worker --entrypoint test $image -f "/state/v7/runs/$Run/plan.json"
