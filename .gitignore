@@ -7,3 +7,9 @@ dist/
 # Local backups and logs
 *.bak
 logs/
+
+# Local Python environments and caches
+.venv/
+.venv-audio/
+__pycache__/
+*.py[cod]

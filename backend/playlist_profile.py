@@ -1,5 +1,5 @@
 from collections import Counter
-import duckdb
+from backend.database import catalog_connection
 
 from backend.personal_taste import (
     build_profile,
@@ -39,9 +39,7 @@ def create_playlist_profile(tracks, db_path):
     metadata = {}
 
     if ids:
-        db = duckdb.connect(str(db_path), read_only=True)
-
-        try:
+        with catalog_connection(db_path, "Style catalog") as db:
             rows = db.execute(
                 "SELECT track_id, " +
                 ", ".join(features) +
@@ -54,8 +52,6 @@ def create_playlist_profile(tracks, db_path):
                 row[0]: dict(zip(features, row[1:]))
                 for row in rows
             }
-        finally:
-            db.close()
 
     audio = []
     exact_matches = 0

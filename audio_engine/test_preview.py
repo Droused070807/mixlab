@@ -51,3 +51,23 @@ class PreviewTests(unittest.TestCase):
                 results.append(audio)
             for i in range(3):
                 self.assertFalse(np.array_equal(results[i], results[i-1]))
+
+    def test_equal_tempo_all_serving_techniques(self):
+        """Exercise the real renderer without requiring a tempo stretch."""
+        import numpy as np
+        import soundfile as sf
+        cue = plan(track("a"), track("b"))
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder) / name for name in ("a.wav", "b.wav")]
+            for path, hz in zip(paths, (90, 330)):
+                sf.write(path, .2*np.sin(2*np.pi*hz*np.arange(26*44100)/44100), 44100)
+            output = Path(folder) / "preview.wav"
+            for technique in ("SMOOTH", "BASS_SWAP", "CUT", "HP_CENTER_OVERLAP"):
+                with self.subTest(technique=technique):
+                    render(paths, cue, technique, output)
+                    audio, rate = sf.read(output)
+                    self.assertEqual(rate, 44100)
+                    self.assertEqual(audio.shape, (18*44100, 2))
+                    self.assertTrue(np.isfinite(audio).all())
+                    self.assertLessEqual(np.max(np.abs(audio)), .961)
+                    self.assertGreater(np.mean(np.abs(audio)), .01)

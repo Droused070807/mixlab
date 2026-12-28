@@ -1,6 +1,5 @@
 from pathlib import Path
-from contextlib import contextmanager
-import duckdb
+from backend.database import catalog_connection
 from collections import Counter
 from backend.recording_quality import (
     normalize, base_title, artist_set,
@@ -39,18 +38,20 @@ MINOR = [
     "11A","6A","1A","8A","3A","10A"
 ]
 
-@contextmanager
 def connection():
-    db = duckdb.connect(str(DB), read_only=True)
-    try:
-        yield db
-    finally:
-        db.close()
+    return catalog_connection(DB)
+
 
 def camelot(key, mode):
+    # -1 is a common unknown-key sentinel, not the last Camelot entry.
+    if key not in range(12) or mode not in (0, 1):
+        return ""
     return (MAJOR if mode == 1 else MINOR)[int(key)]
 
+
 def harmonic(a, b):
+    if a not in MAJOR + MINOR or b not in MAJOR + MINOR:
+        return 0.0
     x, y = int(a[:-1]), int(b[:-1])
     if a == b:
         return 1.0
@@ -96,6 +97,8 @@ class VerifiedMetadataRequest(BaseModel):
 @app.get("/api/health")
 def health():
     with connection() as db:
+        # A count alone can pass against a database with an incompatible schema.
+        db.execute(f"SELECT {COLS} FROM tracks LIMIT 0")
         count = db.execute(
             "SELECT COUNT(*) FROM tracks"
         ).fetchone()[0]
@@ -441,19 +444,14 @@ def _recommend(
     personal_profile=None,
     personal_strength=0.0
 ):
-    import duckdb
-
     style_enabled = style != "legacy"
-
-    if style_enabled and not STYLE_DB.exists():
-        raise HTTPException(503, "Style catalog unavailable")
 
     columns = COLS
     if style_enabled:
         columns += ", " + ", ".join(STYLE_COLS)
 
     with (
-        duckdb.connect(str(STYLE_DB), read_only=True)
+        catalog_connection(STYLE_DB, "Style catalog")
         if style_enabled else connection()
     ) as db:
         if id.startswith("verified:"):
@@ -482,6 +480,10 @@ def _recommend(
         if style_enabled and seed is not None:
             source_features.update(zip(STYLE_COLS, seed[-6:]))
         bpm = source["bpm"]
+        if not source["key"]:
+            raise HTTPException(422, "Seed has no valid musical key")
+        if bpm is None or not 0 < bpm <= 300:
+            raise HTTPException(422, "Seed has no valid BPM")
 
         compatible_keys = [
             (key, mode)

@@ -1,0 +1,49 @@
+name: MixLab checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock.txt
+      - run: python -m pip install -r backend/requirements.lock.txt
+      - run: python -m pip check
+      - run: python scripts/check_environment.py backend
+      - run: python -m unittest discover -s tests -v
+  audio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: audio_engine/requirements.lock.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg rubberband-cli
+      - run: python -m pip install -r audio_engine/requirements.lock.txt
+      - run: python -m pip check
+      - run: python scripts/check_environment.py audio
+      - run: python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview -v

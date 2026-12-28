@@ -36,10 +36,28 @@ Audio Lab runs in Vite development mode. Use Python 3.12, FFmpeg and the Rubber 
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install fastapi uvicorn duckdb
+.venv/bin/python -m pip install -r backend/requirements.lock.txt
 python3.12 -m venv .venv-audio
 .venv-audio/bin/python -m pip install -r audio_engine/requirements.lock.txt
 mkdir -p research/audio/input
+```
+
+Check your environments before serving:
+
+```sh
+.venv/bin/python scripts/check_environment.py backend
+.venv-audio/bin/python scripts/check_environment.py audio
+```
+
+The audio check requires the standalone Rubber Band CLI (for example, `rubberband-cli` on Debian/Ubuntu), not just the FFmpeg rubberband filter. The catalog is read-only; provision both `research/data/mixlab.duckdb` and `research/data/mixlab_v87.duckdb` separately. Missing or incompatible catalog data returns HTTP 503 rather than fabricated metadata.
+
+Run deterministic checks without real recordings or catalog files:
+
+```sh
+npm test
+npm run build
+.venv/bin/python -m unittest discover -s tests -v
+.venv-audio/bin/python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview -v
 ```
 
 Place two or more local MP3, WAV, FLAC or M4A files in `research/audio/input`. Run analysis again whenever you add recordings. Studio's file picker does not populate this library.
