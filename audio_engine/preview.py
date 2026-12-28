@@ -61,7 +61,7 @@ def plan(a, b, research=RESEARCH):
                 ratio=ratio, suggested="SMOOTH", approved=False)
 
 
-def render(paths, cue, technique, output):
+def render(paths, cue, technique, output, diagnostics=False):
     import numpy as np
     import soundfile as sf
     from .preview_dsp import blend, sample, stretch, SR
@@ -81,7 +81,14 @@ def render(paths, cue, technique, output):
     offset, n = sample(lead), sample(duration)
     if len(a) < offset+n or len(b) < n:
         raise ValueError("Recording ends before transition finishes")
-    mix = blend(a[offset:offset+n], b[:n], technique)
+    if diagnostics:
+        from .overlap_metrics import bass_overlap
+        mix, left, right = blend(a[offset:offset+n], b[:n], technique, return_contributions=True)
+        report = {"bassOverlap": bass_overlap(left, right, SR),
+                  "vocalCollision": {"status": "unavailable", "reason": "Aligned processed vocal stems required"},
+                  "renderedBeatAlignment": {"status": "not_measured"}}
+    else:
+        mix = blend(a[offset:offset+n], b[:n], technique)
     audio = np.concatenate([a[:offset], mix, b[n:]])
     if not np.isfinite(audio).all():
         raise ValueError("Non-finite audio")
@@ -90,7 +97,9 @@ def render(paths, cue, technique, output):
     audio[-len(ramp):] *= ramp[::-1]
     audio /= max(1, np.max(np.abs(audio)) / .96)
     sf.write(output, audio, SR, subtype="PCM_16")
+    if diagnostics:
+        print(json.dumps(report, allow_nan=False))
 
 
 if __name__ == "__main__":
-    render(sys.argv[1:3], json.loads(sys.argv[3]), sys.argv[4], sys.argv[5])
+    render(sys.argv[1:3], json.loads(sys.argv[3]), sys.argv[4], sys.argv[5], diagnostics="--diagnostics" in sys.argv[6:])
