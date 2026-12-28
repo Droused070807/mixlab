@@ -1,4 +1,5 @@
 import {jobHealth,scanLibrary} from './services/audioJobs.js';
+import AdvancedPreview from './AdvancedPreview.jsx';
 import PairPicker from './PairPicker.jsx';
 import TransitionPreview from './TransitionPreview.jsx';
 import {useEffect,useRef,useState} from 'react';
@@ -525,6 +526,7 @@ export default function AudioLab({initialAudioId='',initialTransition=null}){
           </div>:tracks.length >= 2 && a ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
             <p className="text-muted">{tracks.length>=2?"Choose a starting recording to unlock previews.":"Analyze two local recordings to unlock previews."}</p>}
           {a && b && <TransitionPreview key={a+b+(handoff?.cue.planId||'')} a={a} b={b} expectedPlanId={handoff?.cue.planId} onValidated={handoff?setVerifiedCue:undefined}/>}
+          {a&&b&&<AdvancedPreview key={a+b} a={a} b={b}/>}
           <div className="grid gap-5 xl:grid-cols-2">
             <Deck
               label="A"

@@ -35,10 +35,10 @@ export async function awaitJob(initial,{get,wait=delay,signal,onStatus=()=>{},ma
   }
 }
 
-export async function renderJob({a,b,technique,planId,retry},signal,onStatus){
+export async function renderJob({a,b,technique,planId,retry,mode="baseline"},signal,onStatus){
   const initial=await request('/render',signal,{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({a,b,technique,planId,retry})
+    body:JSON.stringify({a,b,technique,planId,retry,mode})
   });
   const job=await awaitJob(initial,{get:(id,s)=>request('/'+id,s),signal,onStatus});
   const response=await fetch(BASE+'/'+job.id+'/wav',{signal});

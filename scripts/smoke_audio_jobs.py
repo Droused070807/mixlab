@@ -1,5 +1,6 @@
 """Real background worker smoke test with generated non-musical click signals."""
 import math
+import json
 import os
 from pathlib import Path
 import struct
@@ -9,6 +10,7 @@ import wave
 from fastapi.testclient import TestClient
 from backend import audio_api, job_worker, main
 from backend.jobs import JobStore
+from audio_engine.advanced import file_hash
 
 
 def generate(path, gain):
@@ -60,6 +62,29 @@ def main_smoke():
             assert cached["id"]==job_id and cached["status"]=="succeeded"
             print("SMOKE PASSED: two real analyses, one queued render, WAV retrieval, cache hit",
                   len(wav.content),"bytes")
+            # Test the challenger with the known generated pulse timing, NOT model inference.
+            advanced=root/"advanced";advanced.mkdir()
+            os.environ.update(MIXLAB_ADVANCED_ENABLED="1",MIXLAB_ADVANCED_ANALYSIS=str(advanced))
+            for track in tracks:
+                aid=track["audioId"]
+                base=audio_api.ANALYSIS/(aid+".json")
+                duration=track["duration"]
+                beats=[i*.5 for i in range(int(duration*2)+1)]
+                row={"version":"1.0","audioId":aid,"analysisHash":file_hash(base),
+                     "duration":duration,"provider":{"model":"synthetic-known-grid","revision":"fixture"},
+                     "beats":beats,"downbeats":beats[::4],"boundaries":[],"cues":[]}
+                (advanced/(aid+".json")).write_text(json.dumps(row))
+            comparison=client.get(f"/api/audio/advanced/{a}/{b}").json()
+            assert comparison["status"]=="experimental_candidate",comparison
+            challenger=comparison["candidate"]
+            exp=client.post("/api/audio/jobs/render",json={
+                "a":a,"b":b,"technique":challenger["suggested"],
+                "planId":challenger["planId"],"mode":"experimental"})
+            assert exp.status_code==202,exp.text
+            jid=exp.json()["id"];assert job_worker.run_one(JobStore())
+            assert client.get("/api/audio/jobs/"+jid).json()["status"]=="succeeded"
+            assert client.get("/api/audio/jobs/"+jid+"/wav").content[:4]==b"RIFF"
+            print("SMOKE PASSED: experimental known-grid challenger render (no AI model run)")
 
 
 if __name__=="__main__":

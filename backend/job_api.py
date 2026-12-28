@@ -16,6 +16,7 @@ class RenderRequest(BaseModel):
     technique: Literal["SMOOTH", "BASS_SWAP", "CUT", "HP_CENTER_OVERLAP"]
     planId: str = Field(pattern=r"^[a-f0-9]{64}$")
     retry: bool = False
+    mode: Literal["baseline","experimental"] = "baseline"
 
 
 def get_job(store, job_id):
@@ -38,7 +39,8 @@ def scan(retryFailed: bool = False):
 
 @router.post("/render", status_code=202)
 def enqueue_render(body: RenderRequest):
-    payload = {**body.model_dump(exclude={"retry"}), "revision": RENDER_REVISION}
+    payload = {**body.model_dump(exclude={"retry","mode"}), "revision": RENDER_REVISION}
+    if body.mode=="experimental":payload["mode"]="experimental"
     current_cue(payload)
     store = JobStore()
     previous = store.get(digest(["render", payload]))

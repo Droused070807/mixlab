@@ -16,3 +16,5 @@ __pycache__/
 
 # Local persistent jobs and rendered previews
 .mixlab-jobs/
+# Local experimental artifacts
+research/audio/advanced/

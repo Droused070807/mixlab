@@ -264,3 +264,80 @@ checked-in overlap benchmark metadata remains available.
 
 See [upstream evaluation shortlist](docs/upstream-evaluation.md) for the
 next phase's candidate model integrations and license checks.
+
+### Phase 1F — opt-in experimental audio intelligence
+
+The default recommender, legacy cues, listener approvals and production stereo
+recipes are unchanged. The challenger is disabled unless
+`MIXLAB_ADVANCED_ENABLED=1` is set for **both** the API and preview worker.
+It reads exact-recording, analysis-hash-bound artifacts from
+`MIXLAB_ADVANCED_ANALYSIS` (default: sibling `advanced` directory of the base
+analysis folder). The same authorized local library is used; no streaming audio
+is downloaded.
+
+**Reuse existing research outputs** (they only work for byte-identical source
+recordings already present in the configured library):
+
+```sh
+.venv-audio/bin/python -m audio_engine.advanced_extract \
+  --beat-export research/audio/beat_research/pretrained_beat_benchmark.json \
+  --cue-export research/audio/beat_research/cue_benchmark.json
+```
+
+**New recordings:** provision the existing separate Beat This and CUE-DETR
+environments using their pinned research dependency locks
+(`audio_engine/music_ai_requirements.lock.txt` and
+`audio_engine/cue_requirements.lock.txt`) and compatible local model checkpoint
+files/directories after verifying model licenses. No weights are bundled or
+automatically retrieved. MLX research environments are not assumed to work
+on Linux.
+
+```sh
+# Batch DJ cue inference from the existing CUE-DETR research algorithm.
+.venv-cue/bin/python -m audio_engine.advanced_cues \
+  --model /local/cue-detr --processor /local/detr-processor \
+  --output /local/cue-export.json
+
+# Run after base analysis; opt into periodic scans for new/changed recordings.
+.venv-music-ai/bin/python -m audio_engine.advanced_extract \
+  --beat-checkpoint /local/beat-this.ckpt --cue-export /local/cue-export.json --watch
+```
+
+Omit the cue export to evaluate model downbeats and bar-feature changes alone.
+Restart the advanced watcher when model/checkpoint or cue-export files change.
+The watcher scans the configured root rather than requesting individual
+uploads; failed unchanged inputs are skipped until restart or source/base
+revision changes. The optional `--demucs-repo /local/models --demucs-python
+/path/to/demucs-python` flags run four-stem separation using a local model
+repository and separate interpreter; the original and sum of stems must
+reconstruct within 10 ms, at least 20 dB SNR and correlation 0.99 before vocal
+RMS estimates are used. Temporary stems are deleted; the research artifact
+retains only the envelope. No voice/lyric recognition or stem-isolated DSP
+is implied. Check model/package licenses separately.
+
+The experimental planner requires 4 consecutive four-beat bars on both
+decks, maximum 70 ms cross-deck predicted drift, p95 <=35 ms, and stretch
+within the existing ratio bounds. It scores drift, stretch, candidate cue
+and structure proximity and position; vocal collision evidence is optional
+and remains unknown if missing. It uses the existing stereo Smooth or Cut
+recipes, not a separated-vocal handoff. The structure detector identifies
+acoustic changes, **not** verified verse/chorus labels or phrase boundaries.
+All scores are research heuristics, not probabilities.
+
+Audio Lab exposes a separate Experimental transition card. Preview jobs use
+the existing durable queue, include `mode: "experimental"`, and are bound
+to exact artifact and recording revisions. Disabling the flag prevents
+submission and retrieval. Missing, invalid or unsupported evidence is not
+quietly replaced with a different recording. Baseline remains independently
+available. The standard container runs the base audio pipeline; run optional
+model inference separately and share the advanced artifact directory.
+
+To compare source-grid geometry on a frozen directed pair manifest:
+
+```sh
+MIXLAB_ADVANCED_ENABLED=1 .venv/bin/python -m scripts.benchmark_advanced \
+  /local/pairs.json --output /local/advanced-report.json
+```
+
+This measures predicted timing only. See [evaluation notes](docs/phase-1f-evaluation.md)
+for historical results, limitations and promotion criteria.

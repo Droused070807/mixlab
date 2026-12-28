@@ -892,3 +892,6 @@ app.include_router(recommendation_router)
 
 from backend.job_api import router as job_router
 app.include_router(job_router)
+
+from backend.advanced_audio import router as advanced_router
+app.include_router(advanced_router)

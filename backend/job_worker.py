@@ -12,7 +12,7 @@ import wave
 
 from fastapi import HTTPException
 from audio_engine.library import files_in, SUPPORTED
-from backend import audio_api
+from backend import audio_api, advanced_audio
 from backend.jobs import JobStore, QueueFull, digest
 
 logger = logging.getLogger("mixlab.worker")
@@ -85,7 +85,10 @@ def run_command(args, timeout):
 def current_cue(payload):
     if payload["revision"] != RENDER_REVISION:
         raise HTTPException(409, "Renderer changed. Submit the transition again.")
-    paths, cue = audio_api.prepare_pair(payload["a"], payload["b"])
+    if payload.get("mode")=="experimental":
+        paths,cue=advanced_audio.prepare(payload["a"],payload["b"])
+    else:
+        paths,cue=audio_api.prepare_pair(payload["a"],payload["b"])
     if cue["planId"] != payload["planId"]:
         raise HTTPException(409, "Transition plan changed. Validate again before rendering.")
     return paths, cue
