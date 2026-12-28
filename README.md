@@ -341,3 +341,9 @@ MIXLAB_ADVANCED_ENABLED=1 .venv/bin/python -m scripts.benchmark_advanced \
 
 This measures predicted timing only. See [evaluation notes](docs/phase-1f-evaluation.md)
 for historical results, limitations and promotion criteria.
+
+### V7 — rendered-audio benchmark (experimental)
+
+Library-wide GPU analysis, measurements of rendered transitions, blind V3/V6/V7
+listening sessions and held-out preference learning. Production ranking is
+unchanged. See [docs/phase-v7.md](docs/phase-v7.md).

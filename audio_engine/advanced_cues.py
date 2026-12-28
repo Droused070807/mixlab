@@ -43,7 +43,7 @@ def estimate(path, model, processor, revision):
             images.append(segment);borders.append(left)
         encoded=processor.preprocess(images,do_resize=False,return_tensors="pt")
         with torch.inference_mode():
-            predictions=model(pixel_values=encoded["pixel_values"])
+            predictions=model(pixel_values=encoded["pixel_values"].to(model.device))
         processed=processor.post_process_object_detection(predictions,threshold=.5,
                      target_sizes=torch.tensor([[128,window]]*len(images)))
         for prediction,left in zip(processed,borders):
@@ -64,12 +64,13 @@ def main():
     parser.add_argument("--model",required=True,type=Path)
     parser.add_argument("--processor",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--device",default="cpu")
     args=parser.parse_args()
     if not args.model.is_dir() or not args.processor.is_dir():parser.error("Local model and processor directories required")
     from transformers import DetrImageProcessor,DetrForObjectDetection
     revision=digest([tree_revision(args.model),tree_revision(args.processor),file_hash(Path(__file__))])
     processor=DetrImageProcessor.from_pretrained(str(args.processor.resolve()),local_files_only=True)
-    model=DetrForObjectDetection.from_pretrained(str(args.model.resolve()),local_files_only=True,use_safetensors=True).to("cpu").eval()
+    model=DetrForObjectDetection.from_pretrained(str(args.model.resolve()),local_files_only=True,use_safetensors=True).to(args.device).eval()
     rows={}
     if args.output.is_file():
         rows={r["audioId"]:r for r in json.loads(args.output.read_text()) if r.get("revision")==revision}
