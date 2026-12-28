@@ -141,7 +141,7 @@ function Waveform({analysis,time,zoom,color,onSeek,cue}){
   );
 }
 
-function Deck({label,tracks,id,onSelect,color,mixGain}){
+function Deck({label,tracks,id,onSelect,color,mixGain,plannedCue=null}){
   const audio=useRef(null);
   const [analysis,setAnalysis]=useState(null);
   const [playing,setPlaying]=useState(false);
@@ -183,6 +183,8 @@ function Deck({label,tracks,id,onSelect,color,mixGain}){
 
     return ()=>controller.abort();
   },[id]);
+
+  useEffect(()=>{setCue(plannedCue);},[id,plannedCue]);
 
   useEffect(()=>{
     if(audio.current){
@@ -405,11 +407,15 @@ function Deck({label,tracks,id,onSelect,color,mixGain}){
   );
 }
 
-export default function AudioLab({initialAudioId=''}){
+export default function AudioLab({initialAudioId='',initialTransition=null}){
   const [tracks,setTracks]=useState([]);
   const [a,setA]=useState(initialAudioId);
-  const [b,setB]=useState('');
-  function chooseStart(id){ setA(id); setB(''); }
+  const [b,setB]=useState(initialTransition?.incoming.audioId||'');
+  const [handoff,setHandoff]=useState(initialTransition);
+  const [verifiedCue,setVerifiedCue]=useState(null);
+  function releasePair(){setHandoff(null);setVerifiedCue(null);}
+  function chooseStart(id){ releasePair();setA(id);setB(''); }
+  function chooseIncoming(id){releasePair();setB(id);}
   const [crossfade,setCrossfade]=useState(.5);
   const [refresh,setRefresh]=useState(0);
   const [loading,setLoading]=useState(true);
@@ -470,7 +476,7 @@ export default function AudioLab({initialAudioId=''}){
         </div>
         <button
           className="btn flex items-center gap-2"
-          onClick={()=>setRefresh(x=>x+1)}
+          onClick={()=>{setVerifiedCue(null);setRefresh(x=>x+1);}}
         ><RefreshCw size={16}/> Refresh library</button>
       </div>
 
@@ -484,15 +490,20 @@ export default function AudioLab({initialAudioId=''}){
             {initialAudioId&&!tracks.some(t=>t.audioId===initialAudioId)&&<span className="block text-amber-400">Selected recording is no longer available. Choose a local recording manually.</span>}
           </p>
 
-          {tracks.length >= 2 && a ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
+          {handoff?<div className="panel space-y-2">
+            <p className="text-sm font-semibold">Studio transition · exact recording pair</p>
+            {(!a||!b)&&<p role="alert" className="text-amber-400 text-sm">A selected recording is missing. Return to Studio to validate again.</p>}
+            <button className="btn" onClick={releasePair}>Exit Studio preview</button>
+          </div>:tracks.length >= 2 && a ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
             <p className="text-muted">{tracks.length>=2?"Choose a starting recording to unlock previews.":"Analyze two local recordings to unlock previews."}</p>}
-          {a && b && <TransitionPreview key={a+b} a={a} b={b}/>}
+          {a && b && <TransitionPreview key={a+b+(handoff?.cue.planId||'')} a={a} b={b} expectedPlanId={handoff?.cue.planId} onValidated={handoff?setVerifiedCue:undefined}/>}
           <div className="grid gap-5 xl:grid-cols-2">
             <Deck
               label="A"
               tracks={tracks}
               id={a}
               onSelect={chooseStart}
+              plannedCue={verifiedCue?.startA??null}
               color="#36dc86"
               mixGain={Math.cos(crossfade*Math.PI/2)}
             />
@@ -500,7 +511,8 @@ export default function AudioLab({initialAudioId=''}){
               label="B"
               tracks={tracks}
               id={b}
-              onSelect={setB}
+              onSelect={chooseIncoming}
+              plannedCue={verifiedCue?.startB??null}
               color="#60a5fa"
               mixGain={Math.sin(crossfade*Math.PI/2)}
             />

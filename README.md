@@ -176,3 +176,24 @@ python3 -m http.server 8015 --bind 127.0.0.1 --directory research/audio/benchmar
 ```
 
 The original clip order must be preserved for interpreting ratings. Only on a new workspace without that key, `python -m audio_engine.blind_hybrid 4` creates a randomized round. Run the test suite with `python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview`.
+
+### Studio transition queue (Phase 1D)
+
+Studio gives each playlist occurrence its own ID, including repeated recordings.
+Manual Spotify settings survive reorders for unchanged adjacent directional
+pairs; recommendations fill missing settings instead of overwriting them.
+Select **Validate pair** or **Validate all** after the authorized local library
+has been indexed. `POST /api/audio/transitions/plan` accepts up to 50 pairs
+(`pairId`, `outgoing`, `incoming` recording identity objects) and returns
+version 1.0 results with `plan_available`, `metadata_only`, `review_required`,
+`incompatible` or `unavailable` status. Validation does not render or download
+audio. Missing or ambiguous recordings remain unrenderable.
+
+Open a validated pair in Audio Lab to load those exact recordings and display
+cue markers. The cue plan ID binds the direction, timing, analysis revisions
+and local file stats; the preview endpoint accepts it as an optional
+`planId` query parameter and rejects a changed plan with HTTP 409. Revalidate
+in Studio if analysis changes. Studio settings and local render recipes are
+separate: arbitrary Spotify loops, effects, cue edits and curves are not
+translated into DSP. Automatic cue timing is an estimate, not verified
+phrase/downbeat detection, stem separation, or a listening-quality guarantee.

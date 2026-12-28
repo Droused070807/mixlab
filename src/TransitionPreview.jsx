@@ -15,7 +15,7 @@ async function checked(response) {
     : body.detail || 'Unable to prepare the preview.');
 }
 
-export default function TransitionPreview({a, b}) {
+export default function TransitionPreview({a, b, expectedPlanId, onValidated}) {
   const path = '/catalog-api/api/audio/transition/' + a + '/' + b;
   const [plan, setPlan] = useState(null);
   const [busy, setBusy] = useState('');
@@ -28,29 +28,35 @@ export default function TransitionPreview({a, b}) {
     const request = new AbortController();
     controller.current = request;
     fetch(path, {signal: request.signal}).then(checked)
-      .then(response => response.json()).then(setPlan)
+      .then(response => response.json()).then(data=>{
+        if(request.signal.aborted)return;
+        if(expectedPlanId&&data.planId!==expectedPlanId)
+          throw Error('Studio timing changed. Return to Studio and validate again.');
+        setPlan(data);
+        onValidated?.(data);
+      })
       .catch(e => { if (!request.signal.aborted) setError(e.message); });
     return () => {
       request.abort();
       Object.values(clips.current).forEach(url => URL.revokeObjectURL(url));
       clips.current = {};
     };
-  }, [path]);
+  }, [path,expectedPlanId,onValidated]);
 
   async function select(id) {
     setError('');
     const signal = controller.current.signal;
     try {
-      if (!clips.current[id]) {
-        setBusy(id);
-        const response = await checked(await fetch(path + '/' + id, {method: 'POST', signal}));
-        const blob = await response.blob();
-        if (signal.aborted) return;
-        clips.current[id] = URL.createObjectURL(blob);
-      }
+      setBusy(id);
+      const response = await checked(await fetch(path + '/' + id + '?planId=' + encodeURIComponent(plan.planId), {method: 'POST', signal}));
+      const blob = await response.blob();
+      if (signal.aborted) return;
+      if(clips.current[id])URL.revokeObjectURL(clips.current[id]);
+      clips.current[id] = URL.createObjectURL(blob);
       setActive(id);
+      onValidated?.(plan);
     } catch (e) {
-      if (!signal.aborted) setError(e.message);
+      if (!signal.aborted) {setError(e.message);setActive('');onValidated?.(null);}
     } finally {
       setBusy('');
     }

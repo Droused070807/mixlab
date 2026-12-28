@@ -127,3 +127,72 @@ class AudioApiTests(TestCase):
         self.assertEqual(assessment["scoreBasis"],"metadata_heuristic")
         self.assertEqual(assessment["transition"]["status"],"plan_available")
         self.assertFalse(assessment["transition"]["rendered"])
+
+    def test_transition_queue_is_directional_and_does_not_render(self):
+        def pair(key, a, b):
+            return {"pairId": key, "outgoing": a, "incoming": b}
+        a, b = {"audioId": self.a}, {"audioId": self.b}
+        pairs = [pair("ab", a, b), pair("ba", b, a), pair("missing", a, {"title": "missing"}),
+                 pair("candidate", a, {"title": "b", "artists": "Fixture", "duration": 40}),
+                 pair("same", a, a)]
+        with patch.object(audio_api.subprocess, "run") as render:
+            response = self.client.post("/api/audio/transitions/plan", json={"pairs": pairs})
+            render.assert_not_called()
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["contractVersion"], "1.0")
+        rows = body["results"]
+        self.assertEqual([r["pairId"] for r in rows], [p["pairId"] for p in pairs])
+        self.assertEqual([r["status"] for r in rows], [
+            "plan_available", "plan_available", "metadata_only", "review_required", "incompatible"])
+        self.assertTrue(all(not r["rendered"] for r in rows))
+        self.assertNotEqual(rows[0]["cue"]["planId"], rows[1]["cue"]["planId"])
+        self.assertEqual(rows[0]["cue"], self.client.get(
+            f"/api/audio/transition/{self.a}/{self.b}").json())
+        response = self.client.post("/api/audio/transitions/plan", json={"pairs": [pairs[0]] * 2})
+        self.assertEqual(response.status_code, 422)
+
+    def test_stale_token_rejected_before_render(self):
+        path = f"/api/audio/transition/{self.a}/{self.b}"
+        cue = self.client.get(path).json()
+        analysis = audio_api.ANALYSIS / (self.a + ".json")
+        item = json.loads(analysis.read_text())
+        item["beats"] = [i * .49 for i in range(81)]
+        analysis.write_text(json.dumps(item))
+        with patch.object(audio_api.subprocess, "run") as render:
+            response = self.client.post(path + "/SMOOTH", params={"planId": cue["planId"]})
+            render.assert_not_called()
+        self.assertEqual(response.status_code, 409)
+        self.assertNotEqual(self.client.get(path).json()["planId"], cue["planId"])
+
+    def test_queue_rejects_out_of_bounds_cue_without_breaking_other_pairs(self):
+        analysis = audio_api.ANALYSIS / (self.a + ".json")
+        item = json.loads(analysis.read_text())
+        item["duration"] = 1
+        analysis.write_text(json.dumps(item))
+        path = f"/api/audio/transition/{self.a}/{self.b}"
+        self.assertEqual(self.client.get(path).status_code, 422)
+        response = self.client.post("/api/audio/transitions/plan", json={"pairs": [
+            {"pairId": "broken", "outgoing": {"audioId": self.a}, "incoming": {"audioId": self.b}},
+            {"pairId": "missing", "outgoing": {"audioId": self.b}, "incoming": {"title": "other"}}
+        ]})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([r["status"] for r in response.json()["results"]], ["incompatible", "metadata_only"])
+
+    def test_current_queue_plan_is_passed_to_renderer(self):
+        response = self.client.post("/api/audio/transitions/plan", json={"pairs": [
+            {"pairId": "ab", "outgoing": {"audioId": self.a}, "incoming": {"audioId": self.b}}
+        ]})
+        cue = response.json()["results"][0]["cue"]
+        from sys import executable
+        def fake_render(args, **kwargs):
+            self.assertEqual(json.loads(args[5]), cue)
+            self.assertEqual(args[6], "SMOOTH")
+            Path(args[7]).write_bytes(b"RIFFfixture")
+        with patch.dict("os.environ", {"MIXLAB_AUDIO_PYTHON": executable}), \
+                patch.object(audio_api.subprocess, "run", side_effect=fake_render) as render:
+            response = self.client.post(f"/api/audio/transition/{self.a}/{self.b}/SMOOTH",
+                                        params={"planId": cue["planId"]})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"RIFFfixture")
+        render.assert_called_once()

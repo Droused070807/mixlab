@@ -210,3 +210,17 @@ export async function personalizedRecommend(id,tolerance,tracks,strength,signal,
     }))
   },signal);
 }
+
+export async function validateTransitions(pairs,signal,onBatch=()=>{}){
+  for(let i=0;i<pairs.length;i+=50){
+    const batch=pairs.slice(i,i+50);
+    const result=await request('audio/transitions/plan',{
+      method:'POST',headers:{'Content-Type':'application/json'},signal,
+      body:JSON.stringify({pairs:batch})
+    });
+    if(result.contractVersion!=='1.0'||result.results?.length!==batch.length||
+      result.results.some((r,j)=>r.pairId!==batch[j].pairId))
+      throw Error('Invalid transition plan response');
+    onBatch(batch,result.results);
+  }
+}

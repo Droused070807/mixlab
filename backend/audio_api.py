@@ -1,4 +1,6 @@
 import json
+import hashlib
+import math
 from array import array
 from functools import lru_cache
 import os
@@ -9,7 +11,7 @@ from pathlib import Path
 from threading import BoundedSemaphore
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Response, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from audio_engine.library import input_root
@@ -182,13 +184,71 @@ def stream(audio_id: str):
 RENDER_SLOT = BoundedSemaphore(1)
 
 
+TECHNIQUES = ("SMOOTH", "BASS_SWAP", "CUT", "HP_CENTER_OVERLAP")
+
+
 def prepare_pair(a, b):
     tracks = [load_analysis(key) for key in (a, b)]
     paths = [resolve_audio(track) for track in tracks]
     try:
-        return paths, plan(*tracks)
+        cue = plan(*tracks)
+        values = [cue[key] for key in ("startA", "startB", "duration", "ratio")]
+        if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in values):
+            raise ValueError("Invalid cue timing.")
+        start_a, start_b, duration, ratio = values
+        if (min(start_a, start_b) < 0 or duration <= 0 or not .92 <= ratio <= 1.08
+                or start_a + duration > tracks[0]["duration"] + .001
+                or start_b + duration / ratio > tracks[1]["duration"] + .001
+                or cue["suggested"] not in TECHNIQUES):
+            raise ValueError("Cue exceeds recording bounds or supported timing.")
+        # Bind to exact directional IDs, cue recipe and current file/analysis revisions.
+        revisions = []
+        for key, path in zip((a, b), paths):
+            stat = path.stat()
+            revisions.append([key, stat.st_size, stat.st_mtime_ns,
+                              (ANALYSIS / f"{key}.json").stat().st_mtime_ns])
+        token = hashlib.sha256(json.dumps([revisions, cue], sort_keys=True).encode()).hexdigest()
+        return paths, {**cue, "planId": token}
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    except (KeyError, TypeError, OSError, IndexError) as exc:
+        raise HTTPException(422, "Invalid or missing beat analysis.") from exc
+
+
+class TransitionPair(BaseModel):
+    pairId: str = Field(min_length=1, max_length=300)
+    outgoing: RecordingRequest
+    incoming: RecordingRequest
+
+
+class TransitionQueue(BaseModel):
+    pairs: list[TransitionPair] = Field(min_length=1, max_length=50)
+
+
+@router.post("/transitions/plan")
+def plan_queue(body: TransitionQueue):
+    if len({pair.pairId for pair in body.pairs}) != len(body.pairs):
+        raise HTTPException(422, "Duplicate transition pair ID.")
+    index = RecordingIndex(library()["tracks"])
+    results = []
+    for pair in body.pairs:
+        a, b = [index.resolve(item.model_dump()) for item in (pair.outgoing, pair.incoming)]
+        row = {"pairId": pair.pairId, "outgoing": a, "incoming": b,
+               "rendered": False, "cue": None}
+        if any(r["status"] in ("candidate", "ambiguous") for r in (a, b)):
+            row.update(status="review_required", reason="Local recording identity needs review.")
+        elif any(r["status"] != "linked" for r in (a, b)):
+            row.update(status="metadata_only", reason="Both exact local recordings are required.")
+        else:
+            try:
+                _, cue = prepare_pair(a["audioId"], b["audioId"])
+                row.update(status="plan_available", cue=cue,
+                           reason="Timing checked; listen to verify the blend.")
+            except HTTPException as exc:
+                row.update(status="incompatible" if exc.status_code == 422 else "unavailable",
+                           reason=str(exc.detail))
+        results.append(row)
+    return {"contractVersion": "1.0", "results": results}
 
 
 @router.get("/transition/{a}/{b}")
@@ -197,8 +257,11 @@ def transition(a: str, b: str):
 
 
 @router.post("/transition/{a}/{b}/{technique}")
-def preview(a: str, b: str, technique: Literal["SMOOTH", "BASS_SWAP", "CUT", "HP_CENTER_OVERLAP"]):
+def preview(a: str, b: str, technique: Literal["SMOOTH", "BASS_SWAP", "CUT", "HP_CENTER_OVERLAP"],
+            planId: str | None = Query(default=None, pattern=r"^[a-f0-9]{64}$")):
     paths, cue = prepare_pair(a, b)
+    if planId is not None and planId != cue["planId"]:
+        raise HTTPException(409, "Transition plan changed. Validate again before rendering.")
     python = Path(os.getenv("MIXLAB_AUDIO_PYTHON", ROOT / ".venv-audio/bin/python"))
     if not python.is_file():
         raise HTTPException(503, "Install the .venv-audio environment first.")
