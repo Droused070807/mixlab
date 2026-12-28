@@ -46,7 +46,7 @@ jobs:
       - run: python -m pip install -r audio_engine/requirements.lock.txt
       - run: python -m pip check
       - run: python scripts/check_environment.py audio
-      - run: python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview audio_engine.test_cue_search_v6 -v
+      - run: python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview audio_engine.test_cue_search_v6 audio_engine.test_listen_v6 -v
   container:
     runs-on: ubuntu-24.04
     steps:
