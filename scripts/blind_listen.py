@@ -59,7 +59,7 @@ def summarize(root):
     return {"counts":counts,"rated":sum(counts.values()),"total":len(trials),"productionPromotion":False}
 
 
-def serve(root,port):
+def serve(root,port,bind="127.0.0.1"):
     key,trials=session(root)
     ids={t["id"] for t in trials}
     clips={c for t in trials for c in t["clips"]}
@@ -92,15 +92,17 @@ def serve(root,port):
             except sqlite3.IntegrityError:self.obj(409,{"error":"Already rated"})
             except (ValueError,KeyError,TypeError):self.obj(400,{"error":"Invalid vote"})
     print(f"http://127.0.0.1:{port}")
-    HTTPServer(("127.0.0.1",port),Handler).serve_forever()
+    HTTPServer((bind,port),Handler).serve_forever()
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("--port",type=int,default=8878)
+    p.add_argument("--bind",choices=("127.0.0.1","0.0.0.0"),default="127.0.0.1",
+                   help="Container use only: publish the port to host loopback")
     p.add_argument("--summary",action="store_true")
     a=p.parse_args()
     root=a.root.resolve()
     if a.summary:print(json.dumps(summarize(root),indent=2))
-    else:serve(root,a.port)
+    else:serve(root,a.port,a.bind)
