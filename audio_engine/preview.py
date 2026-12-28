@@ -77,6 +77,7 @@ def render(paths, cue, technique, output):
     duration, ratio = cue["duration"], cue["ratio"]
     a = decode(paths[0], cue["startA"]-lead, lead+duration+.1)
     b = stretch(decode(paths[1], cue["startB"], (duration+5)/ratio), ratio)
+    b = b * cue.get("gainB", 1)  # optional level match to Deck A
     offset, n = sample(lead), sample(duration)
     if len(a) < offset+n or len(b) < n:
         raise ValueError("Recording ends before transition finishes")

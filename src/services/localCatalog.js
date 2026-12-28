@@ -49,6 +49,24 @@ export async function metadata(tracks, signal) {
     }
   }
 
+  const withRecordingIds = tracks.filter(t =>
+    t.spotifyId && t.isrc && (!t.bpm || !t.key) &&
+    !found.has(t.spotifyId)
+  );
+
+  for (let i = 0; i < withRecordingIds.length; i += 1000) {
+    const result = await request('metadata/verified', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({tracks: withRecordingIds.slice(i, i + 1000)
+        .map(t => ({spotifyId: t.spotifyId, isrc: t.isrc}))}),
+      signal
+    });
+    for (const match of result.tracks) {
+      found.set(match.spotifyId, match);
+    }
+  }
+
 
   const unresolved = tracks.filter(t =>
     t.spotifyId &&
@@ -101,8 +119,8 @@ export async function metadata(tracks, signal) {
       ...t,
       bpm: t.bpm || match.bpm,
       key: t.key || match.key,
-      energy: match.energy,
-      danceability: match.danceability,
+      energy: match.energy ?? t.energy ?? null,
+      danceability: match.danceability ?? t.danceability ?? null,
       source: match.source || 'Local catalog',
       catalogId: match.catalogId || match.spotifyId
     };

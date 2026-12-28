@@ -6,6 +6,7 @@ from backend.recording_quality import (
     normalize, base_title, artist_set,
     rejection_reason, explain
 )
+from backend.verified_metadata import VERIFIED_RECORDINGS, verified_track
 
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -82,6 +83,15 @@ energy, danceability, duration_ms
 
 class MetadataRequest(BaseModel):
     ids: list[str] = Field(max_length=1000)
+
+
+class VerifiedMetadataItem(BaseModel):
+    spotifyId: str = Field(max_length=128)
+    isrc: str = Field(max_length=32)
+
+
+class VerifiedMetadataRequest(BaseModel):
+    tracks: list[VerifiedMetadataItem] = Field(max_length=1000)
 
 @app.get("/api/health")
 def health():
@@ -361,6 +371,12 @@ def metadata(body: MetadataRequest):
         "requested": len(set(body.ids))
     }
 
+
+@app.post("/api/metadata/verified")
+def verified_metadata(body: VerifiedMetadataRequest):
+    return {"tracks": [match for item in body.tracks
+            if (match := verified_track(item.spotifyId, item.isrc))]}
+
 from backend.style_similarity import style_similarity
 from backend.recording_quality import same_recording
 from pathlib import Path as StylePath
@@ -440,22 +456,30 @@ def _recommend(
         duckdb.connect(str(STYLE_DB), read_only=True)
         if style_enabled else connection()
     ) as db:
-        seed = db.execute(f"""
-            SELECT {columns}
-            FROM tracks
-            WHERE track_id=?
-        """, [id]).fetchone()
+        if id.startswith("verified:"):
+            recording = VERIFIED_RECORDINGS.get(id.removeprefix("verified:"))
+            if not recording:
+                raise HTTPException(404, "Track not found")
+            source = {**recording, "spotifyId": id,
+                      "name": recording["title"] + " — " + recording["artists"]}
+            seed = None
+        else:
+            seed = db.execute(f"""
+                SELECT {columns}
+                FROM tracks
+                WHERE track_id=?
+            """, [id]).fetchone()
 
-        if not seed:
-            raise HTTPException(404, "Track not found")
+            if not seed:
+                raise HTTPException(404, "Track not found")
 
-        source = track(seed[:-6] if style_enabled else seed)
+            source = track(seed[:-6] if style_enabled else seed)
 
         source_features = {
             "danceability": source["danceability"]
         }
 
-        if style_enabled:
+        if style_enabled and seed is not None:
             source_features.update(zip(STYLE_COLS, seed[-6:]))
         bpm = source["bpm"]
 
