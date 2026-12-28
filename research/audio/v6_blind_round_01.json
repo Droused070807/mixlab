@@ -1,0 +1,33 @@
+{
+  "experiment": "v6_structural_cue_search",
+  "session": "round-01",
+  "source": "User-reported local Listening Lab summary",
+  "implementationCommit": "4df6470c34e35d5a760e01de2f16c80b9551eed9",
+  "recordingPair": "reference_mix_001",
+  "comparison": "V3 versus V6 cue ranking on common V6 eligible candidates, identical late-exit automation and pairwise RMS matching",
+  "rated": 3,
+  "total": 3,
+  "outcomes": [
+    {
+      "bars": 8,
+      "preferred": "challenger"
+    },
+    {
+      "bars": 16,
+      "preferred": "challenger"
+    },
+    {
+      "bars": 32,
+      "preferred": "challenger"
+    }
+  ],
+  "status": "exploratory_single_pair",
+  "independentRecordingPairs": 1,
+  "listenerCount": 1,
+  "limitations": [
+    "Votes are reported by the user; the local SQLite database was not independently inspected.",
+    "All three votes concern one directed recording pair and are not independent evidence across recordings.",
+    "No actual rendered beat alignment, vocal collision or bass collision measurements were reported."
+  ],
+  "productionPromotion": false
+}
