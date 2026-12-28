@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    image: mixlab-local:phase-1e
+    ports:
+      - "127.0.0.1:8877:8877"
+    volumes:
+      - ${MIXLAB_MUSIC_DIR:?Set MIXLAB_MUSIC_DIR to your authorized local library}:/media/music:ro
+      - mixlab-state:/state
+      - ${MIXLAB_CATALOG_DIR:-./research/data}:/app/research/data:ro
+    healthcheck:
+      test: ["CMD", "/opt/backend/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8877/api/audio/jobs/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  worker:
+    image: mixlab-local:phase-1e
+    build: .
+    command: ["/opt/backend/bin/python", "-m", "backend.job_worker"]
+    volumes:
+      - ${MIXLAB_MUSIC_DIR:?Set MIXLAB_MUSIC_DIR to your authorized local library}:/media/music:ro
+      - mixlab-state:/state
+    restart: unless-stopped
+volumes:
+  mixlab-state:

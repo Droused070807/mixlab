@@ -197,3 +197,70 @@ in Studio if analysis changes. Studio settings and local render recipes are
 separate: arbitrary Spotify loops, effects, cue edits and curves are not
 translated into DSP. Automatic cue timing is an estimate, not verified
 phrase/downbeat detection, stem separation, or a listening-quality guarantee.
+
+### Persistent local audio jobs (Phase 1E)
+
+Start the backend and a separate worker using the same environment variables,
+including `MIXLAB_AUDIO_INPUT`, `MIXLAB_AUDIO_ANALYSIS` (optional shared analysis
+directory), `MIXLAB_JOB_DIR` (defaults to `.mixlab-jobs`) and
+`MIXLAB_AUDIO_PYTHON`. Do not run the old watcher alongside the new worker.
+
+```sh
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8877
+# separate terminal, same environment:
+.venv/bin/python -m backend.job_worker
+```
+
+The worker scans the authorized directory every 30 seconds, queues new file
+revisions, and prioritizes interactive renders. Audio Lab displays the worker
+and queue counts; refresh the library after analysis completes. The worker
+persists jobs in SQLite, deduplicates submissions across restarts, bounds the
+pending queue to 2,000 jobs, recovers expired claims, and retries transient
+process errors at most twice (5s and 10s delays). Failed analysis jobs are not
+automatically repeated indefinitely; after fixing the source or environment,
+use `POST /api/audio/jobs/scan?retryFailed=true` to retry failed analyses.
+Render cache entries expire after seven days; analysis ledger entries persist.
+Logs go to the worker's stderr and include job IDs/status/attempt counts.
+Only one worker is recommended for resource control; this is a single-machine
+local queue, not a distributed processing service.
+
+| Endpoint | Purpose |
+| --- | --- |
+| GET /api/audio/jobs/health | Worker heartbeat and status counts, independent of DuckDB |
+| POST /api/audio/jobs/scan | Discover file revisions without rendering or downloading |
+| POST /api/audio/jobs/render | Submit/reuse a job with a, b, technique and planId; retry=true resets a failed job |
+| GET /api/audio/jobs/{job_id} | Poll queued/running/succeeded/failed |
+| GET /api/audio/jobs/{job_id}/wav | Retrieve a completed preview only while its plan remains current |
+
+The old synchronous preview endpoint is still supported. The background UI
+polls status and can reconnect to the same job by selecting the same style;
+leaving the page does not cancel persisted work. If the worker is unavailable,
+a direct render of the suggested technique remains available. Cached results
+are local private files; a job ID is not an authentication credential.
+
+#### Containerized local backend and worker
+
+Requires Docker Compose and a directory containing authorized audio files
+(readable by UID 10001 inside the container). Optionally provide a separate
+catalog folder. The image installs the two pinned Python environments plus
+FFmpeg and Rubber Band; the source library is mounted read-only and shared
+state uses a named volume. The API port is published on loopback only.
+
+```sh
+export MIXLAB_MUSIC_DIR="/path/to/your/authorized/music"
+export MIXLAB_CATALOG_DIR="/path/to/your/catalog"  # optional
+docker compose up --build
+npm ci
+npm run dev
+```
+
+The frontend still uses the existing local Vite proxy. This is not a public
+multi-user deployment: authentication, tenant isolation, remote storage,
+quota enforcement by bytes, and distributed workers are not implemented.
+Container CI builds the image and exercises generated test pulses through
+the real analyzer, durable queue, WAV renderer and cache retrieval. Cue
+research generated on another machine is not baked into the image; the
+checked-in overlap benchmark metadata remains available.
+
+See [upstream evaluation shortlist](docs/upstream-evaluation.md) for the
+next phase's candidate model integrations and license checks.

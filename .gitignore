@@ -13,3 +13,6 @@ logs/
 .venv-audio/
 __pycache__/
 *.py[cod]
+
+# Local persistent jobs and rendered previews
+.mixlab-jobs/

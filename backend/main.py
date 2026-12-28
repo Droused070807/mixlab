@@ -889,3 +889,6 @@ app.include_router(audio_router)
 # Versioned cross-source recommendation API (legacy routes stay supported).
 from backend.recommendations import router as recommendation_router
 app.include_router(recommendation_router)
+
+from backend.job_api import router as job_router
+app.include_router(job_router)

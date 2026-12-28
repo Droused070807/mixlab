@@ -10,6 +10,10 @@ def input_root():
     return Path(os.environ.get("MIXLAB_AUDIO_INPUT", ROOT / "research/audio/input")).expanduser().resolve()
 
 
+def analysis_root():
+    return Path(os.environ.get("MIXLAB_AUDIO_ANALYSIS", ROOT / "research/audio/analysis")).expanduser().resolve()
+
+
 def files_in(root):
     root = root.resolve()
     for path in sorted(root.rglob("*")):

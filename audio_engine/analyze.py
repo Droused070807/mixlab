@@ -2,13 +2,14 @@ import argparse
 import hashlib
 import json
 import time
+import tempfile
 from pathlib import Path
 
 import librosa
 import mutagen
 import numpy as np
 from scipy import signal
-from audio_engine.library import input_root, files_in, normalize_isrc
+from audio_engine.library import input_root, analysis_root, files_in, normalize_isrc
 
 VERSION = "9.1a"
 SR = 22050
@@ -17,7 +18,7 @@ FRAME = 2048
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = input_root()
-OUTPUT = ROOT / "research/audio/analysis"
+OUTPUT = analysis_root()
 
 SUPPORTED = {".mp3", ".wav", ".flac", ".m4a"}
 
@@ -259,18 +260,21 @@ def analyze(path):
 
 def save_analysis(destination, result):
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    temporary = destination.with_suffix(".tmp")
-
-    temporary.write_text(json.dumps(
-        result, ensure_ascii=False,
-        allow_nan=False, separators=(",", ":")
-    ))
-
-    temporary.replace(destination)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                         suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(result, stream, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        temporary.replace(destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--file", help="Analyze one relative path inside the configured library")
     parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--watch", action="store_true", help="Watch only the configured local library")
     parser.add_argument("--interval", type=int, default=30)
@@ -279,6 +283,13 @@ def main():
         parser.error("--interval must be at least 5 seconds")
     if not INPUT.is_dir():
         parser.error("Configured audio library does not exist")
+    if args.file:
+        path = (INPUT / args.file).resolve()
+        if Path(args.file).is_absolute() or not path.is_relative_to(INPUT) or path.suffix.lower() not in SUPPORTED:
+            parser.error("File must be inside the configured library")
+        result = analyze(path)
+        print(json.dumps({"audioId": result["audioId"]}), flush=True)
+        return
     seen = {}
     while True:
         failures = scan(args.synthetic, seen)

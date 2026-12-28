@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+.venv*
+.env*
+.mixlab-jobs
+logs
+**/__pycache__
+**/*.pyc
+research/**
+audio_engine/**/*.wav
+audio_engine/**/*.mp3
+audio_engine/**/*.flac
+audio_engine/**/*.m4a

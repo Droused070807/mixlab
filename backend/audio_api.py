@@ -1,6 +1,7 @@
 import json
 import hashlib
 import math
+import logging
 from array import array
 from functools import lru_cache
 import os
@@ -14,16 +15,18 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Response, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-from audio_engine.library import input_root
+from audio_engine.library import input_root, analysis_root
 from backend.recording_identity import RecordingIndex
 
 from audio_engine.preview import plan
+
+logger = logging.getLogger("mixlab.audio")
 
 router = APIRouter(prefix="/api/audio", tags=["audio"])
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = input_root()
-ANALYSIS = ROOT / "research/audio/analysis"
+ANALYSIS = analysis_root()
 
 ID_PATTERN = re.compile(r"^[a-f0-9]{64}$")
 
@@ -275,6 +278,7 @@ def preview(a: str, b: str, technique: Literal["SMOOTH", "BASS_SWAP", "CUT", "HP
                            check=True, cwd=ROOT, timeout=90)
             return Response(wav.read_bytes(), media_type="audio/wav")
     except (OSError, subprocess.SubprocessError) as exc:
+        logger.exception("direct_render_failed a=%s b=%s technique=%s", a, b, technique)
         raise HTTPException(503, "Render failed. Check the audio server log and FFmpeg/Rubber Band installation.") from exc
     finally:
         RENDER_SLOT.release()

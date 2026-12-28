@@ -47,3 +47,10 @@ jobs:
       - run: python -m pip check
       - run: python scripts/check_environment.py audio
       - run: python -m unittest audio_engine.test_compatibility audio_engine.test_taste audio_engine.test_preview -v
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: MIXLAB_MUSIC_DIR=/tmp docker compose config --quiet
+      - run: docker build -t mixlab-ci .
+      - run: docker run --rm mixlab-ci /opt/backend/bin/python -m scripts.smoke_audio_jobs

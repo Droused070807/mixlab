@@ -1,3 +1,4 @@
+import {jobHealth,scanLibrary} from './services/audioJobs.js';
 import PairPicker from './PairPicker.jsx';
 import TransitionPreview from './TransitionPreview.jsx';
 import {useEffect,useRef,useState} from 'react';
@@ -409,6 +410,22 @@ function Deck({label,tracks,id,onSelect,color,mixGain,plannedCue=null}){
 
 export default function AudioLab({initialAudioId='',initialTransition=null}){
   const [tracks,setTracks]=useState([]);
+  const [jobs,setJobs]=useState(null);
+  const [jobsError,setJobsError]=useState('');
+  const [scanning,setScanning]=useState(false);
+  useEffect(()=>{
+    if(!import.meta.env.DEV)return;
+    const controller=new AbortController();
+    const update=()=>jobHealth(controller.signal).then(data=>{if(!controller.signal.aborted)setJobs(data);}).catch(()=>{if(!controller.signal.aborted)setJobs(null);});
+    update();const timer=setInterval(update,5000);
+    return ()=>{controller.abort();clearInterval(timer);};
+  },[]);
+  async function scan(){
+    setScanning(true);setJobsError('');
+    try{setJobs(await scanLibrary());}
+    catch(e){setJobsError(e.message);}
+    finally{setScanning(false);}
+  }
   const [a,setA]=useState(initialAudioId);
   const [b,setB]=useState(initialTransition?.incoming.audioId||'');
   const [handoff,setHandoff]=useState(initialTransition);
@@ -480,6 +497,17 @@ export default function AudioLab({initialAudioId='',initialTransition=null}){
         ><RefreshCw size={16}/> Refresh library</button>
       </div>
 
+      {import.meta.env.DEV&&<section className="panel space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">Background audio jobs</h2>
+            <p className="text-xs text-muted">{jobs?.status==='ready'?'Worker online':'Worker offline or unavailable'}{jobs?.counts&&' · '+jobs.counts.queued+' queued · '+jobs.counts.running+' running · '+jobs.counts.succeeded+' completed · '+jobs.counts.failed+' failed'}</p>
+          </div>
+          <button className="btn" onClick={scan} disabled={scanning}>{scanning?'Scanning…':'Scan local library'}</button>
+        </div>
+        {jobsError&&<p role="alert" className="text-xs text-red-300">{jobsError}</p>}
+        <p className="text-xs text-muted">New files are discovered automatically while the worker runs. Refresh the library to load completed analyses.</p>
+      </section>}
       {loading&&<p className="text-muted">Loading local library…</p>}
       {error&&<p className="text-red-400">{error}</p>}
 
