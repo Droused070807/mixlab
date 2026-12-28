@@ -1,5 +1,6 @@
 from pathlib import Path
 from backend.database import catalog_connection
+from backend.mix_score import harmonic, metadata_score
 from collections import Counter
 from backend.recording_quality import (
     normalize, base_title, artist_set,
@@ -48,18 +49,6 @@ def camelot(key, mode):
         return ""
     return (MAJOR if mode == 1 else MINOR)[int(key)]
 
-
-def harmonic(a, b):
-    if a not in MAJOR + MINOR or b not in MAJOR + MINOR:
-        return 0.0
-    x, y = int(a[:-1]), int(b[:-1])
-    if a == b:
-        return 1.0
-    if x == y:
-        return 0.95
-    if a[-1] == b[-1] and (x-y) % 12 in (1,11):
-        return 0.9
-    return 0.0
 
 def track(row):
     return {
@@ -537,48 +526,13 @@ def _recommend(
             rejected[reason] += 1
             continue
 
-        options = [
-            (candidate["bpm"], "Normal"),
-            (candidate["bpm"] * 2, "Double-time"),
-            (candidate["bpm"] / 2, "Half-time")
-        ]
-
-        adjusted, timing = min(
-            options,
-            key=lambda x: abs(x[0] - bpm)
-        )
-
-        difference = abs(adjusted - bpm)
-        tempo_score = max(0, 1 - difference/tolerance)
-
-        key_score = harmonic(
-            source["key"], candidate["key"]
-        )
-
-        if key_score == 0:
+        match = metadata_score(source, candidate, tolerance)
+        if match is None:
             continue
-
-        energy_score = (
-            1 - abs(source["energy"] - candidate["energy"])
-            if source["energy"] is not None
-            and candidate["energy"] is not None else 0.5
-        )
-
-        dance_score = (
-            1 - abs(
-                source["danceability"] -
-                candidate["danceability"]
-            )
-            if source["danceability"] is not None
-            and candidate["danceability"] is not None else 0.5
-        )
-
-        score = 100 * (
-            0.40 * tempo_score +
-            0.40 * key_score +
-            0.15 * energy_score +
-            0.05 * dance_score
-        )
+        adjusted, timing = match["adjusted"], match["timing"]
+        difference = match["difference"]
+        key_score = match["harmonicCompatibility"]
+        score = match["rawScore"]
 
         candidate_artists = artist_set(candidate["artists"])
         shared = bool(seed_artists & candidate_artists)
@@ -717,7 +671,9 @@ def _recommend(
             "familiarArtist": familiar_artist,
             "bpmDifference": round(difference, 2),
             "timing": timing,
-            "harmonicCompatibility": key_score
+            "harmonicCompatibility": key_score,
+            "metadataComponents": match["metadataComponents"],
+            "missingComponents": match["missingComponents"]
         })
 
         candidate["_adjusted"] = adjusted
@@ -929,3 +885,7 @@ def personalized_recommend(request: PersonalizedRecommendationRequest):
 from backend.audio_api import router as audio_router
 
 app.include_router(audio_router)
+
+# Versioned cross-source recommendation API (legacy routes stay supported).
+from backend.recommendations import router as recommendation_router
+app.include_router(recommendation_router)

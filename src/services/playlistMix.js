@@ -1,5 +1,7 @@
-function harmonic(a, b) {
-  if (!a || !b) return 0;
+const validKey=k=>/^(?:[1-9]|1[012])[AB]$/.test(k||'');
+const validBpm=v=>Number.isFinite(v)&&v>0&&v<=300;
+export function harmonic(a, b) {
+  if (!validKey(a) || !validKey(b)) return 0;
 
   if (a === b) return 1;
 
@@ -17,15 +19,15 @@ function harmonic(a, b) {
 }
 
 export function playlistMatches(seed, tracks, tolerance = 6) {
-  if (!seed?.bpm || !seed?.key) return [];
+  if (!validBpm(seed?.bpm) || !validKey(seed?.key) || !(tolerance>0 && tolerance<=15)) return [];
 
   const seen = new Set();
 
   return tracks.filter(t =>
     (t.spotifyId || t.name) !== (seed.spotifyId || seed.name) &&
     t.name !== seed.name &&
-    t.bpm > 0 &&
-    t.key
+    validBpm(t.bpm) &&
+    validKey(t.key)
   ).map(t => {
     const tempos = [
       [t.bpm, 'Normal'],
@@ -46,11 +48,12 @@ export function playlistMatches(seed, tracks, tolerance = 6) {
 
     const tempoScore = 1 - difference / tolerance;
 
-    const similarity = field =>
-      Number.isFinite(seed[field]) &&
-      Number.isFinite(t[field])
-        ? 1 - Math.abs(seed[field] - t[field])
-        : 0.5;
+    const has = field => [seed[field],t[field]].every(v=>Number.isFinite(v)&&v>=0&&v<=1);
+    const similarity = field => has(field)?1-Math.abs(seed[field]-t[field]):0.5;
+    const components={Tempo:100*tempoScore,Harmony:100*keyScore,
+      Energy:100*similarity('energy'),Danceability:100*similarity('danceability')};
+    const missingComponents=[['Energy','energy'],['Danceability','danceability']]
+      .filter(([,field])=>!has(field)).map(([label])=>label);
 
     const score = 100 * (
       0.40 * tempoScore +
@@ -66,7 +69,16 @@ export function playlistMatches(seed, tracks, tolerance = 6) {
       score: Math.round(score * 10) / 10,
       bpmDifference: Math.round(difference * 100) / 100,
       timing,
-      harmonicCompatibility: keyScore
+      harmonicCompatibility: keyScore,
+      metadataComponents:components,
+      missingComponents,
+      assessment:{
+        engine:'playlist_metadata',requestedEngine:'playlist_metadata',
+        scoreBasis:'metadata_heuristic',compatibilityScore:Math.round(score*10)/10,
+        rankScore:Math.round(score*10)/10,discoveryScore:null,components,missingComponents,
+        preferenceScope:'none',eligible:true,fallback:false,experimental:false,reasonCodes:[],
+        transition:{status:'not_evaluated',rendered:false,audioId:null}
+      }
     };
   }).filter(Boolean)
     .sort((a, b) => b.score - a.score)

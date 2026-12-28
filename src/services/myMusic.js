@@ -22,7 +22,12 @@ export function suggestions(seed, pool, votes) {
     !(Number.isFinite(seed.energy) && Number.isFinite(t.energy) && Math.abs(seed.energy-t.energy)>0.25));
   return playlistMatches(seed,candidates,Math.min(4,seed.bpm*.03))
     .filter(t=>t.score>=72)
-    .map(t=>({...t,familiar:known.has(clean(artist(t)))}))
+    .map(t=>{
+      const familiar=known.has(clean(artist(t)));
+      return {...t,familiar,assessment:{...t.assessment,
+        preferenceScope:'directional_playlist',
+        rankScore:t.score+(familiar?6:0)}};
+    })
     .sort((a,b)=>b.score-a.score+6*(Number(b.familiar)-Number(a.familiar)));
 }
 

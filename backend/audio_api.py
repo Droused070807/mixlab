@@ -96,6 +96,16 @@ def compact_track(path, modified):
                          "frequencyBands": {k: array("d", v) for k,v in feat["frequencyBands"].items()}}}
 
 
+
+@lru_cache(maxsize=4096)
+def identity_summary(path, modified):
+    """Only cache small metadata for identity queries; rankers load DSP arrays separately."""
+    full = load_analysis(path.stem)
+    return {**{k:full[k] for k in ("audioId","title","artist","duration","tempo","pitch","version","filename")},
+            **{k:full[k] for k in ("fileSize","fileMtimeNs","isrc") if k in full},
+            "waveformBins":len(full["waveform"]["max"])}
+
+
 @router.get("/library")
 def library():
     tracks = []
@@ -104,7 +114,7 @@ def library():
 
     for path in sorted(ANALYSIS.glob("*.json")):
         try:
-            result = compact_track(path, path.stat().st_mtime_ns)
+            result = identity_summary(path, path.stat().st_mtime_ns)
             resolve_audio(result)
 
             tracks.append({

@@ -107,3 +107,23 @@ class AudioApiTests(TestCase):
         item["filename"]="../outside.wav"
         analysis.write_text(json.dumps(item))
         self.assertEqual(self.client.get(f"/api/audio/stream/{self.a}").status_code,400)
+
+    def test_unified_audio_adapter_preserves_ranking(self):
+        legacy=self.client.post(f"/api/audio/matches/{self.a}",json={}).json()
+        response=self.client.post("/api/recommendations",json={"scope":"audio","audioId":self.a})
+        self.assertEqual(response.status_code,200)
+        rows=response.json()["recommendations"]
+        self.assertEqual([(r["audioId"],r.get("score"),r["eligible"]) for r in rows],
+                         [(r["audioId"],r.get("score"),r["eligible"]) for r in legacy])
+        self.assertEqual(rows[0]["assessment"]["transition"]["status"],"plan_available")
+        self.assertFalse(rows[0]["assessment"]["transition"]["rendered"])
+
+    def test_playlist_linked_audio_reports_plan_not_render(self):
+        body={"scope":"playlist","seed":{"name":"a — Fixture","audioId":self.a,"bpm":120,"key":"8A"},
+              "tracks":[{"name":"b — Fixture","audioId":self.b,"bpm":120,"key":"8A"}]}
+        response=self.client.post("/api/recommendations",json=body)
+        self.assertEqual(response.status_code,200)
+        assessment=response.json()["recommendations"][0]["assessment"]
+        self.assertEqual(assessment["scoreBasis"],"metadata_heuristic")
+        self.assertEqual(assessment["transition"]["status"],"plan_available")
+        self.assertFalse(assessment["transition"]["rendered"])

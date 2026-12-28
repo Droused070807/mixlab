@@ -129,14 +129,19 @@ def rank(seed, tracks, overrides, mode="classic", history=()):
             vote = votes.get(key, "neutral")
             if reference and vote == "neutral":
                 continue
-            row = dict(audioId=other["audioId"], vote=vote, eligible=False)
+            row = dict(audioId=other["audioId"], vote=vote, eligible=False,
+                       planStatus="incompatible")
             if not reference:
                 rows.append(row)
             try:
                 cue = plan(seed, other)
-            except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            except ValueError:
+                continue
+            except (KeyError, TypeError, ZeroDivisionError):
+                row["planStatus"] = "unavailable"
                 continue
             row["approved"] = cue["approved"]
+            row["planStatus"] = "plan_available"
             if mode != "classic":
                 learned = model_scores(seed["audioId"], other["audioId"])
                 if learned:
@@ -191,6 +196,7 @@ def rank(seed, tracks, overrides, mode="classic", history=()):
             distance = sum(w*(row["scores"][k]-ref["scores"][k])**2 for k,w in weights.items())
             shift += (1 if ref["vote"] == "like" else -1)*math.exp(-distance/.04)
         row["adjustment"] = round(6*math.tanh(shift), 1)
+        row["compatibilityScore"] = min(100,max(0,row.get("classicScore", round(100*row["base"]))))
         row["score"] = min(100, max(0, round(100*row.pop("base") + row["adjustment"])))
         strong = row["score"] >= 60
         if row["engine"] == "personal":

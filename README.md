@@ -98,6 +98,34 @@ analyzed file. Title/artist/duration-only matches remain suggestions requiring
 review, and ambiguous recordings are never automatically selected. ISRC links
 identify recordings, not identical masters.
 
+### Unified recommendation contract (v1.0)
+
+`POST /api/recommendations` accepts three scopes:
+
+| Scope | Required inputs | Ranking policy |
+| --- | --- | --- |
+| `catalog` | Catalog/Spotify `id`, optional `seed`, options | Existing DuckDB catalog and personalized rankers |
+| `playlist` | `seed`, `tracks`, `tolerance` | Shared metadata compatibility |
+| `audio` | Exact local `audioId`, `mode`, `votes` | Existing Classic, Hybrid, Two-stage or experimental Personalized |
+
+The response includes `contractVersion`, `scope`, `source`, and ordered
+`recommendations`. Each row carries an `assessment` with requested/actual
+engine, score basis, compatibility score, ranking score, discovery score
+when available, component scores, missing components, eligibility, fallback,
+preference scope and a separate transition assessment. A metadata fit is
+not an audio similarity score; these scores are not calibrated against one
+another, and ranking points may include preference adjustments. The original
+ranking order is retained rather than averaging scores from different engines.
+
+Transition status is explicit: `metadata_only`, `review_required`,
+`not_evaluated`, `plan_available`, `incompatible`, or `unavailable`.
+A cue plan does not prove rendering or listening quality. No recommendation
+response claims a rendered transition. Legacy API routes remain available.
+Discover and Audio Lab use the unified API; playlist scoring also works offline
+via a fixture-tested browser implementation. My Music retains directional
+feedback; Audio Lab retains symmetric recording-pair votes. Classic remains
+the default audio ranker.
+
 ### Cue selection
 
 Listener-approved entries in `research/audio/beat_research/transition_intelligence.json` apply only to the exact recording IDs in the tested order. The listener pick refers to prior research, not a rating of the new WAV. Other pairs use a 16-beat overlap near the end of A and the first detected beat of B. This estimate assumes a steady grid and does not verify phrase boundaries, key or vocal overlap. The fallback rejects drift over 120 ms or duration adjustments over 8%. Deck B stays time-stretched through the end of the clip.

@@ -118,3 +118,34 @@ class CatalogApiTests(TestCase):
                 response = self.client.get("/api/health")
             self.assertEqual(response.status_code, 503)
             self.assertEqual(response.json()["detail"], "Catalog unavailable")
+
+    def test_unified_catalog_preserves_legacy_order_and_scores(self):
+        legacy=self.client.get("/api/recommend?id=seed").json()
+        response=self.client.post("/api/recommendations",json={"scope":"catalog","id":"seed"})
+        self.assertEqual(response.status_code,200)
+        data=response.json()
+        self.assertEqual(data["contractVersion"],"1.0")
+        self.assertEqual(data["scope"],"catalog")
+        self.assertEqual([(r["spotifyId"],r["score"],r["rankScore"]) for r in data["recommendations"]],
+                         [(r["spotifyId"],r["score"],r["rankScore"]) for r in legacy["recommendations"]])
+        for r in data["recommendations"]:
+            a=r["assessment"]
+            self.assertEqual(a["scoreBasis"],"metadata_heuristic")
+            self.assertEqual(a["compatibilityScore"],r["score"])
+            self.assertEqual(a["rankScore"],r["rankScore"])
+            self.assertFalse(a["transition"]["rendered"])
+
+    def test_unified_personalized_parity(self):
+        legacy={"id":"seed","tracks":[{"spotifyId":"seed"}],"style":"similar","strength":.25}
+        old=self.client.post("/api/recommend/personalized",json=legacy)
+        new=self.client.post("/api/recommendations",json={**legacy,"scope":"catalog"})
+        self.assertEqual(old.status_code,200)
+        self.assertEqual(new.status_code,200)
+        self.assertEqual([(r["spotifyId"],r["rankScore"]) for r in new.json()["recommendations"]],
+                         [(r["spotifyId"],r["rankScore"]) for r in old.json()["recommendations"]])
+        self.assertTrue(all(r["assessment"]["engine"]=="catalog_personalized" for r in new.json()["recommendations"]))
+
+    def test_unified_catalog_rejects_mismatched_seed(self):
+        response=self.client.post("/api/recommendations",json={"scope":"catalog","id":"seed",
+             "seed":{"name":"Different — Artist","spotifyId":"different","bpm":120,"key":"8B"}})
+        self.assertEqual(response.status_code,422)

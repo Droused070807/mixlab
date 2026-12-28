@@ -1,4 +1,6 @@
 import {useEffect, useState} from 'react';
+import {recommendAudio} from './services/localCatalog.js';
+import {transitionLabel} from './services/recommendationLabels.js';
 
 const storageKey = 'mixlab.pairVotes.v1';
 
@@ -22,13 +24,8 @@ export default function PairPicker({tracks, a, b, setA, setB}) {
     const controller = new AbortController();
     const {signal} = controller;
     setError('');
-    fetch('/catalog-api/api/audio/matches/' + a + '?mode=' + mode, {
-      method: 'POST', signal, headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(votes)
-    }).then(response => {
-      if (!response.ok) throw Error('Song matching unavailable. Check the local API or choose Deck B manually.');
-      return response.json();
-    }).then(data => {
+    recommendAudio(a,mode,votes,signal).then(response=>{
+      const data=response.recommendations;
       if (signal.aborted) return;
       setRows(data);
       setB(previous => previous || data.find(row => row.eligible)?.audioId || '');
@@ -37,7 +34,7 @@ export default function PairPicker({tracks, a, b, setA, setB}) {
   }, [a, votes, tracks, setB, mode]);
 
   const names = new Map(tracks.map(t => [t.audioId, t.title + ' — ' + t.artist]));
-  const picks = rows?.filter(row => row.eligible).slice(0, 3);
+  const picks = rows?.filter(row => row.assessment?.eligible ?? row.eligible).slice(0, 3);
   const selected = rows?.find(row => row.audioId === b);
 
   function rate(vote) {
@@ -90,7 +87,7 @@ export default function PairPicker({tracks, a, b, setA, setB}) {
         onClick={() => setB(row.audioId)}>
         <span className="flex items-center justify-between text-xs text-accent">
           {row.vote === 'like' ? 'Liked pair' : row.approved ? 'Approved transition' : 'Suggested'}
-          <strong>{row.score}/100</strong>
+          <strong>{row.assessment.rankScore}/100</strong>
         </span>
         {mode !== 'classic' && row.engine === 'classic' && <small>Classic fallback</small>}
         <span className="my-2 block break-words font-bold">{names.get(row.audioId)}</span>
@@ -110,6 +107,7 @@ export default function PairPicker({tracks, a, b, setA, setB}) {
         {selected.discoveryRank && ' · Rank ' + selected.discoveryRank}
         {selected.shortlisted === false && ' · Outside shortlist'}
       </p>}
+      {selected.assessment && <p className="text-xs text-muted">{transitionLabel(selected.assessment.transition)}</p>}
       {selected.scores && <p className="text-xs text-muted">{Object.entries(selected.scores)
         .map(([label,score]) => label + ' ' + score).join(' · ')}
         {!!selected.adjustment && ' · Taste ' + (selected.adjustment > 0 ? '+' : '') + selected.adjustment}</p>}
@@ -122,6 +120,6 @@ export default function PairPicker({tracks, a, b, setA, setB}) {
       </div>
       {temporary && <p>Browser storage unavailable. Feedback lasts for this selection only.</p>}
     </div>}
-    <p className="text-xs text-muted">Scores estimate similarity out of 100. Pair preferences apply both ways and are saved in this browser.</p>
+    <p className="text-xs text-muted">Audio scores estimate compatibility out of 100, not rendered quality. Pair preferences apply both ways and are saved in this browser.</p>
   </section>;
 }

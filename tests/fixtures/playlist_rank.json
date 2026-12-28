@@ -1,0 +1,18 @@
+{
+  "seed":{"name":"Seed — Fixture","spotifyId":"seed","bpm":120,"key":"1A","energy":0.5,"danceability":0.5},
+  "tolerance":6,
+  "tracks":[
+    {"name":"Normal — Fixture B","spotifyId":"normal","bpm":120,"key":"1A","energy":0.5,"danceability":0.5},
+    {"name":"Double — Fixture C","spotifyId":"double","bpm":60,"key":"12A","energy":0.5,"danceability":0.5},
+    {"name":"Half — Fixture D","spotifyId":"half","bpm":240,"key":"1B","energy":0.5,"danceability":0.5},
+    {"name":"Unknown features — Fixture E","spotifyId":"unknown","bpm":120,"key":"1A"},
+    {"name":"Boundary — Fixture F","spotifyId":"boundary","bpm":126,"key":"1A","energy":0.5,"danceability":0.5},
+    {"name":"Wrong key — Fixture G","spotifyId":"wrong","bpm":120,"key":"4A"},
+    {"name":"Invalid key — Fixture H","spotifyId":"invalid","bpm":120,"key":"1X"},
+    {"name":"Out of range — Fixture I","spotifyId":"far","bpm":127,"key":"1A"},
+    {"name":"Duplicate — Fixture B","spotifyId":"normal","bpm":125,"key":"1A"}
+  ],
+  "expected":[
+    ["normal",100,"Normal"],["half",98,"Half-time"],["double",96,"Double-time"],["unknown",90,"Normal"],["boundary",60,"Normal"]
+  ]
+}

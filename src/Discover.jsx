@@ -5,7 +5,7 @@ import {Search, Plus, Music2, ArrowRight,
 import * as catalog from './services/localCatalog.js';
 import * as discovery from './services/discovery.js';
 import * as spotify from './services/spotify.js';
-import {playlistMatches} from './services/playlistMix.js';
+import {transitionLabel} from './services/recommendationLabels.js';
 
 function hasMixMetadata(track) {
   return Number.isFinite(Number(track.bpm)) &&
@@ -56,7 +56,7 @@ function TrackRow({track, onSelect, onAdd, added, addedIds}) {
               <span className="text-xs text-muted">/100</span>
             </div>
             <div className="mt-1 text-[10px] text-muted">
-              Mix score
+              Metadata fit
             </div>
           </div>
         )}
@@ -96,6 +96,9 @@ function TrackRow({track, onSelect, onAdd, added, addedIds}) {
           </span>
         )}
 
+        {track.assessment && <span className="rounded-md bg-[#303831] px-2 py-1 text-muted">
+          {transitionLabel(track.assessment.transition)}
+        </span>}
         {!ready && (
           <span className="rounded-md bg-amber-500/10 px-2 py-1 text-amber-400">
             Metadata required
@@ -289,20 +292,15 @@ export default function Discover({tracks, onAdd}) {
       );
       return;
     }
-    if (scope === 'playlist') {
-      setLoading(false);
-      setMatchError('');
-      setMatches(playlistMatches(seed, tracks, tolerance));
-      return;
-    }
-
     const controller = new AbortController();
     setLoading(true);
     setMatches([]);
     setMatchError('');
 
     (
-      personalStrength > 0 && ranking !== 'harmonic'
+      scope === 'playlist'
+        ? catalog.recommendPlaylist(seed,tracks,tolerance,controller.signal)
+        : personalStrength > 0 && ranking !== 'harmonic'
         ? catalog.personalizedRecommend(
             seed.catalogId || seed.spotifyId,
             tolerance,
@@ -315,7 +313,7 @@ export default function Discover({tracks, onAdd}) {
               familiar: [...new Set(tracks.map(t =>
                 t.artists || t.name.split(' — ').slice(1).join(' — ')
               ).filter(Boolean))].join(';').slice(0, 8000)
-            }
+            },seed
           )
         : catalog.recommend(
             seed.catalogId || seed.spotifyId,
@@ -327,13 +325,13 @@ export default function Discover({tracks, onAdd}) {
               familiar: [...new Set(tracks.map(t =>
                 t.artists || t.name.split(' — ').slice(1).join(' — ')
               ).filter(Boolean))].join(';').slice(0, 8000)
-            }
+            },seed
           )
     ).then(data => {
       if (!controller.signal.aborted) {
         setMatches(data.recommendations);
 
-        spotify.recommendationArtwork(
+        if(scope!=='playlist') spotify.recommendationArtwork(
           data.recommendations,
           controller.signal,
           (id, metadata) => {
@@ -584,7 +582,7 @@ export default function Discover({tracks, onAdd}) {
               <p className="text-sm text-muted">No compatible tracks found.</p>}
 
             <p className="text-xs text-muted">
-              Mix scores are heuristic, not probabilities.
+              Metadata fits are heuristic, not probabilities.
               Energy preferences affect balanced and familiar rankings.
               Genre and actual audio transitions are not analyzed.
             </p>

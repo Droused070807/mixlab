@@ -1,3 +1,4 @@
+import {playlistMatches} from './playlistMix.js';
 import {mergeMetadata,recordingRequest,applyAudioResolution} from './recordingIdentity.js';
 async function request(path, options = {}) {
   if (!import.meta.env?.DEV) {
@@ -23,12 +24,38 @@ export const search = (q, signal) =>
     q, limit: 50
   }), {signal});
 
-export const recommend = (
-  id, tolerance = 6, signal, preferences = {}
-) =>
-  request('recommend?' + new URLSearchParams({
-    id, tolerance, limit: 30, ...preferences
-  }), {signal});
+export async function requestRecommendations(body,signal) {
+  const response=await request('recommendations',{
+    method:'POST',headers:{'Content-Type':'application/json'},signal,
+    body:JSON.stringify(body)
+  });
+  if(response.contractVersion!=='1.0'||response.scope!==body.scope||!Array.isArray(response.recommendations))
+    throw Error('Unsupported recommendation response');
+  return response;
+}
+
+export const recommend = (id,tolerance=6,signal,preferences={},seed) =>
+  requestRecommendations({scope:'catalog',id,tolerance,limit:30,...preferences,seed},signal);
+
+export async function recommendPlaylist(seed,tracks,tolerance,signal) {
+  try {
+    if(tracks.length>1000) throw Error('Use browser for large playlist');
+    const response=await requestRecommendations({scope:'playlist',seed,tracks,tolerance},signal);
+    // Keep client-only artwork, identity and provenance fields on playlist rows.
+    const originals=new Map(tracks.map(t=>[JSON.stringify([t.spotifyId||null,t.name]),t]));
+    return {...response,recommendations:response.recommendations.map(row=>({
+      ...originals.get(JSON.stringify([row.spotifyId||null,row.name])),...row
+    }))};
+  } catch(e) {
+    if(signal?.aborted) throw e;
+    return {contractVersion:'1.0',scope:'playlist',source:seed,
+      recommendations:playlistMatches(seed,tracks,tolerance),
+      transport:'browser',warning:'Local API unavailable; metadata scored in browser. Audio not evaluated.'};
+  }
+}
+
+export const recommendAudio=(audioId,mode,votes,signal)=>
+  requestRecommendations({scope:'audio',audioId,mode,votes},signal);
 
 export async function metadata(tracks, signal) {
   const ids = [...new Set(tracks
@@ -175,33 +202,11 @@ export async function profile(tracks, signal) {
   });
 }
 
-export async function personalizedRecommend(
-  id,
-  tolerance,
-  tracks,
-  strength,
-  signal,
-  preferences = {}
-) {
-  return request('recommend/personalized', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    signal,
-    body: JSON.stringify({
-      ...preferences,
-      id,
-      tolerance,
-      limit: 30,
-      strength,
-      tracks: tracks
-        .filter(t => t.spotifyId)
-        .slice(0, 1000)
-        .map(t => ({
-          spotifyId: t.spotifyId,
-          catalogId: t.catalogId || null,
-          name: t.name || '',
-          artists: t.artists || ''
-        }))
-    })
-  });
+export async function personalizedRecommend(id,tolerance,tracks,strength,signal,preferences={},seed) {
+  return requestRecommendations({
+    scope:'catalog',id,tolerance,limit:30,strength,...preferences,seed,
+    tracks:tracks.filter(t=>t.spotifyId).slice(0,1000).map(t=>({
+      spotifyId:t.spotifyId,catalogId:t.catalogId||null,name:t.name||'',artists:t.artists||''
+    }))
+  },signal);
 }
