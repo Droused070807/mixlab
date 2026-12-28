@@ -7,6 +7,7 @@ import * as localCatalog from './services/localCatalog.js';
 import MyMusic from './MyMusic.jsx';
 import Discover from './Discover.jsx';
 import AudioLab from './AudioLab.jsx';
+import {audioStatusLabel,mergeMetadata,applyAudioResolution} from './services/recordingIdentity.js';
 
 function readSaved(){try{const value=JSON.parse(localStorage.getItem('mixlab'));if(value&&Array.isArray(value.tracks))return {tracks:value.tracks,plans:value.plans||{}};}catch{}return {tracks:[],plans:{}};}
 function Waveform({category,preset,length}){
@@ -72,6 +73,8 @@ async function analyzeFile(file){
 }
 export default function App(){
   const [page,setPage]=useState('Studio');
+  const [selectedAudio,setSelectedAudio]=useState('');
+  function openAudio(audioId){setSelectedAudio(audioId);setPage('Audio Lab');}
   const [catalogStatus,setCatalogStatus]=useState('checking');
 
   useEffect(()=>{
@@ -131,15 +134,15 @@ export default function App(){
       let localUpdated=0;
       try{
         setMetadataProgress('Searching local catalog...');
-        const local=await localCatalog.metadata(tracks);
+        const local=await localCatalog.enrichAndResolve(tracks);
         working=local.tracks;
         localUpdated=local.updated;
-        const found=new Map(working.map(t=>[t.spotifyId,t]));
+        const found=new Map(working.filter(t=>t.spotifyId).map(t=>[t.spotifyId,t]));
+        const byOriginal=new Map(tracks.map((t,i)=>[t,working[i]]));
         setTracks(old=>old.map(t=>{
-          const f=found.get(t.spotifyId);
-          if(!f||!t.spotifyId||(t.bpm&&t.key))return t;
-          return {...t,bpm:t.bpm||f.bpm,key:t.key||f.key,
-            source:f.source};
+          const f=t.spotifyId?found.get(t.spotifyId):byOriginal.get(t);
+          if(!f)return t;
+          return applyAudioResolution(f.catalogMatch?mergeMetadata(t,f):t,f.audioResolution);
         }));
       }catch{
         setMetadataProgress('Local catalog unavailable. Using archive...');
@@ -147,7 +150,7 @@ export default function App(){
 
       if(!working.some(t=>t.spotifyId&&(!t.bpm||!t.key))){
         setMetadataProgress('Lookup finished');
-        notify('Updated '+localUpdated+' tracks from local catalog.');
+        notify('Updated '+localUpdated+' tracks from catalog or local audio.');
         return;
       }
 
@@ -178,7 +181,7 @@ export default function App(){
   async function doImport(){setBusy(true);try{const next=await spotify.importPlaylist(playlist,n=>notify('Loading Spotify playlist: '+n+' tracks...'));if(tracks.length&&!confirm('Replace your current set with '+next.length+' Spotify tracks?'))return;let imported=next;
       let updated=0;
       try{
-        const result=await localCatalog.metadata(next);
+        const result=await localCatalog.enrichAndResolve(next);
         imported=result.tracks;
         updated=result.updated;
       }catch{}
@@ -200,8 +203,8 @@ export default function App(){
         </span>
       </div>
     </div></header>
-    {page==='My Music' ? <MyMusic tracks={tracks}/> : page==='Audio Lab'
-      ? <AudioLab/>
+    {page==='My Music' ? <MyMusic tracks={tracks} onOpenAudio={openAudio}/> : page==='Audio Lab'
+      ? <AudioLab initialAudioId={selectedAudio}/>
       : page==='Discover'
       ? <Discover tracks={tracks} onAdd={addDiscovered}/>
       : <main className="mx-auto grid max-w-[1500px] gap-6 px-4 py-7 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)]">
@@ -211,7 +214,7 @@ export default function App(){
         <label className="label mt-3">Spotify developer client ID</label><input className="field" placeholder="32-character Client ID" value={client} onChange={e=>setClient(e.target.value)}/>
         <div className="mt-3 grid grid-cols-2 gap-2"><button className="btn" disabled={busy} onClick={async()=>{if(isConnected){spotify.disconnect();setConnected(false);notify('Spotify disconnected.');}else try{await spotify.connect(client);}catch(e){notify(e.message);}}}><Radio size={15}/>{isConnected?'Disconnect':'Connect Spotify'}</button><button className="btn-primary" disabled={busy||!isConnected} onClick={doImport}><Upload size={15}/> Import</button></div>
         <p className="mt-2 text-[11px] leading-5 text-muted">{isConnected?'● Spotify connected':'Spotify PKCE redirect: '+location.origin+'/'}</p>
-        <div className="mt-4 rounded-xl border border-line p-3"><div className="text-xs font-semibold">Metadata coverage</div><p className="mt-2 text-xs text-muted">{tracks.filter(t=>t.bpm>0).length}/{tracks.length} BPM · {tracks.filter(t=>t.key).length}/{tracks.length} key</p><button className="btn mt-3 w-full" disabled={busy||metadataBusy||!tracks.some(t=>t.spotifyId&&(!t.bpm||!t.key))} onClick={enrich}><Sparkles size={15}/> {metadataBusy?'Looking up metadata…':'Look up BPM & key'}</button>
+        <div className="mt-4 rounded-xl border border-line p-3"><div className="text-xs font-semibold">Metadata coverage</div><p className="mt-2 text-xs text-muted">{tracks.filter(t=>t.bpm>0).length}/{tracks.length} BPM · {tracks.filter(t=>t.key).length}/{tracks.length} key</p><button className="btn mt-3 w-full" disabled={busy||metadataBusy||!tracks.length} onClick={enrich}><Sparkles size={15}/> {metadataBusy?'Looking up metadata…':'Refresh metadata & local audio'}</button>
     {metadataProgress&&<p className="mt-2 text-xs text-accent">{metadataProgress}</p>}<p className="mt-2 text-[11px] text-muted">Background metadata lookup. Keep mixing while it runs.</p></div>
         <div className="my-5 border-t border-line"/>
         <label className="label">Bulk import · Song | BPM | Key</label><textarea className="field" rows={3} placeholder={'Track — artist | 124 | 8A\nAnother — artist | 126 | 9A'} value={bulk} onChange={e=>setBulk(e.target.value)}/><button className="btn mt-2 w-full" onClick={bulkImport}>Import track list</button>
@@ -221,7 +224,7 @@ export default function App(){
         <label className="label">Add a track</label><input className="field" placeholder="Song — artist" value={name} onChange={e=>setName(e.target.value)}/><div className="grid grid-cols-2 gap-2"><input className="field" type="number" min="1" max="300" placeholder="BPM" value={bpm} onChange={e=>setBpm(e.target.value)}/><input className="field" placeholder="Camelot key" value={key} onChange={e=>setKey(e.target.value)}/></div><button className="btn-primary mt-2 w-full" onClick={manual}><Plus size={15}/> Add track</button>
         <div className="mt-5 space-y-2">{tracks.map((t,i)=><div key={i} className="flex items-center gap-2 rounded-xl border border-line bg-[#202722] p-2.5">
           {t.cover?<img src={t.cover} alt="" className="h-10 w-10 rounded-lg object-cover"/>:<div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#304033] text-xs text-accent">{i+1}</div>}
-          <div className="min-w-0 flex-1"><div className="truncate text-xs font-semibold" title={t.name}>{t.name}</div><div className="mt-1 text-[11px] text-muted">{t.bpm||'?'} BPM · {t.key||'Key unknown'} {t.duration?' · '+fmt(t.duration):''}</div><div className="text-[10px] text-muted">{t.source}</div>{t.url?.startsWith('https://open.spotify.com/track/')&&<a href={t.url} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center gap-1 text-[11px] text-accent">Spotify <ExternalLink size={10}/></a>}</div>
+          <div className="min-w-0 flex-1"><div className="truncate text-xs font-semibold" title={t.name}>{t.name}</div><div className="mt-1 text-[11px] text-muted">{t.bpm||'?'} BPM · {t.key||'Key unknown'} {t.duration?' · '+fmt(t.duration):''}</div><div className="text-[10px] text-muted">{t.source}{t.metadataProvenance?.bpm&&<span> · BPM: {t.metadataProvenance.bpm}</span>}</div>{t.audioResolution&&<div className="text-[10px] text-muted">{audioStatusLabel(t.audioResolution)} {t.audioResolution.status==='linked'&&<button className="text-accent" onClick={()=>openAudio(t.audioResolution.audioId)}>Open in Audio Lab</button>}</div>}{t.url?.startsWith('https://open.spotify.com/track/')&&<a href={t.url} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center gap-1 text-[11px] text-accent">Spotify <ExternalLink size={10}/></a>}</div>
           <button className="mini" title="Edit" onClick={()=>edit(i)}>Edit</button><button className="mini" title="Move up" disabled={!i} onClick={()=>move(i,-1)}><ArrowUp size={13}/></button><button className="mini" title="Move down" disabled={i===tracks.length-1} onClick={()=>move(i,1)}><ArrowDown size={13}/></button><button className="mini" title="Remove" onClick={()=>replace(tracks.filter((_,j)=>i!==j))}><Trash2 size={13}/></button>
         </div>)}{!tracks.length&&<p className="rounded-xl border border-dashed border-line py-6 text-center text-xs text-muted">Your set is empty. Import songs to start.</p>}</div>
       </section>

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {library,recording,suggestions} from './myMusic.js';
+import {library,suggestions} from './myMusic.js';
 
 const a={name:'A — One',bpm:120,key:'1A',energy:0.5};
 const b={...a,name:'B — Two',key:'12A'};
@@ -16,11 +16,8 @@ test('directional skips and artist preference',()=>{
   assert.equal(suggestions(a,[b],[{a,b,good:false}]).length,0);
   assert.equal(suggestions(b,[a],[{a,b,good:false}]).length,1);
 });
-test('deduplicate and require artist and title',()=>{
+test('deduplicate library entries',()=>{
   assert.deepEqual(library([a],[a,b]),[a,b]);
-  const audio=[{title:'A (Lyrics) - Channel',artist:'One'}];
-  assert.equal(recording(a,audio),audio[0]);
-  assert.equal(recording({...a,name:'A — Two'},audio),undefined);
 });
 import {importPairs} from './myMusic.js';
 test('past mixes retain direction, multiple exits and remix names across imports',()=>{

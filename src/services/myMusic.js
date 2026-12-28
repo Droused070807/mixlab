@@ -3,10 +3,6 @@ import {playlistMatches} from './playlistMix.js';
 export const id = t => t.spotifyId || t.name;
 export const artist = t => String(t.artists || t.name.split(' — ')[1] || '').split(/[,;]/)[0].trim();
 const clean = s => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu,'');
-const title = s => clean(s.split(/\s*\(lyrics\)/i)[0]);
-export const recording = (t, audio) => audio.find(a =>
-  clean(a.artist || '') && clean(a.artist) === clean(artist(t)) &&
-  title(a.title || '') === title(t.name.split(' — ')[0]));
 export const ready = t => t.bpm > 0 && /^(1[012]|[1-9])[AB]$/.test(t.key);
 export function library(tracks, extras) {
   const all = new Map();

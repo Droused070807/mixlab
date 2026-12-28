@@ -405,9 +405,9 @@ function Deck({label,tracks,id,onSelect,color,mixGain}){
   );
 }
 
-export default function AudioLab(){
+export default function AudioLab({initialAudioId=''}){
   const [tracks,setTracks]=useState([]);
-  const [a,setA]=useState('');
+  const [a,setA]=useState(initialAudioId);
   const [b,setB]=useState('');
   function chooseStart(id){ setA(id); setB(''); }
   const [crossfade,setCrossfade]=useState(.5);
@@ -436,7 +436,7 @@ export default function AudioLab(){
         setTracks(list);
 
         setA(old=>list.some(t=>t.audioId===old)
-          ?old:list[0]?.audioId||'');
+          ?old:initialAudioId?'':list[0]?.audioId||'');
 
         setB(old=>list.some(t=>t.audioId===old)
           ?old:'');
@@ -451,7 +451,7 @@ export default function AudioLab(){
       });
 
     return ()=>controller.abort();
-  },[refresh]);
+  },[refresh,initialAudioId]);
 
   return (
     <main className="mx-auto max-w-[1500px] space-y-6 px-5 py-8">
@@ -481,10 +481,11 @@ export default function AudioLab(){
         <>
           <p className="text-sm text-muted">
             {tracks.length} analyzed local recordings
+            {initialAudioId&&!tracks.some(t=>t.audioId===initialAudioId)&&<span className="block text-amber-400">Selected recording is no longer available. Choose a local recording manually.</span>}
           </p>
 
-          {tracks.length >= 2 ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
-            <p className="text-muted">Analyze two local recordings to unlock previews.</p>}
+          {tracks.length >= 2 && a ? <PairPicker key={a} tracks={tracks} a={a} b={b} setA={chooseStart} setB={setB}/> :
+            <p className="text-muted">{tracks.length>=2?"Choose a starting recording to unlock previews.":"Analyze two local recordings to unlock previews."}</p>}
           {a && b && <TransitionPreview key={a+b} a={a} b={b}/>}
           <div className="grid gap-5 xl:grid-cols-2">
             <Deck

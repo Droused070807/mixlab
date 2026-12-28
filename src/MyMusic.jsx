@@ -1,7 +1,8 @@
 import {useEffect,useMemo,useState} from 'react';
 import {importPlaylist} from './services/spotify.js';
-import {metadata} from './services/localCatalog.js';
-import {importPairs,pairKey,songKey,id,artist,library,ready,recording,suggestions} from './services/myMusic.js';
+import {enrichAndResolve,resolveAudio} from './services/localCatalog.js';
+import {audioStatusLabel} from './services/recordingIdentity.js';
+import {importPairs,pairKey,songKey,id,artist,library,ready,suggestions} from './services/myMusic.js';
 
 function read(key) {
   try {return JSON.parse(localStorage.getItem(key)) || []} catch {return []}
@@ -11,7 +12,7 @@ function Song({track}) {
     href={'https://open.spotify.com/track/'+encodeURIComponent(track.spotifyId)}>{track.name} ↗</a> : track.name;
 }
 
-export default function MyMusic({tracks}) {
+export default function MyMusic({tracks,onOpenAudio}) {
   const [extras,setExtras]=useState(()=>read('mixlab.favorites'));
   const [votes,setVotes]=useState(()=>read('mixlab.pairs'));
   const [input,setInput]=useState('');
@@ -21,15 +22,17 @@ export default function MyMusic({tracks}) {
   const [url,setUrl]=useState('');
   const [busy,setBusy]=useState(false);
   const [message,say]=useState('');
+  const pool=useMemo(()=>library(tracks,extras),[tracks,extras]);
   useEffect(()=>{
     const controller=new AbortController();
-    fetch('/catalog-api/api/audio/library',{signal:controller.signal})
-      .then(r=>r.json()).then(data=>setAudio(data.tracks || false))
+    setAudio(null);
+    resolveAudio(pool,controller.signal)
+      .then(data=>{if(!controller.signal.aborted)setAudio(data)})
       .catch(()=>{if(!controller.signal.aborted)setAudio(false)});
     return ()=>controller.abort();
-  },[]);
-  const pool=useMemo(()=>library(tracks,extras),[tracks,extras]);
-  const playable=useMemo(()=>audio ? pool.filter(t=>recording(t,audio)) : [],[pool,audio]);
+  },[pool]);
+  const playable=audio?audio.filter(t=>t.audioResolution.status==='linked'):[];
+  const review=audio?audio.filter(t=>['candidate','ambiguous'].includes(t.audioResolution.status)):[];
   const counts=new Map();
   for(const t of pool) if(artist(t)) counts.set(artist(t),(counts.get(artist(t))||0)+1);
   const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,5);
@@ -49,7 +52,7 @@ export default function MyMusic({tracks}) {
     try {
       const list=await importPlaylist(url,n=>say('Read '+n+' tracks…'));
       say('Checking tempo and key…');
-      const result=await metadata(list).catch(()=>({tracks:list}));
+      const result=await enrichAndResolve(list).catch(()=>({tracks:list}));
       const next=library(extras,result.tracks);
       localStorage.setItem('mixlab.favorites',JSON.stringify(next));
       setExtras(next);setUrl('');say(next.length-extras.length+' new favorites saved in this browser.');
@@ -59,7 +62,7 @@ export default function MyMusic({tracks}) {
     <div className="label text-accent">Studio + favorite playlists</div>
     <h1 className="text-3xl font-bold">My Music</h1>
     <div className="grid gap-3 sm:grid-cols-3">
-      {[[pool.length,'Unique tracks'],[pool.filter(ready).length,'With BPM and key'],[audio?playable.length:audio===null?'…':'Offline','Possible local versions']].map(([n,label])=>
+      {[[pool.length,'Unique tracks'],[pool.filter(ready).length,'With BPM and key'],[audio?playable.length:audio===null?'…':'Offline','Linked local audio']].map(([n,label])=>
         <div className="panel" key={label}><div className="text-3xl font-bold text-accent">{n}</div><span className="text-sm text-muted">{label}</span></div>)}
     </div>
     <p className="text-sm text-muted">{top.map(([name,count])=>name+' · '+count).join('     /     ')}</p>
@@ -92,8 +95,9 @@ export default function MyMusic({tracks}) {
           <p role="status" className="text-sm">{message}</p>
         </div>
         <div className="panel space-y-2"><h2 className="font-bold">Blind test readiness</h2>
-          <p className="text-sm text-muted">Audio Lab needs local files for both songs. Verify versions by ear before mixing.</p>
-          {playable.map(t=><p key={id(t)} className="text-sm text-accent">{t.name}</p>)}
+          <p className="text-sm text-muted">Spotify-only tracks still support metadata recommendations. Review possible local versions before rendering.</p>
+          {playable.map(t=><p key={id(t)} className="text-sm text-accent">{t.name} <button className="mini" onClick={()=>onOpenAudio?.(t.audioResolution.audioId)}>Open</button></p>)}
+          {review.map(t=><p key={id(t)} className="text-sm text-muted">{t.name} · {audioStatusLabel(t.audioResolution)} {t.audioResolution.status==='candidate'&&<button className="mini" onClick={()=>onOpenAudio?.(t.audioResolution.candidateAudioIds[0])}>Review version</button>}</p>)}
         </div>
         <div className="panel space-y-3"><h2 className="font-bold">Pair history · {votes.length}</h2>
           <details>

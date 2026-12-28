@@ -1,5 +1,6 @@
+import {mergeMetadata,recordingRequest,applyAudioResolution} from './recordingIdentity.js';
 async function request(path, options = {}) {
-  if (!import.meta.env.DEV) {
+  if (!import.meta.env?.DEV) {
     throw Error('Local catalog is available in development only.');
   }
 
@@ -31,11 +32,13 @@ export const recommend = (
 
 export async function metadata(tracks, signal) {
   const ids = [...new Set(tracks
-    .filter(t => t.spotifyId && (!t.bpm || !t.key))
+    .filter(t => t.spotifyId)
     .map(t => t.spotifyId))];
 
   const found = new Map();
+  let catalogUnavailable=false;
 
+  try {
   for (let i = 0; i < ids.length; i += 1000) {
     const result = await request('metadata', {
       method: 'POST',
@@ -45,15 +48,18 @@ export async function metadata(tracks, signal) {
     });
 
     for (const track of result.tracks) {
-      found.set(track.spotifyId, track);
+      found.set(track.spotifyId, {...track,catalogMatch:'exact_id'});
     }
   }
+
+  } catch(e) {if(signal?.aborted)throw e;catalogUnavailable=true;}
 
   const withRecordingIds = tracks.filter(t =>
     t.spotifyId && t.isrc && (!t.bpm || !t.key) &&
     !found.has(t.spotifyId)
   );
 
+  try {
   for (let i = 0; i < withRecordingIds.length; i += 1000) {
     const result = await request('metadata/verified', {
       method: 'POST',
@@ -63,10 +69,12 @@ export async function metadata(tracks, signal) {
       signal
     });
     for (const match of result.tracks) {
-      found.set(match.spotifyId, match);
+      found.set(match.spotifyId, {...match,catalogMatch:'verified_isrc'});
     }
   }
 
+
+  } catch(e) {if(signal?.aborted)throw e;catalogUnavailable=true;}
 
   const unresolved = tracks.filter(t =>
     t.spotifyId &&
@@ -79,7 +87,7 @@ export async function metadata(tracks, signal) {
     t.name.length <= 500
   );
 
-  for (let i = 0; i < unresolved.length; i += 50) {
+  for (let i = 0; !catalogUnavailable && i < unresolved.length; i += 50) {
     try {
       const result = await request('match', {
         signal,
@@ -96,11 +104,12 @@ export async function metadata(tracks, signal) {
 
       for (const item of result.results) {
         if (item.status === 'candidate_match') {
-          found.set(item.spotifyId, item.match);
+          found.set(item.spotifyId, {...item.match,catalogMatch:'metadata_candidate'});
         }
       }
     } catch (e) {
       if (signal?.aborted) throw e;
+      catalogUnavailable=true;
       console.warn('Alternate recording lookup failed', e);
       break;
     }
@@ -111,22 +120,39 @@ export async function metadata(tracks, signal) {
 
   const next = tracks.map(t => {
     const match = found.get(t.spotifyId);
-    if (!match || (t.bpm && t.key)) return t;
-
-    updated++;
-
-    return {
-      ...t,
-      bpm: t.bpm || match.bpm,
-      key: t.key || match.key,
-      energy: match.energy ?? t.energy ?? null,
-      danceability: match.danceability ?? t.danceability ?? null,
-      source: match.source || 'Local catalog',
-      catalogId: match.catalogId || match.spotifyId
-    };
+    if (!match) return t;
+    const merged=mergeMetadata(t,match);
+    if(merged.bpm!==t.bpm||merged.key!==t.key) updated++;
+    return merged;
   });
 
-  return {tracks: next, updated};
+  return {tracks: next, updated,catalogUnavailable};
+}
+
+export async function resolveAudio(tracks, signal) {
+  const resolved=[];
+  for(let i=0;i<tracks.length;i+=100){
+    const batch=tracks.slice(i,i+100);
+    const result=await request('audio/resolve',{
+      method:'POST',headers:{'Content-Type':'application/json'},signal,
+      body:JSON.stringify({tracks:batch.map(recordingRequest)})
+    });
+    if(result.results?.length!==batch.length) throw Error('Invalid audio resolution response');
+    resolved.push(...batch.map((t,j)=>applyAudioResolution(t,result.results[j])));
+  }
+  return resolved;
+}
+
+// Audio availability does not depend on DuckDB being present, and metadata
+// remains usable if the local audio server is offline.
+export async function enrichAndResolve(tracks, signal) {
+  let result={tracks,updated:0,catalogUnavailable:false};
+  try { result={...result,...await metadata(tracks,signal)}; }
+  catch(e){ if(signal?.aborted)throw e;result.catalogUnavailable=true; }
+  try { result.tracks=await resolveAudio(result.tracks,signal); }
+  catch(e){ if(signal?.aborted)throw e;result.tracks=result.tracks.map(t=>({...t,audioResolution:{status:'offline'}})); }
+  result.updated=result.tracks.filter((t,i)=>t.bpm!==tracks[i].bpm||t.key!==tracks[i].key).length;
+  return result;
 }
 
 

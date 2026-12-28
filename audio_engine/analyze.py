@@ -8,6 +8,7 @@ import librosa
 import mutagen
 import numpy as np
 from scipy import signal
+from audio_engine.library import input_root, files_in, normalize_isrc
 
 VERSION = "9.1a"
 SR = 22050
@@ -15,7 +16,7 @@ HOP = 512
 FRAME = 2048
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "research/audio/input"
+INPUT = input_root()
 OUTPUT = ROOT / "research/audio/analysis"
 
 SUPPORTED = {".mp3", ".wav", ".flac", ".m4a"}
@@ -46,7 +47,10 @@ def metadata(path):
     def get(name):
         if tags is None:
             return None
-        return (tags.get(name) or [None])[0]
+        try:
+            return (tags.get(name) or [None])[0]
+        except (KeyError, ValueError):
+            return None
 
     artist = get("artist")
     title = get("title")
@@ -60,6 +64,7 @@ def metadata(path):
             parts[0] if len(parts) == 2 else "Unknown"
         ),
         "album": get("album"),
+        "isrc": normalize_isrc(get("isrc")),
         "titleSource": "tag" if title else "filename",
         "artistSource": "tag" if artist else "filename",
     }
@@ -119,6 +124,10 @@ def frequency_bands(y):
 
 def analyze(path):
     start = time.perf_counter()
+    path = path.resolve()
+    relative = path.relative_to(INPUT.resolve()).as_posix()
+    stat = path.stat()
+    file_info = {"filename": relative, "fileSize": stat.st_size, "fileMtimeNs": stat.st_mtime_ns}
     audio_id = fingerprint(path)
 
     destination = OUTPUT / f"{audio_id}.json"
@@ -128,8 +137,14 @@ def analyze(path):
             cached = json.loads(destination.read_text())
 
             if cached.get("version") == VERSION:
+                # Refresh the location and tags even when signal features are cached.
+                updated = {**cached, **metadata(path), **file_info}
+                if path.stat().st_mtime_ns != stat.st_mtime_ns or path.stat().st_size != stat.st_size:
+                    raise ValueError("Audio changed during analysis")
+                if updated != cached:
+                    save_analysis(destination, updated)
                 print("CACHE HIT:", path.name)
-                return cached
+                return updated
         except (ValueError, OSError):
             pass
 
@@ -194,7 +209,7 @@ def analyze(path):
     result = {
         "version": VERSION,
         "audioId": audio_id,
-        "filename": path.name,
+        **file_info,
         **metadata(path),
         "duration": round(duration, 5),
         "sampleRate": sr,
@@ -236,8 +251,14 @@ def analyze(path):
         ),
     }
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    if path.stat().st_mtime_ns != stat.st_mtime_ns or path.stat().st_size != stat.st_size:
+        raise ValueError("Audio changed during analysis")
+    save_analysis(destination, result)
+    return result
 
+
+def save_analysis(destination, result):
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(".tmp")
 
     temporary.write_text(json.dumps(
@@ -247,32 +268,45 @@ def analyze(path):
 
     temporary.replace(destination)
 
-    return result
-
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--synthetic", action="store_true")
+    parser.add_argument("--watch", action="store_true", help="Watch only the configured local library")
+    parser.add_argument("--interval", type=int, default=30)
     args = parser.parse_args()
+    if args.interval < 5:
+        parser.error("--interval must be at least 5 seconds")
+    if not INPUT.is_dir():
+        parser.error("Configured audio library does not exist")
+    seen = {}
+    while True:
+        failures = scan(args.synthetic, seen)
+        if not args.watch:
+            if failures:
+                raise SystemExit(1)
+            return
+        time.sleep(args.interval)
 
-    files = sorted(
-        p for p in INPUT.iterdir()
-        if p.is_file()
-        and p.suffix.lower() in SUPPORTED
-        and (
-            args.synthetic
-            or p.name != "test_120bpm.wav"
-        )
-    )
 
-    if not files:
-        raise SystemExit("No audio files found")
+def scan(synthetic, seen):
+    files = [p for p in files_in(INPUT) if synthetic or p.name != "test_120bpm.wav"]
+    # A watcher only hashes/analyzes new or changed files.
+    current = set(files)
+    if any(path not in current for path in seen):
+        # A duplicate recording may have pointed the cache to a deleted path.
+        seen.clear()
 
-    failures = 0
+    failures = attempted = 0
 
     for path in files:
         try:
+            stat = path.stat()
+            if seen.get(path) == (stat.st_size, stat.st_mtime_ns):
+                continue
+            attempted += 1
             result = analyze(path)
+            seen[path] = (result["fileSize"], result["fileMtimeNs"])
 
             print(json.dumps({
                 "title": result["title"],
@@ -295,10 +329,10 @@ def main():
             failures += 1
             print("FAILED:", path.name, repr(exc))
 
-    print(f"\nAnalyzed: {len(files) - failures}/{len(files)}")
+    if attempted or failures:
+        print(f"\nAnalyzed: {max(0, attempted - failures)}/{attempted}")
 
-    if failures:
-        raise SystemExit(1)
+    return failures
 
 
 if __name__ == "__main__":

@@ -71,6 +71,33 @@ Run `npm run dev` in another terminal. Open Audio Lab and select a different rec
 
 The API launches `.venv-audio/bin/python` for rendering. Set `MIXLAB_AUDIO_PYTHON` to override this interpreter. Run the audio tests with `.venv-audio/bin/python -m unittest audio_engine.test_preview`.
 
+### Automatically index your own music library
+
+Spotify playlist imports retain recording IDs, ISRC, all artist credits and duration.
+ISRC provides a shared recording identifier when available, with separate source
+IDs and content hashes. MixLab can recommend metadata-only tracks without a local audio file; actual audio
+analysis and WAV rendering require authorized local recordings. Spotify links are
+not audio files, and MixLab does not download audio from streaming sites.
+
+Set the same folder for the analyzer and backend (the default is
+`research/audio/input`). The indexer recursively discovers MP3, WAV, FLAC and
+M4A files in that folder and stores content-hash keyed analyses. It does not
+follow external symlinks or modify your music files.
+
+```sh
+export MIXLAB_AUDIO_INPUT="/path/to/your/authorized/music"
+.venv-audio/bin/python -m audio_engine.analyze --watch
+```
+
+Start the backend with the same environment variable in another terminal.
+The optional watcher checks for new or changed files every 30 seconds while
+running; Ctrl+C stops it. Omit `--watch` for a one-time scan. Refresh the
+library in Audio Lab or use **Refresh metadata & local audio** in Studio.
+A matching ISRC, complete credits, version title and duration can link a unique
+analyzed file. Title/artist/duration-only matches remain suggestions requiring
+review, and ambiguous recordings are never automatically selected. ISRC links
+identify recordings, not identical masters.
+
 ### Cue selection
 
 Listener-approved entries in `research/audio/beat_research/transition_intelligence.json` apply only to the exact recording IDs in the tested order. The listener pick refers to prior research, not a rating of the new WAV. Other pairs use a 16-beat overlap near the end of A and the first detected beat of B. This estimate assumes a steady grid and does not verify phrase boundaries, key or vocal overlap. The fallback rejects drift over 120 ms or duration adjustments over 8%. Deck B stays time-stretched through the end of the clip.

@@ -11,13 +11,16 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Response
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+from audio_engine.library import input_root
+from backend.recording_identity import RecordingIndex
 
 from audio_engine.preview import plan
 
 router = APIRouter(prefix="/api/audio", tags=["audio"])
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "research/audio/input"
+INPUT = input_root()
 ANALYSIS = ROOT / "research/audio/analysis"
 
 ID_PATTERN = re.compile(r"^[a-f0-9]{64}$")
@@ -59,7 +62,7 @@ def cached_analysis(path, audio_id, modified):
 def resolve_audio(result):
     filename = result.get("filename", "")
 
-    if not filename or Path(filename).name != filename:
+    if not isinstance(filename, str) or not filename or Path(filename).is_absolute() or ".." in Path(filename).parts:
         raise HTTPException(400, "Invalid audio filename")
 
     path = (INPUT / filename).resolve()
@@ -72,6 +75,10 @@ def resolve_audio(result):
 
     if path.suffix.lower() not in MEDIA_TYPES:
         raise HTTPException(415, "Unsupported audio format")
+    stat = path.stat()
+    if ("fileSize" in result and result["fileSize"] != stat.st_size or
+        "fileMtimeNs" in result and result["fileMtimeNs"] != stat.st_mtime_ns):
+        raise HTTPException(409, "Audio changed; run library analysis again")
 
     return path
 
@@ -104,6 +111,7 @@ def library():
                 "audioId": result["audioId"],
                 "title": result["title"],
                 "artist": result["artist"],
+                "isrc": result.get("isrc", ""),
                 "duration": result["duration"],
                 "tempo": result["tempo"],
                 "pitch": result["pitch"],
@@ -113,7 +121,7 @@ def library():
                 "credit": credits.get(result["audioId"]),
             })
 
-        except (HTTPException, KeyError, TypeError):
+        except (HTTPException, KeyError, TypeError, OSError):
             continue
 
     return {
@@ -121,6 +129,27 @@ def library():
         "count": len(tracks),
         "tracks": tracks,
     }
+
+
+
+class RecordingRequest(BaseModel):
+    spotifyId: str | None = Field(default=None, max_length=128)
+    catalogId: str | None = Field(default=None, max_length=128)
+    audioId: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    isrc: str | None = Field(default=None, max_length=32)
+    title: str = Field(default="", max_length=500)
+    artists: str = Field(default="", max_length=1000)
+    duration: float = Field(default=0, ge=0, le=86400)
+
+
+class RecordingBatch(BaseModel):
+    tracks: list[RecordingRequest] = Field(max_length=250)
+
+
+@router.post("/resolve")
+def resolve_recordings(body: RecordingBatch):
+    index = RecordingIndex(library()["tracks"])
+    return {"results": [index.resolve(request.model_dump()) for request in body.tracks]}
 
 
 @router.get("/analysis/{audio_id}")

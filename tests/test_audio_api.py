@@ -76,3 +76,34 @@ class AudioApiTests(TestCase):
         with patch.dict("os.environ", {"MIXLAB_AUDIO_PYTHON": str(self.root / "absent")}):
             response = self.client.post(f"/api/audio/transition/{self.a}/{self.b}/SMOOTH")
             self.assertEqual(response.status_code, 503)
+
+    def test_resolve_without_catalog_and_nested_recordings(self):
+        old=audio_api.INPUT/(self.a+".wav")
+        nested=audio_api.INPUT/"album"; nested.mkdir()
+        new=nested/old.name
+        old.rename(new)
+        analysis=audio_api.ANALYSIS/(self.a+".json")
+        item=json.loads(analysis.read_text())
+        item.update(filename="album/"+new.name, isrc="USABC2600001",
+                    fileSize=new.stat().st_size, fileMtimeNs=new.stat().st_mtime_ns)
+        analysis.write_text(json.dumps(item))
+        payload={"tracks":[{"spotifyId":"fixture","title":"a","artists":"Fixture","duration":40,"isrc":item["isrc"]},
+                            {"spotifyId":"other","title":"b","artists":"Fixture","duration":40},
+                            {"spotifyId":"missing","title":"other","artists":"Fixture","duration":40}]}
+        response=self.client.post("/api/audio/resolve",json=payload)
+        self.assertEqual(response.status_code,200)
+        self.assertEqual([r["status"] for r in response.json()["results"]],["linked","candidate","unavailable"])
+        self.assertEqual(self.client.get(f"/api/audio/stream/{self.a}").status_code,200)
+        new.write_bytes(b"changed")
+        self.assertEqual(self.client.get(f"/api/audio/stream/{self.a}").status_code,409)
+
+    def test_resolution_rejects_invalid_explicit_id(self):
+        response=self.client.post("/api/audio/resolve",json={"tracks":[{"audioId":"../bad"}]})
+        self.assertEqual(response.status_code,422)
+
+    def test_nested_path_cannot_escape_configured_root(self):
+        analysis=audio_api.ANALYSIS/(self.a+".json")
+        item=json.loads(analysis.read_text())
+        item["filename"]="../outside.wav"
+        analysis.write_text(json.dumps(item))
+        self.assertEqual(self.client.get(f"/api/audio/stream/{self.a}").status_code,400)
