@@ -93,7 +93,7 @@ def high_pass_out(audio, start, cutoff):
     return result
 
 
-def blend(a, b, technique):
+def blend(a, b, technique, *, return_contributions=False):
     assert a.shape == b.shape
 
     ga, gb = envelopes(len(a))
@@ -107,7 +107,8 @@ def blend(a, b, technique):
         gb = ga[::-1]
 
     if technique == "SMOOTH":
-        mixed = a*ga + b*gb
+        left, right = a*ga, b*gb
+        mixed = left + right
 
     elif technique == "BASS_SWAP" or technique in FILTER_OUT:
         if technique in FILTER_OUT:
@@ -129,6 +130,7 @@ def blend(a, b, technique):
             len(a), .375, .625
         )
 
+        left, right = ar*ga + ab*ba, br*gb + bb*bg
         mixed = (
             ar*ga + br*gb
             + ab*ba + bb*bg
@@ -136,7 +138,8 @@ def blend(a, b, technique):
 
     elif technique == "CUT":
         ga, gb = envelopes(len(a), .49, .51)
-        mixed = a*ga + b*gb
+        left, right = a*ga, b*gb
+        mixed = left + right
 
     else:
         raise ValueError(technique)
@@ -144,5 +147,7 @@ def blend(a, b, technique):
     assert np.max(abs(mixed[0]-a[0])) < 1e-5
     assert np.max(abs(mixed[-1]-b[-1])) < 1e-5
 
+    if return_contributions:
+        return mixed.astype(np.float32), left, right
     return mixed.astype(np.float32)
 
