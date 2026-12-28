@@ -6,6 +6,7 @@ Runs V7 on Windows against the existing MixLab containers.
   .\scripts\v7.ps1 benchmark RUN [-Pairs 30]
   .\scripts\v7.ps1 listen RUN SESSION [-Trials 12] [-Split development]
   .\scripts\v7.ps1 results SESSION
+  .\scripts\v7.ps1 report RUN             measured comparisons; read after listening
   .\scripts\v7.ps1 learn SESSION [SESSION ...]
 
 Every step runs in a short-lived container that borrows the worker's volumes, so
@@ -14,7 +15,7 @@ from mixlab-ai (installed models included) plus SciPy. Making it pauses mixlab-a
 briefly and changes nothing in it. Use -Rebuild after changing mixlab-ai.
 #>
 param(
-  [Parameter(Mandatory, Position=0)][ValidateSet('doctor','analyze','benchmark','listen','results','learn')][string]$Command,
+  [Parameter(Mandatory, Position=0)][ValidateSet('doctor','analyze','benchmark','listen','results','report','learn')][string]$Command,
   [Parameter(ValueFromRemainingArguments)][string[]]$Names = @(),
   [int]$Pairs = 30, [int]$Trials = 12, [int]$Port = 8880,
   [ValidateSet('development','validation','cross')][string]$Split = 'development',
@@ -32,6 +33,11 @@ $image = docker inspect $Worker --format '{{.Config.Image}}'; Check
 function Cpu {
   docker run --rm -u 0 --volumes-from $Worker -v "${repo}:/code:ro" -w /code @paths --entrypoint /opt/audio/bin/python $image -m @args; Check
 }
+function Exists([string]$path) {
+  # Lists the path without failing, so Docker does not print an error hint.
+  $found = docker run --rm -u 0 --volumes-from $Worker --entrypoint sh $image -c "ls $path 2>/dev/null || true"; Check
+  return [bool]$found
+}
 function Gpu {
   if ($Rebuild -or -not (docker images -q 'mixlab-ai-v7:latest')) {
     Write-Host "Preparing the mixlab-ai-v7 image from $Ai (first run only)"
@@ -48,18 +54,17 @@ switch ($Command) {
                 Write-Host "GPU ($Ai)"; Gpu audio_engine.v7_evidence doctor --need gpu }
   'analyze'   { Gpu audio_engine.v7_evidence run }
   'benchmark' { Name $Run 'run'
-                docker run --rm -u 0 --volumes-from $Worker --entrypoint test $image -f "/state/v7/runs/$Run/plan.json"
-                if ($LASTEXITCODE -ne 0) { Cpu scripts.v7_benchmark plan $Run --pairs $Pairs }
+                if (-not (Exists "/state/v7/runs/$Run/plan.json")) { Cpu scripts.v7_benchmark plan $Run --pairs $Pairs }
                 Cpu scripts.v7_benchmark render $Run
                 Gpu scripts.v7_benchmark measure $Run
                 Cpu scripts.v7_benchmark report $Run }
   'listen'    { Name $Run 'run'; Name $Session 'session'
-                docker run --rm -u 0 --volumes-from $Worker --entrypoint test $image -d "/state/v7/sessions/$Session"
-                if ($LASTEXITCODE -ne 0) { Cpu scripts.v7_benchmark session $Run $Session --arms @Arms --trials $Trials --split $Split }
+                if (-not (Exists "/state/v7/sessions/$Session/blind-trials.json")) { Cpu scripts.v7_benchmark session $Run $Session --arms @Arms --trials $Trials --split $Split }
                 Write-Host "Open http://127.0.0.1:$Port  (Ctrl+C stops the page; votes are kept)"
                 docker run --rm -it -u 0 -p "127.0.0.1:${Port}:${Port}" --volumes-from $Worker -v "${repo}:/code:ro" -w /code `
                   --entrypoint /opt/audio/bin/python $image -m scripts.blind_listen "/state/v7/sessions/$Session" --port $Port --bind 0.0.0.0 }
   'results'   { Name $Run 'session'; Cpu scripts.v7_benchmark results $Run }
+  'report'    { Name $Run 'run'; Cpu scripts.v7_benchmark report $Run --show }
   'learn'     { if (-not $Names) { throw 'Give at least one session name' }
                 $all = @($Names | ForEach-Object { Name $_ 'session'; "/state/v7/sessions/$_" })
                 Cpu scripts.v7_preference @all }

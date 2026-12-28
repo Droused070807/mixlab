@@ -253,6 +253,7 @@ def compare(data, metrics, baseline, challenger):
                 unavailable += 1
                 continue
             delta = values[1]-values[0]
+            delta = 0. if abs(delta) < 1e-6 else delta  # rounding noise is a tie
             wins, losses = wins+(delta < 0), losses+(delta > 0)
             by_pair.setdefault((t["a"], t["b"]), []).append(delta)
         rows = [(a, b, float(np.mean(v))) for (a, b), v in by_pair.items()]
@@ -277,6 +278,13 @@ def report(run):
                        "Intervals resample recordings; they are omitted below six recordings.",
                        "Unmeasured and abstained trials are counted, never imputed."],
                 productionPromotion=False)
+
+
+def brief(full):
+    """Progress without direction, so a benchmark run cannot prime the listener."""
+    hidden = ("v6MinusV3", "v7MinusV6", "notes")
+    return {**{k: v for k, v in full.items() if k not in hidden},
+            "comparisons": "saved to report.json; hidden until after listening"}
 
 
 def make_session(run, output, arms, count, split, repeats, seed):
@@ -386,6 +394,7 @@ def main():
     commands["measure"].add_argument("--device", default="cuda")
     commands["measure"].add_argument("--no-models", action="store_true", help="DSP only; model metrics stay not_measured")
     commands["measure"].add_argument("--keep-decks", action="store_true")
+    commands["report"].add_argument("--show", action="store_true", help="Print comparisons; use after listening")
     commands["session"].add_argument("name")
     commands["session"].add_argument("--arms", nargs=2, choices=ARMS, default=["v3", "v6"])
     commands["session"].add_argument("--trials", type=int, default=12)
@@ -415,6 +424,8 @@ def main():
     else:
         out = report(run)
         write_json(run/"report.json", out)
+        if not args.show:
+            out = brief(out)
     print(json.dumps(out, indent=2, allow_nan=False))
 
 

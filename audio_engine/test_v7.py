@@ -355,6 +355,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(r["v6MinusV3"]["alignmentModelMs"]["meanDelta"])
         self.assertGreater(r["v6MinusV3"]["bassCollision"]["pairs"], 0)
         self.assertFalse(r["productionPromotion"])
+        self.assertNotIn("Delta", json.dumps(bench.brief(r)))
 
     def test_blind_session_and_results(self):
         root = bench.state_root()/"sessions/s1"
